@@ -871,7 +871,7 @@ try {
   queries.clear(); records.clear();
   queries.set('r[tiab]', { ids: ['501', '502'] });
   const x6s = await buscar('r[tiab]');
-  const lecturaFallida = (await (async () => { const h2 = createMcpHandler({ fetcher: ncbi('', 429), now, run: RUN });
+  const lecturaFallida = (await (async () => { const h2 = createMcpHandler({ fetcher: ncbi('', 429), now, run: RUN, retryWaitsMs: [] });
     return h2({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'pubmed_fetch_exact', arguments: { pmids: ['501', '502'], context: { plan_ref: 'plan-1', read_id: 'l1' } } } }); })());
   const x6bien = await leer(['501', '502'], 'l1');
   const x6 = {

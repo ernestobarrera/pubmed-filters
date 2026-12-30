@@ -316,6 +316,7 @@ async function envelope(pmids, context, o) {
     executed_at: null,
     completed_at: null,
     engine: o.engine,
+    attempt_log: o.attemptLog ?? [],
     request: {
       pmids: [...pmids], context: ctx, context_sha256: await sha256(JSON.stringify(ctx)), declared_by: 'agent',
       api_key_used: Boolean(o.apiKey), email_used: Boolean(o.email),
@@ -338,6 +339,8 @@ function assemble(env, { transport, failure = null, identity, problems, pmids = 
     received_at: env.received_at,
     executed_at: env.executed_at,
     completed_at: env.completed_at,
+    // Desenlace de cada envío a NCBI (1.17.0), solo si hubo reintento. Va aquí para que cuente en el presupuesto.
+    ...(env.attempt_log.length > 1 ? { ncbi_attempts: env.attempt_log } : {}),
     engine: env.engine,
     provider: PROVIDER,
     endpoint: ESUMMARY_URL,
