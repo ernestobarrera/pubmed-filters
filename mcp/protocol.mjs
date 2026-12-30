@@ -660,8 +660,8 @@ function makeThrottle(minMs, maxQueueMs = MAX_QUEUE_MS) {
 }
 
 /**
- * Reintentos ante un fallo pasajero de NCBI (1.17.0). Medido el 2026-12-30 en uso real: 15 de 178
- * búsquedas se perdieron por un 429 o un 502, y las cinco que el agente repitió idénticas funcionaron.
+ * Reintentos ante un fallo pasajero de NCBI (1.17.0): sin ellos, un 429 o un 502 pierde una búsqueda que
+ * repetida idéntica funciona.
  *
  * Es un envoltorio de `fetch`: reenvía la MISMA petición, sin tocarla, y solo si NCBI contestó con uno de
  * estos códigos. Un 400, un 413/414, un cuerpo ilegible, un corte de red o un tiempo agotado no se repiten.

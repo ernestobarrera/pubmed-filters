@@ -782,7 +782,6 @@ check('M31', MAX_CATALOG_BYTES === 45056 && pesa(catRes.structuredContent) <= MA
   + ' texto compacto e idéntico; búsqueda y filtro conservan su texto con sangría');
 
 // --- Reintentos ante fallos pasajeros de NCBI (1.17.0) ----------------------------------------------
-// Medido el 2026-12-30: 15 de 178 búsquedas en uso real se perdieron por un 429 o un 502 que no se repetía.
 // `guion` contesta con cada código por orden y, al acabarse, con 200; guarda lo enviado para compararlo.
 
 const guion = (codigos, { cabeceras = {}, bueno } = {}) => {
