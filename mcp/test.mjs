@@ -848,6 +848,13 @@ const primera35 = cola35(llamada(810, CONSULTA_BUENA)).then((x) => ({ sc: x.resu
 const detras35 = [cola35(llamada(811, CONSULTA_BUENA)), cola35(llamada(812, CONSULTA_BUENA))];
 const enCola35 = await primera35;
 await Promise.all(detras35);
+// Un reintento vencido devuelve su turno si nadie reservó detrás: la búsqueda siguiente entra en vez de «ocupado».
+const hTurno35 = createMcpHandler({ fetcher: guion([429]).fetcher, run: RUN, retryWaitsMs: [0], timeoutMs: 100, maxQueueMs: 800 });
+await hTurno35(llamada(813, CONSULTA_BUENA));
+const devuelto35 = await Promise.all([814, 815].map((id) => hTurno35(llamada(id, CONSULTA_BUENA))));
+let soltadoBusqueda35 = false;
+const cierra35 = async () => ({ ok: false, status: 429, headers: new Headers({ 'retry-after': '60' }), body: { cancel: async () => { soltadoBusqueda35 = true; } } });
+await createMcpHandler({ fetcher: cierra35, run: RUN })(llamada(816, CONSULTA_BUENA));
 // El cuerpo del fallo se suelta antes de esperar, aunque luego no haya reintento.
 let soltado35 = false;
 const conCuerpo35 = async () => ({ status: 429, headers: new Headers(), body: { cancel: async () => { soltado35 = true; } } });
@@ -860,6 +867,7 @@ check('M35', largo35.envios.length === 1 && largo35.r.isError === true && largo3
   && plazo35.envios.length === 1 && plazo35.sc.error === 'HTTP 429' && duracion35 < 2500 && corto35.envios.length === 2
   && fecha35.envios.length === 1 && fecha35.sc.error === 'HTTP 429'
   && enCola35.sc.error === 'HTTP 429' && enCola35.ms < 900 && soltado35
+  && devuelto35.every((x) => x.result.isError === false) && soltadoBusqueda35
   && turnos35 === 2 && conTurno.envios.length === 2 && respuestaTurno.status === 429
   && RETRY_WAITS_MS.length === 2 && RETRY_WAITS_MS.every((w) => w >= 1000 && w <= 5000),
   `un Retry-After largo o un plazo agotado no esperan (${duracion35} ms los dos) y declaran el 429, no un tiempo agotado;`

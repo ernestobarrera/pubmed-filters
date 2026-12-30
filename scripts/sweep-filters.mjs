@@ -149,6 +149,7 @@ for (const [f, terms] of Object.entries(medido)) {
   for (const t of terms) if (!ya.has(t)) nuevos.push(`${f}: ${t}`);
 }
 for (const [f, terms] of Object.entries(aceptados)) {
+  if (!Object.hasOwn(medidas, f)) continue; // sin medida hoy no se sabe si el descarte sigue
   const hoy = new Set(medido[f] ?? []);
   for (const t of terms) if (!hoy.has(t)) resueltos.push(`${f}: ${t}`);
 }

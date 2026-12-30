@@ -30,6 +30,7 @@ export class TransportError extends Error {
 export async function esearch(term, { params = {}, fetcher = fetch, signal } = {}) {
   const body = new URLSearchParams({ db: 'pubmed', retmode: 'json', ...params, term });
   const response = await fetcher(ESEARCH_URL, { method: TRANSPORT, body, ...(signal ? { signal } : {}) });
+  if (!response.ok) response.body?.cancel?.().catch(() => {});
   if (response.status === 413 || response.status === 414) throw new TransportError(response.status);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const raw = await response.text();

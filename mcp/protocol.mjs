@@ -645,13 +645,17 @@ const fail = (id, code, message) => ({ jsonrpc: '2.0', id, error: { code, messag
 export const MAX_QUEUE_MS = 15000;
 function makeThrottle(minMs, maxQueueMs = MAX_QUEUE_MS) {
   let next = 0;
-  // Con `signal`, deja de esperar en cuanto vence. El turno reservado no se devuelve: solo separa más las llamadas.
+  // Con `signal`, deja de esperar en cuanto vence y devuelve el turno si nadie ha reservado detrás.
   return async (signal) => {
     const now = Date.now();
     const wait = Math.max(0, next - now);
     if (wait > maxQueueMs) return false;
     next = Math.max(now, next) + minMs;
-    return wait > 0 ? pause(wait, signal) : true;
+    if (wait === 0) return true;
+    const reservado = next;
+    if (await pause(wait, signal)) return true;
+    if (next === reservado) next -= minMs;
+    return false;
   };
 }
 

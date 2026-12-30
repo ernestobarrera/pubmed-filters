@@ -2623,6 +2623,22 @@ const MUTACIONES = [
     rompe: "M35",
   },
   {
+    id: "M35-TURNO-PERDIDO",
+    porque: "un reintento vencido deja ocupado un turno que nadie usa",
+    fichero: "mcp/protocol.mjs",
+    de: "    if (next === reservado) next -= minMs;\n",
+    a: "",
+    rompe: "M35",
+  },
+  {
+    id: "M35-CUERPO-DE-BUSQUEDA",
+    porque: "ESearch falla sin soltar el cuerpo de la respuesta",
+    fichero: "scripts/esearch.mjs",
+    de: "  if (!response.ok) response.body?.cancel?.().catch(() => {});\n",
+    a: "",
+    rompe: "M35",
+  },
+  {
     id: "K13-ERROR-CUENTA",
     porque: "un recuento que llega con un ERROR de PubMed vale como medida",
     fichero: "scripts/sweep-compare.mjs",

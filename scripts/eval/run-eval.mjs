@@ -68,12 +68,13 @@ async function run(term, retmax) {
   await sleep(PAUSE);
   const log = [];
   try {
-    return await runExact(term, { retmax, apiKey: KEY, tool: 'pubmed-filters-eval', fetcher: retryingFetch(fetch, { log }) });
+    const recibo = await runExact(term, { retmax, apiKey: KEY, tool: 'pubmed-filters-eval', fetcher: retryingFetch(fetch, { log }) });
+    reintentos += log.length - 1;
+    return recibo;
   } catch (err) {
+    reintentos += Math.max(0, log.length - 1);
     console.error(`\nNO SE PUDO MEDIR: ${err.message}`);
     process.exit(2);
-  } finally {
-    reintentos += Math.max(0, log.length - 1);
   }
 }
 
