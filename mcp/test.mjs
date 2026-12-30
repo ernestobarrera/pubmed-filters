@@ -502,7 +502,7 @@ const hMixto = createMcpHandler({ fetcher: ncbiLectura(), run: RUN, filters: paq
 const lectura = (await leerCon(hMixto, 320, { pmids: ['11', '22', '33', '44', '55'], context: CTX })).result;
 const busqueda = (await hMixto(llamada(321, `(asthma[tiab]) AND (${qT})`, { filters_used: ['filters/clinical/deprescription.txt'] }))).result;
 const mensaje = { jsonrpc: '2.0', id: 320, result: lectura };
-const fallida = (await leerCon(createMcpHandler({ fetcher: ncbiLectura(429), run: RUN }), 322, { pmids: ['11', '22'], context: CTX })).result;
+const fallida = (await leerCon(createMcpHandler({ fetcher: ncbiLectura(429), run: RUN, retryWaitsMs: [] }), 322, { pmids: ['11', '22'], context: CTX })).result;
 const estructurado = Buffer.byteLength(JSON.stringify(lectura.structuredContent));
 const rpc = Buffer.byteLength(JSON.stringify(mensaje));
 check('M25', lectura.isError === false && lectura.content[0].text === JSON.stringify(lectura.structuredContent)
@@ -568,7 +568,7 @@ enviadas.length = 0;
 const hCribaMixto = createMcpHandler({ fetcher: ncbiCriba(), run: RUN, filters: paquete });
 const criba = (await cribarCon(hCribaMixto, 620, { pmids: Array.from({ length: 50 }, (_, i) => String(1000 + i)), context: SCTX })).result;
 const busquedaCriba = (await hCribaMixto(llamada(621, 'asthma[tiab]'))).result;
-const cribaFallida = (await cribarCon(createMcpHandler({ fetcher: ncbiCriba(503), run: RUN }), 622, { pmids: ['11', '22'], context: SCTX })).result;
+const cribaFallida = (await cribarCon(createMcpHandler({ fetcher: ncbiCriba(503), run: RUN, retryWaitsMs: [] }), 622, { pmids: ['11', '22'], context: SCTX })).result;
 const hColaCriba = createMcpHandler({ fetcher: ncbiCriba(), maxQueueMs: 1000 });
 const mezclaCriba = await Promise.all([...Array.from({ length: 6 }, (_, i) => hColaCriba(llamada(630 + i, 'x[tiab]'))),
   ...Array.from({ length: 6 }, (_, i) => cribarCon(hColaCriba, 640 + i, { pmids: [String(100 + i)], context: SCTX }))]);
@@ -780,6 +780,97 @@ check('M31', MAX_CATALOG_BYTES === 45056 && pesa(catRes.structuredContent) <= MA
   && busqRes.content[0].text === JSON.stringify(busqRes.structuredContent, null, 2),
   `catálogo por defecto: ${pesa(catRes.structuredContent)} B estructurados (cota ${MAX_CATALOG_BYTES}; con 3.000 B de relleno, ${pesa(relleno31)}),`
   + ' texto compacto e idéntico; búsqueda y filtro conservan su texto con sangría');
+
+// --- Reintentos ante fallos pasajeros de NCBI (1.17.0) ----------------------------------------------
+// `guion` contesta con cada código por orden y, al acabarse, con 200; guarda lo enviado para compararlo.
+
+const guion = (codigos, { cabeceras = {}, bueno } = {}) => {
+  const envios = [];
+  const fetcher = async (url, init = {}) => {
+    envios.push({ url: String(url), cuerpo: String(init.body) });
+    const status = codigos[envios.length - 1] ?? 200;
+    if (status !== 200) return new Response('{"error":"API rate limit exceeded"}', { status, headers: cabeceras });
+    return bueno ? bueno(url, init) : new Response(JSON.stringify(respuestas['consulta-valida']), { status: 200 });
+  };
+  return { envios, fetcher };
+};
+const sinEspera = { retryWaitsMs: [0, 0], run: RUN };
+const CONSULTA_BUENA = '"Atherosclerosis"[Mesh]';
+const buscar34 = async (codigos, extra = {}, opciones = {}) => {
+  const g = guion(codigos, opciones);
+  const r = (await createMcpHandler({ fetcher: g.fetcher, ...sinEspera, ...extra })(llamada(800, CONSULTA_BUENA))).result;
+  return { r, sc: r.structuredContent, envios: g.envios };
+};
+const uno34 = await buscar34([429]);
+const dos34 = await buscar34([502, 503]);
+const resto34 = await Promise.all([500, 504].map((c) => buscar34([c])));
+const agotado34 = await buscar34([429, 429, 429, 429]);
+const limpio34 = await buscar34([]);
+const noRepite34 = await Promise.all([400, 404, 413, 414].map((c) => buscar34([c])));
+const ilegible34 = await buscar34([], {}, { bueno: async () => new Response('esto no es JSON', { status: 200 }) });
+const corte34 = await buscar34([], {}, { bueno: async () => { throw new TypeError('fetch failed'); } });
+const leeR34 = guion([429], { bueno: ncbiLectura() });
+const lee34 = (await leerCon(createMcpHandler({ fetcher: leeR34.fetcher, ...sinEspera }), 801, { pmids: ['11', '22'], context: CTX })).result.structuredContent;
+const cribaR34 = guion([503], { bueno: ncbiCriba() });
+const criba34 = (await cribarCon(createMcpHandler({ fetcher: cribaR34.fetcher, ...sinEspera }), 802,
+  { pmids: Array.from({ length: 50 }, (_, i) => String(1000 + i)), context: SCTX })).result.structuredContent;
+const leeMal34 = guion([429, 429, 429]);
+const leeFallo34 = (await leerCon(createMcpHandler({ fetcher: leeMal34.fetcher, ...sinEspera }), 803, { pmids: ['11'], context: CTX })).result;
+const iguales = (envios) => new Set(envios.map((e) => `${e.url} ${e.cuerpo}`)).size === 1;
+check('M34', uno34.r.isError === false && uno34.sc.status.query_integrity === 'verified' && uno34.sc.ncbi_attempts?.join() === 'http_429,http_200'
+  && uno34.envios.length === 2 && iguales(uno34.envios) && dos34.sc.ncbi_attempts?.join() === 'http_502,http_503,http_200' && dos34.envios.length === 3
+  && resto34.every((x) => x.r.isError === false && x.envios.length === 2)
+  && agotado34.r.isError === true && agotado34.sc.result_count === null && agotado34.sc.error === 'HTTP 429' && agotado34.envios.length === 3
+  && agotado34.sc.ncbi_attempts?.join() === 'http_429,http_429,http_429'
+  && !('ncbi_attempts' in limpio34.sc) && limpio34.envios.length === 1
+  && noRepite34.every((x) => x.r.isError === true && x.envios.length === 1 && !('ncbi_attempts' in x.sc))
+  && ilegible34.envios.length === 1 && ilegible34.r.isError === true && corte34.envios.length === 1 && corte34.r.isError === true
+  && lee34.status.delivery === 'complete' && lee34.ncbi_attempts?.join() === 'http_429,http_200' && iguales(leeR34.envios)
+  && criba34.ncbi_attempts?.join() === 'http_503,http_200' && criba34.results.length + criba34.pending_pmids.length === 50
+  && Buffer.byteLength(JSON.stringify(criba34)) <= MAX_STRUCTURED_BYTES
+  && leeFallo34.isError === true && leeFallo34.structuredContent.failure.code === 'http_status' && leeMal34.envios.length === 3
+  && leeFallo34.structuredContent.ncbi_attempts?.length === 3,
+  'un 429 o un 5xx se repite con la misma petición, como mucho dos veces, y el recibo dice cada desenlace; agotados, error sin recuento;'
+  + ' un 400, 404, 413, 414, un cuerpo ilegible o un corte de red no se repiten; sin reintento, el recibo no lleva el campo; vale para buscar, leer y cribar');
+
+// M35. Insistir no puede alargar la llamada más de lo que ya duraba ni saltarse la cola.
+const { retryingFetch: retryingFetch35, RETRY_WAITS_MS } = await import('./protocol.mjs');
+const lento35 = Date.now();
+const largo35 = await buscar34([429], {}, { cabeceras: { 'retry-after': '60' } });
+const plazo35 = await buscar34([429], { retryWaitsMs: [4000], timeoutMs: 150 });
+const duracion35 = Date.now() - lento35;
+const fecha35 = await buscar34([429], {}, { cabeceras: { 'retry-after': new Date(Date.now() + 60000).toUTCString() } });
+// Con la cola ocupada por otras dos búsquedas, el turno del reintento llega después del plazo: no se espera.
+const cola35 = createMcpHandler({ fetcher: guion([429]).fetcher, run: RUN, retryWaitsMs: [0], timeoutMs: 150 });
+const inicioCola35 = Date.now();
+const primera35 = cola35(llamada(810, CONSULTA_BUENA)).then((x) => ({ sc: x.result.structuredContent, ms: Date.now() - inicioCola35 }));
+const detras35 = [cola35(llamada(811, CONSULTA_BUENA)), cola35(llamada(812, CONSULTA_BUENA))];
+const enCola35 = await primera35;
+await Promise.all(detras35);
+// Un reintento vencido devuelve su turno si nadie reservó detrás: la búsqueda siguiente entra en vez de «ocupado».
+const hTurno35 = createMcpHandler({ fetcher: guion([429]).fetcher, run: RUN, retryWaitsMs: [0], timeoutMs: 100, maxQueueMs: 800 });
+await hTurno35(llamada(813, CONSULTA_BUENA));
+const devuelto35 = await Promise.all([814, 815].map((id) => hTurno35(llamada(id, CONSULTA_BUENA))));
+let soltadoBusqueda35 = false;
+const cierra35 = async () => ({ ok: false, status: 429, headers: new Headers({ 'retry-after': '60' }), body: { cancel: async () => { soltadoBusqueda35 = true; } } });
+await createMcpHandler({ fetcher: cierra35, run: RUN })(llamada(816, CONSULTA_BUENA));
+// El cuerpo del fallo se suelta antes de esperar, aunque luego no haya reintento.
+let soltado35 = false;
+const conCuerpo35 = async () => ({ status: 429, headers: new Headers(), body: { cancel: async () => { soltado35 = true; } } });
+await retryingFetch35(conCuerpo35, { waits: [0], turn: async () => false })('https://x.example', {});
+const corto35 = await buscar34([429], {}, { cabeceras: { 'retry-after': '0' } });
+let turnos35 = 0;
+const conTurno = guion([429, 429]);
+const respuestaTurno = await retryingFetch35(conTurno.fetcher, { waits: [0, 0], turn: async () => { turnos35++; return turnos35 < 2; } })('https://x.example', {});
+check('M35', largo35.envios.length === 1 && largo35.r.isError === true && largo35.sc.error === 'HTTP 429'
+  && plazo35.envios.length === 1 && plazo35.sc.error === 'HTTP 429' && duracion35 < 2500 && corto35.envios.length === 2
+  && fecha35.envios.length === 1 && fecha35.sc.error === 'HTTP 429'
+  && enCola35.sc.error === 'HTTP 429' && enCola35.ms < 900 && soltado35
+  && devuelto35.every((x) => x.result.isError === false) && soltadoBusqueda35
+  && turnos35 === 2 && conTurno.envios.length === 2 && respuestaTurno.status === 429
+  && RETRY_WAITS_MS.length === 2 && RETRY_WAITS_MS.every((w) => w >= 1000 && w <= 5000),
+  `un Retry-After largo o un plazo agotado no esperan (${duracion35} ms los dos) y declaran el 429, no un tiempo agotado;`
+  + ' cada reintento pide turno en la cola común y, sin turno o sin plazo, no se envía');
 
 // --- Transporte HTTP del Worker ------------------------------------------------------------------
 

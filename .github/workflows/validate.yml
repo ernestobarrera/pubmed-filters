@@ -21,13 +21,6 @@ jobs:
       - name: Suite de conformidad
         run: node scripts/validate-router.mjs
 
-      # Una suite en verde solo dice que nada de lo que mira esta roto. Esta puerta comprueba que
-      # la suite SABE RECHAZAR una implementacion mala: cada mutacion debe romper la comprobacion que
-      # dice vigilarla. Tres veces en 09/2026 una comprobacion estuvo en verde vigilando un fallo ya
-      # presente, y las tres las encontro una persona leyendo el codigo, no el banco.
-      - name: Puerta de mutacion
-        run: node scripts/validate-mutations.mjs
-
       # El MCP (mcp/) comparte el ejecutor de referencia; sus pruebas no usan red ni dependencias.
       - name: Pruebas del MCP
         run: node mcp/test.mjs
@@ -35,3 +28,31 @@ jobs:
       # Lectura por PMID con recibo y comprobador de dossier (1.14.0), sin red.
       - name: Pruebas de lectura y dossier
         run: node scripts/validate-reading.mjs
+
+  # Una suite en verde solo dice que nada de lo que mira esta roto. Esta puerta comprueba que
+  # la suite SABE RECHAZAR una implementacion mala: cada mutacion debe romper la comprobacion que
+  # dice vigilarla. Tres veces en 09/2026 una comprobacion estuvo en verde vigilando un fallo ya
+  # presente, y las tres las encontro una persona leyendo el codigo, no el banco.
+  # Repartida en 10 tramos desde la 1.17.0: en serie tardaba 2 h 35 min. K14 exige que esten todos.
+  mutaciones:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tramo: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Puerta de mutacion
+        run: node scripts/validate-mutations.mjs --tramo ${{ matrix.tramo }}/10
+
+  # Un solo resultado que mirar: rojo si falla, se cancela o se salta cualquier parte.
+  puerta:
+    runs-on: ubuntu-latest
+    needs: [suite, mutaciones]
+    if: ${{ always() }}
+    steps:
+      - name: Todo en verde
+        run: test "${{ needs.suite.result }}" = success && test "${{ needs.mutaciones.result }}" = success

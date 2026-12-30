@@ -33,6 +33,9 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFilter, isNegation, inspectResponse } from './parse-filter.mjs';
 import { esearch as esearchPost, TransportError } from './esearch.mjs';
+import { sha256 } from './exact-core.mjs';
+import { compararMedidas, esMedible, codigoDeSalida } from './sweep-compare.mjs';
+import { pubmedVersion } from './einfo.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const KEY = process.env.NCBI_API_KEY ?? '';
@@ -73,6 +76,9 @@ let limpios = 0;
 const sucios = [];
 const noEvaluables = [];
 const falloTransporte = [];
+const medidas = {};
+await sleep(PAUSE);
+const pubmed = await pubmedVersion({ params: { tool: 'pubmed-filters-sweep', ...(KEY ? { api_key: KEY } : {}) } });
 
 for (const f of files) {
   const q = parseFilter(readFileSync(join(ROOT, f), 'utf8'));
@@ -84,9 +90,12 @@ for (const f of files) {
   // Con la consulta enviada: lo que PubMed descarta sin avisar (etiquetas ignoradas, asteriscos
   // tipográficos) no sale en `dropped`, y sin ella esta barrida lo llamaba limpio (Codex, 2026-10-08).
   const juicio = inspectResponse(r, { sentQuery: term });
+  if (!esMedible(juicio)) { noEvaluables.push([f, juicio.problems.join(' ')]); continue; }
   const descartes = [...juicio.dropped, ...juicio.unknownTags, ...juicio.lookalikes];
   if (descartes.length > 0) sucios.push([f, Number(r.count), descartes]);
   else limpios += 1;
+  medidas[f] = { recuento: Number(r.count), consulta_sha256: await sha256(term),
+    traduccion_sha256: await sha256(r.querytranslation) };
 }
 
 console.log(`limpios: ${limpios}   con términos descartados: ${sucios.length}   `
@@ -104,21 +113,32 @@ for (const [f, e] of falloTransporte) console.log(`${f}   ${e}`);
 const BASE = join(ROOT, 'scripts', 'sweep-baseline.json');
 const medido = Object.fromEntries(sucios.map(([f, , dropped]) => [f, [...dropped].sort()]));
 
+let base = null;
+try { base = JSON.parse(readFileSync(BASE, 'utf8')); } catch { /* sin línea base todavía */ }
+
 if (process.argv.includes('--fijar-base')) {
+  // Una base con huecos aprobaría mañana lo que hoy no se pudo mirar.
+  if (falloTransporte.length > 0 || noEvaluables.length > 0) {
+    console.error('\nNO SE FIJA la línea base: hay filtros sin medir. Repite el barrido.');
+    process.exit(2);
+  }
+  // `...base` conserva lo escrito a mano, como por_que_se_aceptan: hasta la 1.16 esta orden lo borraba.
   writeFileSync(BASE, `${JSON.stringify({
+    ...base,
     medido_el: new Date().toISOString().slice(0, 10),
     filtros_barridos: limpios + sucios.length,
     descartes_aceptados: medido,
+    pubmed,
+    medidas,
   }, null, 2)}\n`);
   console.log(`\nlínea base fijada: ${Object.keys(medido).length} filtro(s) con descartes aceptados.`);
   process.exit(0);
 }
 
-let base = null;
-try { base = JSON.parse(readFileSync(BASE, 'utf8')); } catch { /* sin línea base todavía */ }
+const noMedidos = falloTransporte.length + noEvaluables.length;
 if (!base) {
-  console.log('\nNo hay línea base. Tría lo de arriba y fíjala con: node scripts/sweep-filters.mjs --fijar-base');
-  process.exit(falloTransporte.length > 0 || noEvaluables.length > 0 ? 2 : 0);
+  console.log('\nNo hay línea base que leer, así que no se ha comparado nada: no es un aprobado. Tría lo de arriba y fíjala con: node scripts/sweep-filters.mjs --fijar-base');
+  process.exit(codigoDeSalida({ hayBase: false, cambios: 0, sinMedir: noMedidos, sinComparar: 0 }));
 }
 
 const aceptados = base.descartes_aceptados ?? {};
@@ -129,6 +149,7 @@ for (const [f, terms] of Object.entries(medido)) {
   for (const t of terms) if (!ya.has(t)) nuevos.push(`${f}: ${t}`);
 }
 for (const [f, terms] of Object.entries(aceptados)) {
+  if (!Object.hasOwn(medidas, f)) continue; // sin medida hoy no se sabe si el descarte sigue
   const hoy = new Set(medido[f] ?? []);
   for (const t of terms) if (!hoy.has(t)) resueltos.push(`${f}: ${t}`);
 }
@@ -149,6 +170,23 @@ if (nuevos.length) {
   console.log('  Y comprueba si la forma sin comillas vive: medido el 2026-10-01, cinco terminos');
   console.log('  de cuatro filtros estaban muertos SOLO por ir entrecomillados.');
 }
-if (!nuevos.length && !resueltos.length) console.log('sin cambios respecto a la línea base.');
+// Lo que cambia sin descartar nada: recuentos y traducciones (sweep-compare.mjs).
+const c = compararMedidas(base, { pubmed, medidas });
+console.log(`PubMed: ${base.pubmed?.dbbuild ?? 'sin registrar'} en la base, ${pubmed?.dbbuild ?? 'sin identificar'} hoy.`);
+if (c.avisos.length) {
+  console.log(`\nRECUENTOS QUE CAMBIAN DE FORMA ANÓMALA (${c.avisos.length}):`);
+  for (const a of c.avisos) console.log(`  ! ${a}`);
+  console.log('\nMira qué término ha cambiado de traducción antes de editar el filtro o de fijar otra base.');
+}
+if (c.traducciones.length) {
+  console.log(`\nTraducción distinta en ${c.traducciones.length} filtro(s); es normal tras el cambio anual de MeSH: ${c.traducciones.join(', ')}`);
+}
+const sinMedir = new Set([...falloTransporte, ...noEvaluables].map(([f]) => f));
+const pendientes = c.sinComparar.filter((x) => !sinMedir.has(x.split(':')[0]));
+if (pendientes.length) {
+  console.log(`\nSIN COMPARAR (${pendientes.length}): no es un aprobado. Fija la base cuando lo hayas revisado:`);
+  for (const p of pendientes) console.log(`  ? ${p}`);
+}
+if (!nuevos.length && !resueltos.length && !c.avisos.length && !pendientes.length) console.log('sin cambios respecto a la línea base.');
 
-process.exit(nuevos.length > 0 ? 1 : (falloTransporte.length > 0 || noEvaluables.length > 0 ? 2 : 0));
+process.exit(codigoDeSalida({ hayBase: true, cambios: nuevos.length + c.avisos.length, sinMedir: noMedidos, sinComparar: pendientes.length }));

@@ -286,8 +286,11 @@ Envía a cada uno **su** URL. Solo tienen que hacer B4. No necesitan Cloudflare,
 - **Cerrado por defecto:** sin claves válidas no atiende (503). Una ruta o clave desconocida devuelve 404,
   sin pistas. Una petición de navegador desde un origen no declarado, 403. Un cuerpo de más de 64 KiB,
   413, sin llegar a leerlo entero. Una ráfaga que no cabe en la cola se rechaza.
-- **Límites conocidos:** el espaciado entre llamadas a NCBI es por instancia, no global, y no hay
-  reintentos: un 429 o un 502 de NCBI llegan como error declarado, nunca como un cero.
+- **Reintentos (1.17.0):** si NCBI contesta 429, 500, 502, 503 o 504, el servidor repite la misma petición
+  hasta dos veces, sin alargar el tiempo máximo de la llamada y respetando `Retry-After`. El recibo dice el
+  desenlace de cada envío en `ncbi_attempts`, que solo aparece si hubo reintento. Agotados, llega como error
+  declarado, nunca como un cero.
+- **Límites conocidos:** el espaciado entre llamadas a NCBI es por instancia, no global.
 
 ## Pruebas
 

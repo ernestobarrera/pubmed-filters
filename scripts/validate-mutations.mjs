@@ -32,6 +32,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseTramo, enTramo } from './mutation-shard.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -2508,6 +2509,207 @@ const MUTACIONES = [
     a: '        []);',
     rompe: 'X36',
   },
+  // 1.17.0: reintentos, línea base de la batería, barrido con recuentos y puerta repartida.
+  {
+    id: "M34-SIN-REINTENTO",
+    porque: "un 429 vuelve a perder la búsqueda a la primera",
+    fichero: "mcp/protocol.mjs",
+    de: "export const RETRY_STATUSES = [429, 500, 502, 503, 504];",
+    a: "export const RETRY_STATUSES = [];",
+    rompe: "M34",
+  },
+  {
+    id: "M34-REPITE-LO-DEFINITIVO",
+    porque: "un 400 o un 414 se repiten: son errores de la petición, no de NCBI",
+    fichero: "mcp/protocol.mjs",
+    de: "export const RETRY_STATUSES = [429, 500, 502, 503, 504];",
+    a: "export const RETRY_STATUSES = [400, 404, 413, 414, 429, 500, 502, 503, 504];",
+    rompe: "M34",
+  },
+  {
+    id: "M34-SIN-TOPE",
+    porque: "se insiste una vez más de lo declarado",
+    fichero: "mcp/protocol.mjs",
+    de: "if (i >= waits.length ||",
+    a: "if (i > waits.length ||",
+    rompe: "M34",
+  },
+  {
+    id: "M34-RECIBO-CALLA-BUSCAR",
+    porque: "el recibo de búsqueda no dice que hubo reintento",
+    fichero: "mcp/protocol.mjs",
+    de: "const structured = { run, ...receipt, ...retried() };",
+    a: "const structured = { run, ...receipt };",
+    rompe: "M34",
+  },
+  {
+    id: "M34-SIEMPRE-EL-CAMPO",
+    porque: "el campo sale sin reintento y cambia la forma de todos los recibos",
+    fichero: "mcp/protocol.mjs",
+    de: "attemptLog.length > 1 ? { ncbi_attempts",
+    a: "attemptLog.length > 0 ? { ncbi_attempts",
+    rompe: "M34",
+  },
+  {
+    id: "M34-RECIBO-CALLA-LEER",
+    porque: "el recibo de lectura no dice que hubo reintento",
+    fichero: "scripts/fetch-core.mjs",
+    de: "...(env.attempt_log.length > 1 ?",
+    a: "...(env.attempt_log.length > 99 ?",
+    rompe: "M34",
+  },
+  {
+    id: "M34-RECIBO-CALLA-CRIBAR",
+    porque: "el recibo de cribado no dice que hubo reintento",
+    fichero: "scripts/summary-core.mjs",
+    de: "...(env.attempt_log.length > 1 ?",
+    a: "...(env.attempt_log.length > 99 ?",
+    rompe: "M34",
+  },
+  {
+    id: "M35-SIN-COLA",
+    porque: "los reintentos se saltan la cola y suben el ritmo real a NCBI",
+    fichero: "mcp/protocol.mjs",
+    de: " || !(await turn(init?.signal))",
+    a: "",
+    rompe: "M35",
+  },
+  {
+    id: "M35-IGNORA-RETRY-AFTER",
+    porque: "NCBI pide esperar 60 s y se insiste antes",
+    fichero: "mcp/protocol.mjs",
+    de: "const wait = Math.max(waits[i], retryAfterMs(response));",
+    a: "const wait = waits[i];",
+    rompe: "M35",
+  },
+  {
+    id: "M35-IGNORA-EL-PLAZO",
+    porque: "la espera no respeta el plazo y alarga la llamada",
+    fichero: "mcp/protocol.mjs",
+    de: "  signal?.addEventListener('abort', onAbort, { once: true });\n});",
+    a: "});",
+    rompe: "M35",
+  },
+  {
+    id: "M34-OLVIDA-500-Y-504",
+    porque: "un 500 o un 504 vuelven a perder la búsqueda",
+    fichero: "mcp/protocol.mjs",
+    de: "export const RETRY_STATUSES = [429, 500, 502, 503, 504];",
+    a: "export const RETRY_STATUSES = [429, 502, 503];",
+    rompe: "M34",
+  },
+  {
+    id: "M35-IGNORA-LA-FECHA",
+    porque: "un Retry-After en fecha HTTP se toma por cero",
+    fichero: "mcp/protocol.mjs",
+    de: "Date.parse(value) - Date.now()",
+    a: "0",
+    rompe: "M35",
+  },
+  {
+    id: "M35-TURNO-SIN-PLAZO",
+    porque: "el reintento espera su turno aunque el plazo de la llamada haya vencido",
+    fichero: "mcp/protocol.mjs",
+    de: "await turn(init?.signal)",
+    a: "await turn()",
+    rompe: "M35",
+  },
+  {
+    id: "M35-CUERPO-RETENIDO",
+    porque: "el cuerpo del fallo queda sin soltar mientras se espera",
+    fichero: "mcp/protocol.mjs",
+    de: "      response.body?.cancel?.().catch(() => {});\n",
+    a: "",
+    rompe: "M35",
+  },
+  {
+    id: "M35-TURNO-PERDIDO",
+    porque: "un reintento vencido deja ocupado un turno que nadie usa",
+    fichero: "mcp/protocol.mjs",
+    de: "    if (next === reservado) next -= minMs;\n",
+    a: "",
+    rompe: "M35",
+  },
+  {
+    id: "M35-CUERPO-DE-BUSQUEDA",
+    porque: "ESearch falla sin soltar el cuerpo de la respuesta",
+    fichero: "scripts/esearch.mjs",
+    de: "  if (!response.ok) response.body?.cancel?.().catch(() => {});\n",
+    a: "",
+    rompe: "M35",
+  },
+  {
+    id: "K13-ERROR-CUENTA",
+    porque: "un recuento que llega con un ERROR de PubMed vale como medida",
+    fichero: "scripts/sweep-compare.mjs",
+    de: "\n  && !juicio.problems.some((p) => p.startsWith('ERROR_FATAL:'))",
+    a: "",
+    rompe: "K13",
+  },
+  {
+    id: "K13-BASE-AUSENTE-APRUEBA",
+    porque: "sin línea base el barrido sale en verde",
+    fichero: "scripts/sweep-compare.mjs",
+    de: "return !hayBase || sinMedir",
+    a: "return sinMedir",
+    rompe: "K13",
+  },
+  {
+    id: "K14-PUERTA-CONFORMISTA",
+    porque: "la puerta se da por buena con que pase uno de los dos trabajos",
+    fichero: ".github/workflows/validate.yml",
+    de: "= success && test",
+    a: "= success || test",
+    rompe: "K14",
+  },
+  {
+    id: "K12-CASO-SIN-BASE",
+    porque: "un caso nuevo entra sin línea base y la batería queda siempre en rojo",
+    fichero: "scripts/eval/baseline.json",
+    de: "\"L\": {",
+    a: "\"L2\": {",
+    rompe: "K12",
+  },
+  {
+    id: "K13-CAIDA-CALLA",
+    porque: "una caída del 4,7 % sin descartes pasa en silencio",
+    fichero: "scripts/sweep-compare.mjs",
+    de: "export const CAIDA_MAX = 0.01;",
+    a: "export const CAIDA_MAX = 0.05;",
+    rompe: "K13",
+  },
+  {
+    id: "K13-EDITADO-APRUEBA",
+    porque: "un filtro editado se da por comparado",
+    fichero: "scripts/sweep-compare.mjs",
+    de: "if (b.consulta_sha256 !== m.consulta_sha256)",
+    a: "if (false)",
+    rompe: "K13",
+  },
+  {
+    id: "K13-SIN-BASE-APRUEBA",
+    porque: "un filtro sin medida en la base no se declara",
+    fichero: "scripts/sweep-compare.mjs",
+    de: "if (!b) { sinComparar.push(`${f}: sin medida en la línea base`); continue; }",
+    a: "if (!b) continue;",
+    rompe: "K13",
+  },
+  {
+    id: "K14-TRAMO-PIERDE",
+    porque: "el reparto deja fuera mutaciones",
+    fichero: "scripts/mutation-shard.mjs",
+    de: "i % n === k - 1",
+    a: "i % (n + 1) === k - 1",
+    rompe: "K14",
+  },
+  {
+    id: "K14-CI-INCOMPLETA",
+    porque: "la CI lanza nueve de diez tramos y sale verde",
+    fichero: ".github/workflows/validate.yml",
+    de: "7, 8, 9, 10]",
+    a: "7, 8, 9]",
+    rompe: "K14",
+  },
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -2547,6 +2749,16 @@ const correrSuite = () => {
 // Y si git no se puede comprobar, se ABORTA. Antes continuaba «con restauración en finally», que es
 // confiar la seguridad justo a lo que no basta.
 const EN_CI = Boolean(process.env.CI);
+
+// `--tramo k/n` corre solo una parte de la tabla (mutation-shard.mjs). Sin él, todas, como siempre.
+const pedido = process.argv.indexOf('--tramo');
+const tramo = pedido === -1 ? { k: 1, n: 1 } : parseTramo(process.argv[pedido + 1]);
+if (!tramo) {
+  console.error('ABORTA: --tramo espera k/n con 1 <= k <= n, por ejemplo 3/10.');
+  process.exit(2);
+}
+const TANDA = enTramo(MUTACIONES, tramo);
+console.log(`tramo ${tramo.k}/${tramo.n}: ${TANDA.length} de ${MUTACIONES.length} mutaciones\n`);
 let RAIZ = ROOT;
 let worktree = null;
 
@@ -2597,7 +2809,7 @@ console.log('base  la suite sin mutar está en verde\n');
 const pass = [];
 const fallo = [];
 
-for (const m of MUTACIONES) {
+for (const m of TANDA) {
   const ruta = join(RAIZ, m.fichero);
   const original = readFileSync(ruta, 'utf8');
   if (!original.includes(m.de)) {

@@ -28,6 +28,7 @@ import { fileURLToPath } from 'node:url';
 import { parseFilter, compose } from '../parse-filter.mjs';
 import { runExact, sha256 } from '../exact-core.mjs';
 import { runContext } from '../pubmed-exact.mjs';
+import { retryingFetch } from '../../mcp/protocol.mjs';
 import { roleConformance } from './conformance.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -59,18 +60,21 @@ function unnecessaryActivations(kase, passes) {
     .filter((f) => nonCore.has(f) && ['population_setting', 'editorial'].includes(roleOf[f])).map((f) => `${p.id}:${f}`));
 }
 
-// Un 5xx de NCBI es transitorio: se repite la MISMA consulta, hasta tres veces. Nunca se acorta ni se
-// toca (transport_carries_the_whole_query); un 413/414 no se repite, es un fallo de transporte.
+// Un 429 o un 5xx de NCBI es transitorio: se repite la MISMA consulta con la política del servidor, que respeta
+// Retry-After (retryingFetch). Nunca se acorta ni se toca (transport_carries_the_whole_query). Si aun así no hay
+// respuesta, no se ha medido nada: código 2, que no es «PubMed ha cambiado».
 let reintentos = 0;
 async function run(term, retmax) {
-  for (let intento = 1; ; intento++) {
-    await sleep(PAUSE * intento);
-    try {
-      return await runExact(term, { retmax, apiKey: KEY, tool: 'pubmed-filters-eval' });
-    } catch (err) {
-      if (intento >= 3 || !/^HTTP 5\d\d$/.test(err.message)) throw err;
-      reintentos++;
-    }
+  await sleep(PAUSE);
+  const log = [];
+  try {
+    const recibo = await runExact(term, { retmax, apiKey: KEY, tool: 'pubmed-filters-eval', fetcher: retryingFetch(fetch, { log }) });
+    reintentos += log.length - 1;
+    return recibo;
+  } catch (err) {
+    reintentos += Math.max(0, log.length - 1);
+    console.error(`\nNO SE PUDO MEDIR: ${err.message}`);
+    process.exit(2);
   }
 }
 
@@ -83,7 +87,7 @@ const results = {
   note: 'Strategy keys (risk_under_1_10, conformant_1_10, contract_1_11, forbidden_1_11) are hand-composed readings of each contract version, all run against this tree.',
   cases: {},
 };
-process.on('exit', () => { if (reintentos) console.log(`(reintentos por 5xx de NCBI: ${reintentos})`); });
+process.on('exit', () => { if (reintentos) console.log(`(reintentos por 429 o 5xx de NCBI: ${reintentos})`); });
 
 // Antes de gastar una sola consulta: ¿respetan las estrategias 1.11 el papel declarado de cada faceta?
 const conformidad = roleConformance(spec, roleOf);
@@ -162,4 +166,7 @@ if (process.argv.includes('--fijar-base')) {
   const graves = costes.filter((c) => c.grave);
   console.log(changed.length ? `\nCAMBIOS respecto a la línea base: ${changed.join(', ')}` : '\nsin cambios de retención, activaciones ni consultas.');
   process.exit(changed.length || graves.length ? 1 : 0);
+} else {
+  console.error('\nNo hay línea base, así que no se ha comparado nada: no es un aprobado. Fíjala con --fijar-base.');
+  process.exit(2);
 }

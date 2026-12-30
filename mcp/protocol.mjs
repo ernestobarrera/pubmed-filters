@@ -645,13 +645,69 @@ const fail = (id, code, message) => ({ jsonrpc: '2.0', id, error: { code, messag
 export const MAX_QUEUE_MS = 15000;
 function makeThrottle(minMs, maxQueueMs = MAX_QUEUE_MS) {
   let next = 0;
-  return async () => {
+  // Con `signal`, deja de esperar en cuanto vence y devuelve el turno si nadie ha reservado detrás.
+  return async (signal) => {
     const now = Date.now();
     const wait = Math.max(0, next - now);
     if (wait > maxQueueMs) return false;
     next = Math.max(now, next) + minMs;
-    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-    return true;
+    if (wait === 0) return true;
+    const reservado = next;
+    if (await pause(wait, signal)) return true;
+    if (next === reservado) next -= minMs;
+    return false;
+  };
+}
+
+/**
+ * Reintentos ante un fallo pasajero de NCBI (1.17.0): sin ellos, un 429 o un 502 pierde una búsqueda que
+ * repetida idéntica funciona.
+ *
+ * Es un envoltorio de `fetch`: reenvía la MISMA petición, sin tocarla, y solo si NCBI contestó con uno de
+ * estos códigos. Un 400, un 413/414, un cuerpo ilegible, un corte de red o un tiempo agotado no se repiten.
+ * Cada reintento pide turno en la misma cola y respeta la señal de quien llama, así que el tiempo máximo de
+ * una llamada es el de antes. Si no cabe esperar (Retry-After largo, cola llena, plazo agotado), devuelve la
+ * respuesta que ya tenía: el fallo se declara con su causa real. `log` guarda un desenlace por envío.
+ */
+export const RETRY_STATUSES = [429, 500, 502, 503, 504];
+export const RETRY_WAITS_MS = [1000, 3000];
+export const MAX_RETRY_WAIT_MS = 5000;
+
+function retryAfterMs(response) {
+  const value = String(response.headers?.get?.('retry-after') ?? '').trim();
+  if (value === '') return 0;
+  const ms = /^[0-9]+$/.test(value) ? Number(value) * 1000 : Date.parse(value) - Date.now();
+  return Number.isNaN(ms) ? 0 : Math.max(0, ms);
+}
+
+/** Espera `ms`, o deja de esperar en cuanto vence la señal. Devuelve si se llegó al final. */
+const pause = (ms, signal) => new Promise((resolve) => {
+  if (signal?.aborted) { resolve(false); return; }
+  let timer;
+  const finish = (value) => { clearTimeout(timer); signal?.removeEventListener('abort', onAbort); resolve(value); };
+  const onAbort = () => finish(false);
+  timer = setTimeout(() => finish(true), ms);
+  signal?.addEventListener('abort', onAbort, { once: true });
+});
+
+export function retryingFetch(fetcher, { waits = RETRY_WAITS_MS, turn = async () => true, log = [] } = {}) {
+  return async (url, init) => {
+    for (let i = 0; ; i++) {
+      let response;
+      try {
+        response = await fetcher(url, init);
+      } catch (e) {
+        log.push('no_response');
+        throw e;
+      }
+      log.push(`http_${response.status}`);
+      if (i >= waits.length || !RETRY_STATUSES.includes(response.status)) return response;
+      const wait = Math.max(waits[i], retryAfterMs(response));
+      if (wait > MAX_RETRY_WAIT_MS) return response;
+      // De un fallo solo se usan el código y las cabeceras: el cuerpo se suelta antes de esperar, no después.
+      response.body?.cancel?.().catch(() => {});
+      if (!(await pause(wait, init?.signal)) || !(await turn(init?.signal)) || init?.signal?.aborted) return response;
+    }
   };
 }
 
@@ -664,9 +720,12 @@ function makeThrottle(minMs, maxQueueMs = MAX_QUEUE_MS) {
  */
 export function createMcpHandler({
   apiKey = '', email = '', run = null, engine = 'mcp', fetcher, now, timeoutMs, maxQueueMs, filters = null,
+  retryWaitsMs = RETRY_WAITS_MS,
 } = {}) {
   // Un solo limitador para búsqueda, lectura y cribado: cuotas independientes multiplicarían el ritmo real a NCBI.
   const throttle = makeThrottle(apiKey ? 110 : 350, maxQueueMs);
+  // Los reintentos pasan por la misma cola: insistir no puede subir el ritmo real a NCBI.
+  const retrying = (log) => retryingFetch(fetcher ?? ((url, init) => fetch(url, init)), { waits: retryWaitsMs, turn: throttle, log });
   const tools = filters ? [TOOL, CATALOG_TOOL, GET_FILTER_TOOL, FETCH_TOOL, SUMMARY_TOOL] : [TOOL, FETCH_TOOL, SUMMARY_TOOL];
   const textResult = (structured) => ({ content: [{ type: 'text', text: JSON.stringify(structured, null, 2) }], structuredContent: structured, isError: false });
   // El recibo de lectura va como JSON compacto también en el texto: es el que mide el presupuesto (29-, §3.6).
@@ -686,7 +745,8 @@ export function createMcpHandler({
       return compactResult({ run, receipt_type: FETCH_RECEIPT_TYPE, receipt_version: FETCH_RECEIPT_VERSION, attempt_id: attemptId,
         received_at: receivedAt, rejected_before_ncbi: true, error: invalid }, true);
     }
-    const opts = { run, apiKey, email, tool: 'pubmed-filters-mcp', engine, fetcher, now, timeoutMs, attemptId, receivedAt };
+    const attemptLog = [];
+    const opts = { run, apiKey, email, tool: 'pubmed-filters-mcp', engine, fetcher: retrying(attemptLog), now, timeoutMs, attemptId, receivedAt, attemptLog };
     if (!(await throttle())) {
       const busy = await fetchFailureReceipt(args.pmids, args.context, opts, { code: 'service_busy',
         message: 'SERVICIO_OCUPADO: demasiadas llamadas en cola; vuelve a intentarlo en unos segundos' });
@@ -713,7 +773,8 @@ export function createMcpHandler({
       }
       return compactResult(rejection, true);
     }
-    const opts = { run, apiKey, email, tool: 'pubmed-filters-mcp', engine, fetcher, now, timeoutMs, attemptId, receivedAt };
+    const attemptLog = [];
+    const opts = { run, apiKey, email, tool: 'pubmed-filters-mcp', engine, fetcher: retrying(attemptLog), now, timeoutMs, attemptId, receivedAt, attemptLog };
     if (!(await throttle())) {
       const busy = await summaryFailureReceipt(args.pmids, args.context, opts, { code: 'service_busy',
         message: 'SERVICIO_OCUPADO: demasiadas llamadas en cola; vuelve a intentarlo en unos segundos' });
@@ -783,12 +844,15 @@ export function createMcpHandler({
     if (!(await throttle())) {
       return { result: toolError({ error: 'SERVICIO_OCUPADO: demasiadas búsquedas en cola; vuelve a intentarlo en unos segundos.', result_count: null }) };
     }
+    const attemptLog = [];
+    // Solo si hubo reintento: sin él, el recibo tiene la misma forma que en la 1.16.
+    const retried = () => (attemptLog.length > 1 ? { ncbi_attempts: attemptLog } : {});
     try {
       const receipt = await runExact(query, {
         retmax, retstart, ...(sort !== undefined ? { sort } : {}), apiKey, email, tool: 'pubmed-filters-mcp', engine,
-        ...(fetcher ? { fetcher } : {}), ...(now ? { now } : {}), ...(timeoutMs ? { timeoutMs } : {}),
+        fetcher: retrying(attemptLog), ...(now ? { now } : {}), ...(timeoutMs ? { timeoutMs } : {}),
       });
-      const structured = { run, ...receipt };
+      const structured = { run, ...receipt, ...retried() };
       if (used !== undefined) {
         const fidelity = filterFidelity(filters, query, used);
         structured.status = { ...structured.status, filter_fidelity: fidelity.status };
@@ -818,6 +882,7 @@ export function createMcpHandler({
           transport_failure: e instanceof TransportError,
           error: String(e?.message ?? e),
           result_count: null,
+          ...retried(),
           note: 'No es un recuento de cero ni un resultado vacío: la consulta no produjo un resultado utilizable.',
         }),
       };

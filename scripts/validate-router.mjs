@@ -23,6 +23,8 @@ import { parseFilter, parseMetadata, isNegation, compose, hasEmbeddedDateLimit, 
   from './parse-filter.mjs';
 import { buildCatalog, serialize as serializeCatalog, CATALOG_PATH } from './catalog.mjs';
 import { roleConformance } from './eval/conformance.mjs';
+import { compararMedidas, esMedible, codigoDeSalida } from './sweep-compare.mjs';
+import { parseTramo, enTramo } from './mutation-shard.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURES = join(ROOT, 'scripts', 'fixtures');
@@ -729,6 +731,66 @@ check('K6', conformidadEval.length === 0 && casosEval.cases.some((c) => (c.facet
     ? 'las estrategias 1.11 respetan el papel de cada faceta, con al menos un control positivo y uno negativo'
     : conformidadEval.join('; ')}`);
 
+// K12 (1.17.0). Un caso sin línea base deja la batería siempre en rojo, y un rojo permanente no avisa de nada:
+// el de lumbalgia estuvo así del 2026-10-26 al 2026-12-30. Y una entrada sin caso compara con algo que ya no existe.
+const baseEval = JSON.parse(read('scripts/eval/baseline.json'));
+const clavesEval = (cases, de) => cases.flatMap(([id, x]) => de(x).map(([v, ps]) => `${id}.${v}:${ps.map((p) => p.id).join('+')}`)).sort();
+const enCasos = clavesEval(casosEval.cases.map((k) => [k.id, k]), (k) => Object.entries(k.strategies));
+const enBase = clavesEval(Object.entries(baseEval.cases ?? {}), (k) => Object.entries(k.versions).map(([v, o]) => [v, o.passes]));
+const desajusteEval = [...enCasos.filter((x) => !enBase.includes(x)).map((x) => `${x} sin línea base`),
+  ...enBase.filter((x) => !enCasos.includes(x)).map((x) => `${x} en la base y sin caso`)];
+check('K12', enCasos.length > 0 && desajusteEval.length === 0,
+  desajusteEval.length === 0 ? `batería: las ${enCasos.length} estrategias tienen su línea base, y no sobra ninguna`
+    : `batería: ${desajusteEval.join('; ')} (node scripts/eval/run-eval.mjs --fijar-base)`);
+
+// K13 (1.17.0). La comparación del barrido, con el caso real de MeSH 2027 y sin red.
+const med = (recuento, t = 't', q = 'q') => ({ recuento, traduccion_sha256: t, consulta_sha256: q });
+const comparar = (b, h, pb = 1000, ph = 1000) => compararMedidas({ pubmed: { count: pb }, medidas: { f: b } }, { pubmed: { count: ph }, medidas: { f: h } });
+const k13 = {
+  mesh2027: comparar(med(425292), med(405479, 't2')).avisos.length === 1,
+  crecimientoNormal: comparar(med(100000), med(101500)).avisos.length === 0,
+  caidaMinima: comparar(med(147), med(146)).avisos.length === 0 && comparar(med(100000), med(99500)).avisos.length === 0,
+  subidaRara: comparar(med(1000), med(1400)).avisos.length === 1,
+  subidaDePubmed: comparar(med(1000), med(1400), 1000, 1300).avisos.length === 0,
+  soloTraduccion: (() => { const r = comparar(med(500), med(500, 't2')); return r.avisos.length === 0 && r.traducciones.join() === 'f' && r.sinComparar.length === 0; })(),
+  editado: (() => { const r = comparar(med(500), med(5, 't', 'otra')); return r.avisos.length === 0 && r.sinComparar.length === 1; })(),
+  sinBase: compararMedidas({}, { medidas: { f: med(1) } }).sinComparar.length === 1,
+  desaparecido: compararMedidas({ medidas: { f: med(1) } }, { medidas: {} }).sinComparar.length === 1,
+  recuentoRoto: comparar(med(500), med(null)).sinComparar.length === 1,
+  medible: esMedible(inspectResponse({ count: '5', querytranslation: 'x' }, { sentQuery: 'x' }))
+    && esMedible(inspectResponse({ count: '5', querytranslation: 'x', errorlist: { phrasesnotfound: ['y'] } }, { sentQuery: 'x' })),
+  errorConRecuento: !esMedible(inspectResponse({ count: '5', querytranslation: 'x', ERROR: 'fallo' }, { sentQuery: 'x' })),
+  sinTraduccion: !esMedible(inspectResponse({ count: '5' }, { sentQuery: 'x' })),
+  sinRecuento: !esMedible(inspectResponse({ querytranslation: 'x' }, { sentQuery: 'x' })),
+  salidas: [[true, 0, 0, 0, 0], [true, 1, 1, 1, 1], [true, 0, 1, 0, 2], [true, 0, 0, 1, 2], [false, 0, 0, 0, 2]]
+    .every(([hayBase, cambios, sinMedir, sinComparar, codigo]) => codigoDeSalida({ hayBase, cambios, sinMedir, sinComparar }) === codigo),
+};
+const baseBarrido = JSON.parse(read('scripts/sweep-baseline.json'));
+// Los de recuperación y también las listas de revistas, que son las que más términos pierden.
+const conMedida = Object.keys(baseBarrido.medidas ?? {});
+const queMedir = [...allFilters, ...readdirSync(join(ROOT, 'filters/journals')).filter((f) => f.endsWith('.txt')).map((f) => `filters/journals/${f}`)];
+const sinMedida = queMedir.filter((f) => !conMedida.includes(f));
+const k13Mal = Object.entries(k13).filter(([, ok]) => !ok).map(([k]) => k);
+check('K13', k13Mal.length === 0 && sinMedida.length === 0 && typeof baseBarrido.por_que_se_aceptan === 'string',
+  k13Mal.length || sinMedida.length ? `barrido: ${[...k13Mal, ...sinMedida.map((f) => `${f} sin medida en la base`)].join('; ')}`
+    : `barrido: una caída del 4,7 % sin descartes avisa, el crecimiento normal no, una traducción nueva solo se cuenta, y lo que no se puede comparar no aprueba; ${queMedir.length} filtros con medida`);
+
+// K14 (1.17.0). Repartir la puerta no puede dejar mutaciones fuera, ni en el reparto ni en la CI.
+const tabla = Array.from({ length: 311 }, (_, i) => i);
+const reparteBien = [1, 2, 7, 10].every((n) => {
+  const todo = Array.from({ length: n }, (_, i) => enTramo(tabla, parseTramo(`${i + 1}/${n}`))).flat();
+  return todo.length === tabla.length && new Set(todo).size === tabla.length;
+});
+const tramosMalos = ['', '0/10', '11/10', '3', '3/0', 'x/10', '3/10 ', undefined].every((t) => parseTramo(t) === null);
+const ci = read('.github/workflows/validate.yml').replace(/\r\n/g, '\n');
+const enMatriz = (/tramo:\s*\[([0-9, ]+)\]/.exec(ci)?.[1] ?? '').split(',').map((x) => Number(x.trim()));
+const totalCi = Number(/--tramo \$\{\{ matrix\.tramo \}\}\/([0-9]+)/.exec(ci)?.[1]);
+const ciCompleta = totalCi > 0 && enMatriz.length === totalCi && enMatriz.every((k, i) => k === i + 1)
+  && /needs: \[suite, mutaciones\]\n\s+if: \$\{\{ always\(\) \}\}/.test(ci)
+  && ci.includes('run: test "${{ needs.suite.result }}" = success && test "${{ needs.mutaciones.result }}" = success\n');
+check('K14', reparteBien && tramosMalos && ciCompleta,
+  `puerta repartida: los tramos cubren cada mutación una vez, uno mal escrito se rechaza y la CI ${ciCompleta ? `lanza los ${totalCi} y exige que pasen todos` : 'NO lanza todos los tramos o no los exige'}`);
+
 check('C7', typeof qec.rule_for_headings === 'string'
   && qec.rule_for_headings.includes('db=pubmed')
   && qec.rule_for_headings.includes('db=mesh')
@@ -793,23 +855,25 @@ check('C11', ciega.length > 0 && ciegaMal.length === 0
 //      cuerpo idéntico a la consulta. Así caen un GET, un GET condicional para consultas cortas y un
 //      truncado. Un 414 simulado debe acabar en fallo de transporte, nunca en un recuento.
 // Desde la 1.14.0 hay un segundo servicio, EFetch, con su propio módulo (scripts/efetch.mjs), y desde la
-// 1.15.0 un tercero, ESummary (scripts/esummary.mjs): cada módulo de transporte nombra solo el suyo, y
+// 1.15.0 un tercero, ESummary (scripts/esummary.mjs), y desde la 1.17.0 EInfo (scripts/einfo.mjs): cada módulo de transporte nombra solo el suyo, y
 // nadie más nombra E-utilities.
 const ESEARCH_MODULE = 'scripts/esearch.mjs';
 const EFETCH_MODULE = 'scripts/efetch.mjs';
 const ESUMMARY_MODULE = 'scripts/esummary.mjs';
-const SERVICIOS = { [ESEARCH_MODULE]: /esearch\.fcgi/, [EFETCH_MODULE]: /efetch\.fcgi/, [ESUMMARY_MODULE]: /esummary\.fcgi/ };
+const EINFO_MODULE = 'scripts/einfo.mjs';
+const SERVICIOS = { [ESEARCH_MODULE]: /esearch\.fcgi/, [EFETCH_MODULE]: /efetch\.fcgi/, [ESUMMARY_MODULE]: /esummary\.fcgi/,
+  [EINFO_MODULE]: /einfo\.fcgi/ };
 const scriptsConServicio = readdirSync(join(ROOT, 'scripts')).filter((f) => f.endsWith('.mjs'))
   .map((f) => `scripts/${f}`)
   .filter((f) => f !== router.conformance.test_suite && !Object.hasOwn(SERVICIOS, f)
-    && /eutils\.ncbi\.nlm\.nih\.gov|esearch\.fcgi|efetch\.fcgi|esummary\.fcgi/.test(read(f)));
+    && /eutils\.ncbi\.nlm\.nih\.gov|esearch\.fcgi|efetch\.fcgi|esummary\.fcgi|einfo\.fcgi/.test(read(f)));
 const cruzados = Object.keys(SERVICIOS).filter((f) => Object.entries(SERVICIOS).some(([g, otro]) => g !== f && otro.test(read(f))));
 const ejecutanSinModulo = ['scripts/quickstart.mjs', 'scripts/sweep-filters.mjs', 'scripts/exact-core.mjs']
   .filter((f) => !/from '\.\/esearch\.mjs'/.test(read(f)))
   .concat(/from '\.\/efetch\.mjs'/.test(read('scripts/fetch-core.mjs')) ? [] : ['scripts/fetch-core.mjs'])
   .concat(/from '\.\/esummary\.mjs'/.test(read('scripts/summary-core.mjs')) ? [] : ['scripts/summary-core.mjs']);
 check('C12', scriptsConServicio.length === 0 && ejecutanSinModulo.length === 0 && cruzados.length === 0,
-  `ESearch solo se llama desde ${ESEARCH_MODULE}, EFetch desde ${EFETCH_MODULE} y ESummary desde ${ESUMMARY_MODULE}: ${scriptsConServicio.length === 0
+  `ESearch solo se llama desde ${ESEARCH_MODULE}, EFetch desde ${EFETCH_MODULE}, ESummary desde ${ESUMMARY_MODULE} y EInfo desde ${EINFO_MODULE}: ${scriptsConServicio.length === 0
     && ejecutanSinModulo.length === 0 && cruzados.length === 0 ? 'sí'
     : `servicio nombrado fuera ${JSON.stringify(scriptsConServicio)} / sin el módulo ${JSON.stringify(ejecutanSinModulo)} / cruzados ${JSON.stringify(cruzados)}`}`);
 
