@@ -645,13 +645,13 @@ const fail = (id, code, message) => ({ jsonrpc: '2.0', id, error: { code, messag
 export const MAX_QUEUE_MS = 15000;
 function makeThrottle(minMs, maxQueueMs = MAX_QUEUE_MS) {
   let next = 0;
-  return async () => {
+  // Con `signal`, deja de esperar en cuanto vence. El turno reservado no se devuelve: solo separa más las llamadas.
+  return async (signal) => {
     const now = Date.now();
     const wait = Math.max(0, next - now);
     if (wait > maxQueueMs) return false;
     next = Math.max(now, next) + minMs;
-    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-    return true;
+    return wait > 0 ? pause(wait, signal) : true;
   };
 }
 
@@ -699,8 +699,10 @@ export function retryingFetch(fetcher, { waits = RETRY_WAITS_MS, turn = async ()
       log.push(`http_${response.status}`);
       if (i >= waits.length || !RETRY_STATUSES.includes(response.status)) return response;
       const wait = Math.max(waits[i], retryAfterMs(response));
-      if (wait > MAX_RETRY_WAIT_MS || !(await pause(wait, init?.signal)) || !(await turn()) || init?.signal?.aborted) return response;
+      if (wait > MAX_RETRY_WAIT_MS) return response;
+      // De un fallo solo se usan el código y las cabeceras: el cuerpo se suelta antes de esperar, no después.
       response.body?.cancel?.().catch(() => {});
+      if (!(await pause(wait, init?.signal)) || !(await turn(init?.signal)) || init?.signal?.aborted) return response;
     }
   };
 }

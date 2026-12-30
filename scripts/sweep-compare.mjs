@@ -19,6 +19,19 @@ export const CAIDA_MAX = 0.01;
 export const CAIDA_MIN_REGISTROS = 20;
 export const SUBIDA_MAX = 0.25;
 
+/**
+ * ¿Sirve de medida esta respuesta? `juicio` es lo que devuelve inspectResponse. Un recuento que llega junto a un
+ * ERROR de PubMed, o sin la traducción que ejecutó, no mide el filtro aunque sea un número (Codex, 2026-12-30).
+ */
+export const esMedible = (juicio) => juicio.countIsValid && juicio.verifiable
+  && !juicio.problems.some((p) => p.startsWith('ERROR_FATAL:'));
+
+/** 1 = algo ha cambiado; 2 = no se pudo comprobar, tampoco si falta la línea base; 0 = comparado y sin cambios. */
+export function codigoDeSalida({ hayBase, cambios, sinMedir, sinComparar }) {
+  if (hayBase && cambios > 0) return 1;
+  return !hayBase || sinMedir > 0 || sinComparar > 0 ? 2 : 0;
+}
+
 export function compararMedidas(base, hoy) {
   const avisos = [];
   const traducciones = [];

@@ -34,7 +34,7 @@ import { fileURLToPath } from 'node:url';
 import { parseFilter, isNegation, inspectResponse } from './parse-filter.mjs';
 import { esearch as esearchPost, TransportError } from './esearch.mjs';
 import { sha256 } from './exact-core.mjs';
-import { compararMedidas } from './sweep-compare.mjs';
+import { compararMedidas, esMedible, codigoDeSalida } from './sweep-compare.mjs';
 import { pubmedVersion } from './einfo.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -90,11 +90,12 @@ for (const f of files) {
   // Con la consulta enviada: lo que PubMed descarta sin avisar (etiquetas ignoradas, asteriscos
   // tipográficos) no sale en `dropped`, y sin ella esta barrida lo llamaba limpio (Codex, 2026-10-08).
   const juicio = inspectResponse(r, { sentQuery: term });
+  if (!esMedible(juicio)) { noEvaluables.push([f, juicio.problems.join(' ')]); continue; }
   const descartes = [...juicio.dropped, ...juicio.unknownTags, ...juicio.lookalikes];
   if (descartes.length > 0) sucios.push([f, Number(r.count), descartes]);
   else limpios += 1;
-  medidas[f] = { recuento: juicio.countIsValid ? Number(r.count) : null, consulta_sha256: await sha256(term),
-    traduccion_sha256: await sha256(String(r.querytranslation ?? '')) };
+  medidas[f] = { recuento: Number(r.count), consulta_sha256: await sha256(term),
+    traduccion_sha256: await sha256(r.querytranslation) };
 }
 
 console.log(`limpios: ${limpios}   con términos descartados: ${sucios.length}   `
@@ -134,9 +135,10 @@ if (process.argv.includes('--fijar-base')) {
   process.exit(0);
 }
 
+const noMedidos = falloTransporte.length + noEvaluables.length;
 if (!base) {
-  console.log('\nNo hay línea base. Tría lo de arriba y fíjala con: node scripts/sweep-filters.mjs --fijar-base');
-  process.exit(falloTransporte.length > 0 || noEvaluables.length > 0 ? 2 : 0);
+  console.log('\nNo hay línea base que leer, así que no se ha comparado nada: no es un aprobado. Tría lo de arriba y fíjala con: node scripts/sweep-filters.mjs --fijar-base');
+  process.exit(codigoDeSalida({ hayBase: false, cambios: 0, sinMedir: noMedidos, sinComparar: 0 }));
 }
 
 const aceptados = base.descartes_aceptados ?? {};
@@ -186,5 +188,4 @@ if (pendientes.length) {
 }
 if (!nuevos.length && !resueltos.length && !c.avisos.length && !pendientes.length) console.log('sin cambios respecto a la línea base.');
 
-process.exit(nuevos.length > 0 || c.avisos.length > 0 ? 1
-  : (falloTransporte.length > 0 || noEvaluables.length > 0 || pendientes.length > 0 ? 2 : 0));
+process.exit(codigoDeSalida({ hayBase: true, cambios: nuevos.length + c.avisos.length, sinMedir: noMedidos, sinComparar: pendientes.length }));

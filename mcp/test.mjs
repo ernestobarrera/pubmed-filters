@@ -804,6 +804,7 @@ const buscar34 = async (codigos, extra = {}, opciones = {}) => {
 };
 const uno34 = await buscar34([429]);
 const dos34 = await buscar34([502, 503]);
+const resto34 = await Promise.all([500, 504].map((c) => buscar34([c])));
 const agotado34 = await buscar34([429, 429, 429, 429]);
 const limpio34 = await buscar34([]);
 const noRepite34 = await Promise.all([400, 404, 413, 414].map((c) => buscar34([c])));
@@ -819,6 +820,7 @@ const leeFallo34 = (await leerCon(createMcpHandler({ fetcher: leeMal34.fetcher, 
 const iguales = (envios) => new Set(envios.map((e) => `${e.url} ${e.cuerpo}`)).size === 1;
 check('M34', uno34.r.isError === false && uno34.sc.status.query_integrity === 'verified' && uno34.sc.ncbi_attempts?.join() === 'http_429,http_200'
   && uno34.envios.length === 2 && iguales(uno34.envios) && dos34.sc.ncbi_attempts?.join() === 'http_502,http_503,http_200' && dos34.envios.length === 3
+  && resto34.every((x) => x.r.isError === false && x.envios.length === 2)
   && agotado34.r.isError === true && agotado34.sc.result_count === null && agotado34.sc.error === 'HTTP 429' && agotado34.envios.length === 3
   && agotado34.sc.ncbi_attempts?.join() === 'http_429,http_429,http_429'
   && !('ncbi_attempts' in limpio34.sc) && limpio34.envios.length === 1
@@ -833,21 +835,35 @@ check('M34', uno34.r.isError === false && uno34.sc.status.query_integrity === 'v
   + ' un 400, 404, 413, 414, un cuerpo ilegible o un corte de red no se repiten; sin reintento, el recibo no lleva el campo; vale para buscar, leer y cribar');
 
 // M35. Insistir no puede alargar la llamada más de lo que ya duraba ni saltarse la cola.
+const { retryingFetch: retryingFetch35, RETRY_WAITS_MS } = await import('./protocol.mjs');
 const lento35 = Date.now();
 const largo35 = await buscar34([429], {}, { cabeceras: { 'retry-after': '60' } });
 const plazo35 = await buscar34([429], { retryWaitsMs: [4000], timeoutMs: 150 });
 const duracion35 = Date.now() - lento35;
+const fecha35 = await buscar34([429], {}, { cabeceras: { 'retry-after': new Date(Date.now() + 60000).toUTCString() } });
+// Con la cola ocupada por otras dos búsquedas, el turno del reintento llega después del plazo: no se espera.
+const cola35 = createMcpHandler({ fetcher: guion([429]).fetcher, run: RUN, retryWaitsMs: [0], timeoutMs: 150 });
+const inicioCola35 = Date.now();
+const primera35 = cola35(llamada(810, CONSULTA_BUENA)).then((x) => ({ sc: x.result.structuredContent, ms: Date.now() - inicioCola35 }));
+const detras35 = [cola35(llamada(811, CONSULTA_BUENA)), cola35(llamada(812, CONSULTA_BUENA))];
+const enCola35 = await primera35;
+await Promise.all(detras35);
+// El cuerpo del fallo se suelta antes de esperar, aunque luego no haya reintento.
+let soltado35 = false;
+const conCuerpo35 = async () => ({ status: 429, headers: new Headers(), body: { cancel: async () => { soltado35 = true; } } });
+await retryingFetch35(conCuerpo35, { waits: [0], turn: async () => false })('https://x.example', {});
 const corto35 = await buscar34([429], {}, { cabeceras: { 'retry-after': '0' } });
 let turnos35 = 0;
-const { retryingFetch, RETRY_WAITS_MS } = await import('./protocol.mjs');
 const conTurno = guion([429, 429]);
-const respuestaTurno = await retryingFetch(conTurno.fetcher, { waits: [0, 0], turn: async () => { turnos35++; return turnos35 < 2; } })('https://x.example', {});
+const respuestaTurno = await retryingFetch35(conTurno.fetcher, { waits: [0, 0], turn: async () => { turnos35++; return turnos35 < 2; } })('https://x.example', {});
 check('M35', largo35.envios.length === 1 && largo35.r.isError === true && largo35.sc.error === 'HTTP 429'
   && plazo35.envios.length === 1 && plazo35.sc.error === 'HTTP 429' && duracion35 < 2500 && corto35.envios.length === 2
+  && fecha35.envios.length === 1 && fecha35.sc.error === 'HTTP 429'
+  && enCola35.sc.error === 'HTTP 429' && enCola35.ms < 900 && soltado35
   && turnos35 === 2 && conTurno.envios.length === 2 && respuestaTurno.status === 429
   && RETRY_WAITS_MS.length === 2 && RETRY_WAITS_MS.every((w) => w >= 1000 && w <= 5000),
   `un Retry-After largo o un plazo agotado no esperan (${duracion35} ms los dos) y declaran el 429, no un tiempo agotado;`
-  + ' cada reintento pide turno en la cola común y, sin turno, no se envía');
+  + ' cada reintento pide turno en la cola común y, sin turno o sin plazo, no se envía');
 
 // --- Transporte HTTP del Worker ------------------------------------------------------------------
 

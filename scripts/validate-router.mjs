@@ -23,7 +23,7 @@ import { parseFilter, parseMetadata, isNegation, compose, hasEmbeddedDateLimit, 
   from './parse-filter.mjs';
 import { buildCatalog, serialize as serializeCatalog, CATALOG_PATH } from './catalog.mjs';
 import { roleConformance } from './eval/conformance.mjs';
-import { compararMedidas } from './sweep-compare.mjs';
+import { compararMedidas, esMedible, codigoDeSalida } from './sweep-compare.mjs';
 import { parseTramo, enTramo } from './mutation-shard.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -757,6 +757,13 @@ const k13 = {
   sinBase: compararMedidas({}, { medidas: { f: med(1) } }).sinComparar.length === 1,
   desaparecido: compararMedidas({ medidas: { f: med(1) } }, { medidas: {} }).sinComparar.length === 1,
   recuentoRoto: comparar(med(500), med(null)).sinComparar.length === 1,
+  medible: esMedible(inspectResponse({ count: '5', querytranslation: 'x' }, { sentQuery: 'x' }))
+    && esMedible(inspectResponse({ count: '5', querytranslation: 'x', errorlist: { phrasesnotfound: ['y'] } }, { sentQuery: 'x' })),
+  errorConRecuento: !esMedible(inspectResponse({ count: '5', querytranslation: 'x', ERROR: 'fallo' }, { sentQuery: 'x' })),
+  sinTraduccion: !esMedible(inspectResponse({ count: '5' }, { sentQuery: 'x' })),
+  sinRecuento: !esMedible(inspectResponse({ querytranslation: 'x' }, { sentQuery: 'x' })),
+  salidas: [[true, 0, 0, 0, 0], [true, 1, 1, 1, 1], [true, 0, 1, 0, 2], [true, 0, 0, 1, 2], [false, 0, 0, 0, 2]]
+    .every(([hayBase, cambios, sinMedir, sinComparar, codigo]) => codigoDeSalida({ hayBase, cambios, sinMedir, sinComparar }) === codigo),
 };
 const baseBarrido = JSON.parse(read('scripts/sweep-baseline.json'));
 // Los de recuperación y también las listas de revistas, que son las que más términos pierden.
@@ -775,11 +782,12 @@ const reparteBien = [1, 2, 7, 10].every((n) => {
   return todo.length === tabla.length && new Set(todo).size === tabla.length;
 });
 const tramosMalos = ['', '0/10', '11/10', '3', '3/0', 'x/10', '3/10 ', undefined].every((t) => parseTramo(t) === null);
-const ci = read('.github/workflows/validate.yml');
+const ci = read('.github/workflows/validate.yml').replace(/\r\n/g, '\n');
 const enMatriz = (/tramo:\s*\[([0-9, ]+)\]/.exec(ci)?.[1] ?? '').split(',').map((x) => Number(x.trim()));
 const totalCi = Number(/--tramo \$\{\{ matrix\.tramo \}\}\/([0-9]+)/.exec(ci)?.[1]);
 const ciCompleta = totalCi > 0 && enMatriz.length === totalCi && enMatriz.every((k, i) => k === i + 1)
-  && /needs: \[suite, mutaciones\]/.test(ci) && /needs\.mutaciones\.result/.test(ci) && /needs\.suite\.result/.test(ci);
+  && /needs: \[suite, mutaciones\]\n\s+if: \$\{\{ always\(\) \}\}/.test(ci)
+  && ci.includes('run: test "${{ needs.suite.result }}" = success && test "${{ needs.mutaciones.result }}" = success\n');
 check('K14', reparteBien && tramosMalos && ciCompleta,
   `puerta repartida: los tramos cubren cada mutación una vez, uno mal escrito se rechaza y la CI ${ciCompleta ? `lanza los ${totalCi} y exige que pasen todos` : 'NO lanza todos los tramos o no los exige'}`);
 
