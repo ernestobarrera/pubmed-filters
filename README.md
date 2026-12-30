@@ -319,6 +319,12 @@ node scripts/sweep-filters.mjs
 
 Pasa cada filtro del repositorio por PubMed y enseña qué términos descarta el motor. Un filtro
 curado es fuente de intención metodológica, **no autoridad sobre la sintaxis actual de PubMed**.
+Desde la 1.17.0 la línea base guarda también el recuento de cada filtro, la huella de su traducción y la
+versión diaria de PubMed. Así avisa de un filtro que cambia de significado sin perder ningún término: una caída
+de más del 1 % o una subida anómala salen con código 1, y lo que no se puede comparar, con código 2. Lo pasa
+cada semana `.github/workflows/vigilancia.yml`, junto con la batería dorada. La puerta de mutación admite
+`--tramo k/n` para repartirla; sin él corre entera.
+
 Barrido del 16/09/2026: 45 de 49 limpios, 4 con términos descartados, con impacto medido entre cero
 y 28 registros. Están declarados en `registry_validation.terms_pubmed_drops`.
 - La suite incluye una autoprueba: **rechaza** los tres parsers equivocados conocidos y acepta el de

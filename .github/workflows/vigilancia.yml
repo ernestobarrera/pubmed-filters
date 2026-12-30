@@ -1,0 +1,36 @@
+name: Vigilancia de PubMed
+
+# PubMed cambia sin que nadie toque el repositorio: retira encabezados, funde tipos de publicación, abre o
+# cierra traducciones. Una vez por semana se mide cada filtro y la batería dorada contra sus líneas base.
+# Un fallo aquí no bloquea nada: avisa por correo de que hay que mirar.
+#
+# LÍMITE: GitHub apaga las tareas programadas de un repositorio público tras 60 días sin actividad. Por eso
+# la fecha de la línea base se vigila también desde fuera; esto no sustituye a ese aviso.
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vigilancia-pubmed
+  cancel-in-progress: false
+
+jobs:
+  pubmed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      # 1 = PubMed ha cambiado algo; 2 = no se pudo comprobar. Ninguno de los dos es un aprobado.
+      - name: Barrido de los filtros
+        run: node scripts/sweep-filters.mjs
+      - name: Batería dorada
+        if: ${{ !cancelled() }}
+        run: node scripts/eval/run-eval.mjs

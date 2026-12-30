@@ -59,7 +59,7 @@ function unnecessaryActivations(kase, passes) {
     .filter((f) => nonCore.has(f) && ['population_setting', 'editorial'].includes(roleOf[f])).map((f) => `${p.id}:${f}`));
 }
 
-// Un 5xx de NCBI es transitorio: se repite la MISMA consulta, hasta tres veces. Nunca se acorta ni se
+// Un 429 o un 5xx de NCBI es transitorio: se repite la MISMA consulta, hasta tres veces. Nunca se acorta ni se
 // toca (transport_carries_the_whole_query); un 413/414 no se repite, es un fallo de transporte.
 let reintentos = 0;
 async function run(term, retmax) {
@@ -68,7 +68,7 @@ async function run(term, retmax) {
     try {
       return await runExact(term, { retmax, apiKey: KEY, tool: 'pubmed-filters-eval' });
     } catch (err) {
-      if (intento >= 3 || !/^HTTP 5\d\d$/.test(err.message)) throw err;
+      if (intento >= 3 || !/^HTTP (?:429|5\d\d)$/.test(err.message)) throw err;
       reintentos++;
     }
   }
@@ -83,7 +83,7 @@ const results = {
   note: 'Strategy keys (risk_under_1_10, conformant_1_10, contract_1_11, forbidden_1_11) are hand-composed readings of each contract version, all run against this tree.',
   cases: {},
 };
-process.on('exit', () => { if (reintentos) console.log(`(reintentos por 5xx de NCBI: ${reintentos})`); });
+process.on('exit', () => { if (reintentos) console.log(`(reintentos por 429 o 5xx de NCBI: ${reintentos})`); });
 
 // Antes de gastar una sola consulta: ¿respetan las estrategias 1.11 el papel declarado de cada faceta?
 const conformidad = roleConformance(spec, roleOf);

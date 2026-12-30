@@ -1,13 +1,13 @@
 {
-  "medido_el": "2026-10-16",
+  "medido_el": "2026-12-30",
   "evaluated_tree": {
-    "contract_version": "1.11.0",
+    "contract_version": "1.16.0",
     "repository": "ernestobarrera/pubmed-filters",
-    "repository_commit": "2512d8025c855f8f44461c79ffe0385e2023b638",
+    "repository_commit": "b39e6c4cffbed45b9978e832359c3bfb6cde7cdc",
     "repository_dirty": false,
-    "router_sha256": "3efff195d102fd4a8e04c95db5adc5d04789a7f58f44cb03fe9bcec77bbdaa57",
-    "catalog_sha256": "001797833217f42177d42ca4412993a4682c663657b58f13e2551f8521a3299f",
-    "cases_sha256": "3ee949d0f228989baae8717b584b4dcb5e0304eebd182ebb96c6348a6d80a97e"
+    "router_sha256": "6387e89a6d221a4415f20e284e099b135b22bad11e177490a5d6ebb79612493d",
+    "catalog_sha256": "ef965aebeecf27b793bad8551c5f1a0c49ab99135369da72a35bd2cc9ecbb336",
+    "cases_sha256": "e0964f63a1ed299e09d4a1da9b7a77fc7e3b87a290d7b0606255bf0d50f73880"
   },
   "note": "Strategy keys (risk_under_1_10, conformant_1_10, contract_1_11, forbidden_1_11) are hand-composed readings of each contract version, all run against this tree.",
   "cases": {
@@ -53,7 +53,7 @@
             {
               "id": "core",
               "unit": true,
-              "result_count": 268,
+              "result_count": 274,
               "hits": 11,
               "integrity": "verified",
               "query_sha256": "69e7a3dd54557fc1bee1a10dd8180f4855f10c4ae72e0a6c0b4a79ae1710c480"
@@ -83,7 +83,7 @@
             {
               "id": "core",
               "unit": true,
-              "result_count": 268,
+              "result_count": 274,
               "hits": 11,
               "integrity": "verified",
               "query_sha256": "69e7a3dd54557fc1bee1a10dd8180f4855f10c4ae72e0a6c0b4a79ae1710c480"
@@ -91,7 +91,7 @@
             {
               "id": "applicability",
               "unit": false,
-              "result_count": 197,
+              "result_count": 199,
               "hits": 0,
               "integrity": "verified",
               "query_sha256": "e5a8cddab1686dbef718a9b654021122b2036133ca22d887b1cc4cd0a18e3292"
@@ -127,7 +127,7 @@
             {
               "id": "core",
               "unit": true,
-              "result_count": 3314,
+              "result_count": 3340,
               "hits": 6,
               "integrity": "verified",
               "query_sha256": "666e623557bcb2094ec5a731ec53a2df4c2b72c03d4209aa905d5acc16af7728"
@@ -155,7 +155,7 @@
             {
               "id": "core",
               "unit": true,
-              "result_count": 16580,
+              "result_count": 16730,
               "hits": 7,
               "integrity": "verified",
               "query_sha256": "3dc9b52f0093049f0727aadb4514873e70b65ef845fe29d9bcc55abee51d7854"
@@ -183,7 +183,7 @@
             {
               "id": "core",
               "unit": true,
-              "result_count": 4702,
+              "result_count": 4756,
               "hits": 8,
               "integrity": "verified",
               "query_sha256": "1c42e81c85c971d4b5f1943d6206a28df5511eb2067f03fa02d9f17507e68279"
@@ -216,7 +216,7 @@
             {
               "id": "drug_ae",
               "unit": true,
-              "result_count": 147,
+              "result_count": 146,
               "hits": 13,
               "integrity": "verified",
               "query_sha256": "39a3ffdcf7222c9b1815cea6756a9ebe89713117cda554567c0050a156bc9f32"
@@ -256,7 +256,7 @@
             {
               "id": "drug_ae",
               "unit": true,
-              "result_count": 147,
+              "result_count": 146,
               "hits": 13,
               "integrity": "verified",
               "query_sha256": "39a3ffdcf7222c9b1815cea6756a9ebe89713117cda554567c0050a156bc9f32"
@@ -264,7 +264,7 @@
             {
               "id": "etiology",
               "unit": true,
-              "result_count": 126,
+              "result_count": 125,
               "hits": 13,
               "integrity": "verified",
               "query_sha256": "376dbf5be744ee86b8b6ea3a3db0b8cfcd048b31663011990d118991486c6eb0"
@@ -334,7 +334,7 @@
             {
               "id": "core",
               "unit": true,
-              "result_count": 648,
+              "result_count": 679,
               "hits": 5,
               "integrity": "verified",
               "query_sha256": "3b5cd567959c47b13ec2cc069ca8e987348f1d5b73a3082a0d69b0955b04359f"
@@ -358,7 +358,7 @@
             {
               "id": "core",
               "unit": true,
-              "result_count": 648,
+              "result_count": 679,
               "hits": 5,
               "integrity": "verified",
               "query_sha256": "3b5cd567959c47b13ec2cc069ca8e987348f1d5b73a3082a0d69b0955b04359f"
@@ -414,7 +414,7 @@
             {
               "id": "core",
               "unit": true,
-              "result_count": 1649,
+              "result_count": 1662,
               "hits": 11,
               "integrity": "verified",
               "query_sha256": "0280859a5279aa71f0766f5d56466cd8569d676dd864bc0eff3d0d3679d515f1"
@@ -444,7 +444,7 @@
             {
               "id": "core",
               "unit": true,
-              "result_count": 1649,
+              "result_count": 1662,
               "hits": 11,
               "integrity": "verified",
               "query_sha256": "0280859a5279aa71f0766f5d56466cd8569d676dd864bc0eff3d0d3679d515f1"
@@ -474,7 +474,7 @@
             {
               "id": "core_without_spain",
               "unit": true,
-              "result_count": 32074,
+              "result_count": 32362,
               "hits": 11,
               "integrity": "verified",
               "query_sha256": "0d736fe79b74f24944d1c7afbde373aa88aa597d61d1d5571a086e3477de6c67"
@@ -496,6 +496,63 @@
           "integrity": "verified",
           "unit_retention": "11/11",
           "missed": [],
+          "passes_run": 1,
+          "unnecessary_activations": []
+        }
+      }
+    },
+    "L": {
+      "reference_size": 2,
+      "reference_complete": false,
+      "versions": {
+        "contract_1_11": {
+          "passes": [
+            {
+              "id": "synthesis",
+              "unit": true,
+              "result_count": 60,
+              "hits": 1,
+              "integrity": "verified",
+              "query_sha256": "52f3c848faec78eb63618650218bfa4f14496e6ce030d9831fd7ca627eff8022"
+            },
+            {
+              "id": "guidelines",
+              "unit": true,
+              "result_count": 739,
+              "hits": 2,
+              "integrity": "verified",
+              "query_sha256": "aef67ae02f80a3523bfa3fd7b4a6e62312a0b5afaf2267269213b06a98776c1e"
+            }
+          ],
+          "unit_hits": [
+            "42687437",
+            "42799684"
+          ],
+          "integrity": "verified",
+          "unit_retention": "2/2",
+          "missed": [],
+          "passes_run": 2,
+          "unnecessary_activations": []
+        },
+        "forbidden_1_14_1": {
+          "passes": [
+            {
+              "id": "guidelines_with_intervention",
+              "unit": true,
+              "result_count": 60,
+              "hits": 1,
+              "integrity": "verified",
+              "query_sha256": "855776e02344d07ee5750a282b4d11bc6d3f8c361bb5b09c1caa1d5584546717"
+            }
+          ],
+          "unit_hits": [
+            "42799684"
+          ],
+          "integrity": "verified",
+          "unit_retention": "1/2",
+          "missed": [
+            "42687437"
+          ],
           "passes_run": 1,
           "unnecessary_activations": []
         }
