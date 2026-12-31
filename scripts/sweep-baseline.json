@@ -18,7 +18,7 @@
   },
   "por_que_se_aceptan": "Los cinco huerfanos proceden de cuatro revistas que NO estan indexadas en PubMed: Int J Disabil Dev Educ, Food Rev Int, Transplant Immunol y Clin Phytosci. Comprobado el 2026-10-01 con y sin comillas: cero registros en ambas formas, asi que no es una errata que se arregle citando. No hacen dano -PubMed las descarta, no las busca como texto libre, y aportan cero dentro de la cadena OR-, pero apareceran en cada barrida. Se aceptan aqui para que la barrida solo hable de lo que cambia. Si alguna se indexa algun dia, dejara de aparecer y la barrida lo dira como resuelto.",
   "pubmed": {
-    "dbbuild": "Build-2026.12.30.23.52",
+    "dbbuild": "Build-2026.12.31.00.01",
     "count": 41658082
   },
   "medidas": {
@@ -234,8 +234,8 @@
     },
     "filters/scope/perspective.txt": {
       "recuento": 1835837,
-      "consulta_sha256": "31b03dfd508d4003e7b376edac3263079bd6c615e35009517fb7491ac3721ec4",
-      "traduccion_sha256": "3ebfd5c26c387ec92ff88721ae94ec2190c2eccd5db18cfecdf38c4ee00d9fcd"
+      "consulta_sha256": "0f2547131f0d2d66e71cde77b8207d9dafa3648ff03a8d5d5a99245cc3869ea9",
+      "traduccion_sha256": "b13facf39485d1e21f8d0852b779140d68f60ae135cde15010a3eac0e56b2b94"
     },
     "filters/scope/primary_especifico.txt": {
       "recuento": 784374,

@@ -784,7 +784,7 @@
     {
       "path": "filters/scope/perspective.txt",
       "family": "scope",
-      "title": "Pacientes (Knowledge, Views & Values)",
+      "title": "Pacientes (Knowledge, Views & Values) V.1.1.",
       "description": "Filtro validado para identificar literatura existente sobre conocimientos, puntos de vista y valores de los pacientes",
       "role": "design",
       "registry_key": null,
