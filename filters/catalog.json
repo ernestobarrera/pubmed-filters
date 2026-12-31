@@ -93,7 +93,7 @@
     {
       "path": "filters/methodology/horizon.txt",
       "family": "methodology",
-      "title": "Horizon Scanning V.1.2.",
+      "title": "Horizon Scanning V.1.3.",
       "description": "Filtro basado en un estudio validado para identificar tecnologías nuevas o emergentes en salud en PubMed.",
       "role": "design",
       "registry_key": "methodology.horizon_scanning",
@@ -784,7 +784,7 @@
     {
       "path": "filters/scope/perspective.txt",
       "family": "scope",
-      "title": "Pacientes (Knowledge, Views & Values)",
+      "title": "Pacientes (Knowledge, Views & Values) V.1.1.",
       "description": "Filtro validado para identificar literatura existente sobre conocimientos, puntos de vista y valores de los pacientes",
       "role": "design",
       "registry_key": null,
