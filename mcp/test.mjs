@@ -196,12 +196,12 @@ enviadas.length = 0;
 const cat = (await usar(32, CATALOG_TOOL.name, {})).result.structuredContent;
 const catExcl = (await usar(33, CATALOG_TOOL.name, { role: 'exclusion' })).result.structuredContent;
 const catRev = (await usar(34, CATALOG_TOOL.name, { include_journals: true })).result.structuredContent;
-check('M13', cat.filters.length === 48 && cat.filters.every((f) => f.role && f.title && f.description)
+check('M13', cat.filters.length === 49 && cat.filters.every((f) => f.role && f.title && f.description)
   && catExcl.filters.length === 3 && catExcl.filters.every((f) => f.exclusion === true)
   && catRev.journal_lists?.length === 72 && cat.journal_lists === undefined
   && typeof cat.guidance.roles?.population_setting?.how === 'string' && cat.catalog_sha256 === paquete.catalog_sha256
   && enviadas.length === 0,
-  'el catálogo lista los 48 filtros con papel y la guía de composición, filtra por papel y no llama a PubMed');
+  'el catálogo lista los 49 filtros con papel y la guía de composición, filtra por papel y no llama a PubMed');
 
 // Un filtro multilínea: el fallo que más caro ha salido es quedarse con la primera línea.
 const multilinea = paquete.catalog.filters.map((f) => f.path)

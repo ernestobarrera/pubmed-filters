@@ -1,0 +1,20 @@
+# Filtro: GPC, versión específica V.1.0.
+# Autor revisión: @ernestobarrera
+# Fecha: 01-01-2027
+# Descripción: Versión estrecha de gpc.txt para encontrar las propias guías y consensos, y no los artículos que los mencionan. Conserva de aquel solo los tipos de publicación y los términos en el título o en el autor colectivo, así que todo lo que recupera está también en la versión amplia.
+# Referencia completa: Elaboración propia a partir de gpc.txt (CADTH, Guidelines — PubMed). No es el filtro Guidelines — Standard de CDA-AMC ni está validado contra un conjunto de referencia.
+# URL: https://searchfilters.cda-amc.ca/link/77
+
+("practice guideline"[pt] OR "guideline"[pt] OR "consensus statement"[pt] OR "consensus development conference, NIH"[pt] OR guideline[ti] OR guidelines[ti] OR consensus*[ti] OR recommendat*[ti] OR position statement*[ti] OR policy statement*[ti] OR practice parameter*[ti] OR guideline*[cn] OR consensus*[cn] OR recommendat*[cn])
+
+@@@FILTER_METADATA@@@
+{
+  "validation": {
+    "reference": "Elaboración propia a partir de gpc.txt (CADTH, Guidelines — PubMed). Sin validar contra un conjunto de referencia."
+  },
+  "maintenance": {
+    "version": "1.0",
+    "updated": "2027-01-01",
+    "checked": "2027-01-01, siete temas a cinco años (otitis media aguda, EPOC, Helicobacter pylori, bronquiolitis, gota, hipertensión, lumbalgia): ningún artículo fuera de gpc.txt. En EPOC, 224 artículos frente a 2.504."
+  }
+}

@@ -470,7 +470,7 @@ export const CATALOG_TOOL = {
   name: 'pubmed_filter_catalog',
   title: 'Catalog of curated PubMed filters, with the role of each one',
   description: [
-    'List every curated filter in pubmed-filters (48 retrieval filters; journal lists on request) with',
+    'List every curated filter in pubmed-filters (49 retrieval filters; journal lists on request) with',
     'what it is for, its validation status as stated in its header, and its default ROLE, plus the',
     'guidance on how each role is composed. Use it BEFORE composing a search: split the question into',
     'facets, check every facet against this catalog, and record why a matching filter is not used.',

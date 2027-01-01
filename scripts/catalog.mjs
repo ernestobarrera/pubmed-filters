@@ -37,9 +37,14 @@ const header = (text, key) => {
 
 const pairOf = (path, all) => {
   const m = path.match(/^(.*)_(sensible|especifico)\.txt$/);
-  if (!m) return null;
+  if (!m) {
+    const narrow = path.replace(/\.txt$/, '_especifico.txt');
+    return all.includes(narrow) ? narrow : null;
+  }
   const other = `${m[1]}_${m[2] === 'sensible' ? 'especifico' : 'sensible'}.txt`;
-  return all.includes(other) ? other : null;
+  if (all.includes(other)) return other;
+  // gpc.txt es la versión amplia y conserva su nombre: lo llevan enlaces y búsquedas guardadas
+  return m[2] === 'especifico' && all.includes(`${m[1]}.txt`) ? `${m[1]}.txt` : null;
 };
 
 export function buildCatalog(root = HERE) {
