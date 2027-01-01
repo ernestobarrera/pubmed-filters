@@ -1,4 +1,6 @@
-# Filtro: Medicina Basada en la evidencia
+# Filtro: Medicina Basada en la evidencia V.1.0.
+# Fecha actualización: 03-09-2022
+# Nota actualización: MODIFICADO respecto al original: añade OR (journal[TIAB] AND club*[TIAB]), para recuperar también los clubes de lectura.
 # Autor: @ernestobarrera
 # Fecha: 03-09-2022
 # Descripción: Búsqueda de artículos y recursos sobre Medicina Basada en la Evidencia (MBE) incluyendo journal clubs y práctica basada en la evidencia
@@ -10,9 +12,13 @@
 
 @@@FILTER_METADATA@@@
 {
-  
   "validation": {
     "reference": "Rohwer A, et al. E-learning of EBHC to increase competencies in healthcare professionals. 2017"
-    
+  },
+  "maintenance": {
+    "version": "1.0",
+    "updated": "2022-09-03",
+    "change": "Añade OR (journal[TIAB] AND club*[TIAB]).",
+    "reason": "Recuperar también los clubes de lectura."
   }
 }

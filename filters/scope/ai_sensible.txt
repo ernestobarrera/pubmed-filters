@@ -1,4 +1,6 @@
-# Filtro: IA Generativa (s,e) v.1.
+# Filtro: IA Generativa (s,e) v.1.2.
+# Fecha actualización: 07-11-2025
+# Nota actualización: V.1.2 (07-11-2025) añade Qwen, InternLM y Baichuan. V.1.1 (25-02-2025) añade otros modelos y asistentes: NotebookLM, Llama, Mistral, Mixtral, Grok, SenseNova y Copilot, entre otros.
 # Autor revisión: @ernestobarrera
 # Fecha: 30-01-2025
 # Descripción: Filtro para la búsqueda de estudios sobre IA generativa en PubMed con versiones sensible y específica.
@@ -10,8 +12,19 @@
 {
   "validation": {
     "reference": "Elaboración propia por Ernesto Barrera"
-
+  },
+  "maintenance": {
+    "version": "1.2",
+    "updated": "2025-11-07",
+    "change": "Añade Qwen, InternLM y Baichuan.",
+    "reason": "Ampliación a modelos que el filtro no nombraba.",
+    "history": [
+      {
+        "version": "1.1",
+        "updated": "2025-02-25",
+        "change": "Añade NotebookLM, Llama, Mistral, Mixtral, Grok, SenseNova y Copilot, entre otros.",
+        "reason": "Actualización a los modelos disponibles."
+      }
+    ]
   }
 }
-
-

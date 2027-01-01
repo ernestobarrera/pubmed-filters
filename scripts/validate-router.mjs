@@ -799,15 +799,19 @@ const k15Mal = recuperacion.flatMap((f) => {
   const campo = (k) => (texto.match(new RegExp(`^#\\s*${k}\\s*:\\s*(.*)$`, 'im'))?.[1] ?? '').trim();
   return [
     ![m.version, m.updated, m.change, m.reason].every((x) => typeof x === 'string' && x.trim()) && 'le falta version, updated, change o reason',
+    new Date(`${m.updated}T00:00:00Z`).toJSON?.()?.slice(0, 10) !== m.updated && 'updated no es una fecha AAAA-MM-DD',
     !new RegExp(`v\\.?\\s*${String(m.version).replace('.', '\\.')}\\.?$`, 'i').test(campo('Filtro')) && 'la versión del título es otra',
     campo('Fecha actualizaci[oó]n') !== String(m.updated).split('-').reverse().join('-') && 'la fecha de la cabecera es otra',
-    !campo('Nota actualizaci[oó]n') && 'la cabecera no explica el cambio',
+    campo('Nota actualizaci[oó]n').length < 30 && 'la cabecera no explica el cambio',
   ].filter(Boolean).map((e) => `${f}: ${e}`);
 });
-const ficha = (query_sha256, version, reason = 'r') => ({ filters: [{ path: 'x', query_sha256, maintenance: version && { version, reason } }] });
+const ficha = (query_sha256, version, reason = 'r', updated = '2027-01-01') => ({ filters: [{ path: 'x', query_sha256, maintenance: version && { version, updated, change: 'c', reason } }] });
 const k15Vigila = undeclaredChanges(ficha('a', null), ficha('b', null)).length === 1
   && undeclaredChanges(ficha('a', '1.1'), ficha('b', '1.1')).length === 1
   && undeclaredChanges(ficha('a', '1.1'), ficha('b', '1.2', '')).length === 1
+  && undeclaredChanges(ficha('a', '1.2'), ficha('b', '1.1')).length === 1
+  && undeclaredChanges(ficha('a', '1.1'), ficha('b', '1.2', 'r', '2026-12-31')).length === 1
+  && undeclaredChanges(ficha('a', '1.9'), ficha('b', '1.10')).length === 0
   && undeclaredChanges(ficha('a', '1.1'), ficha('b', '1.2')).length === 0
   && undeclaredChanges(ficha('a', '1.1'), ficha('a', '1.1')).length === 0
   && undeclaredChanges({ filters: [] }, ficha('a', null)).length === 0;

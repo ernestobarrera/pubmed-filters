@@ -2,6 +2,7 @@
 # Autor revisión: @ernestobarrera
 # Fecha: 03-09-2022
 # Descripción: Filtro de alta especificidad para la identificación de artículos sobre deprescripción de medicamentos
+# Nota sobre la adaptación: no es el filtro original. El repositorio no conserva qué se cambió en 2022.
 # Referencia completa: Adaptado de Morel, T., Nguyen-Soenen, J., Thompson, W., & Fournier, J. P. (2022). Development and validation of search filters to identify articles on deprescribing in Medline and Embase. BMC Medical Research Methodology, 22(1), 1-9.
 # Nota sobre la referencia: el 01-01-2027 se corrigió la URL, que llevaba a otro artículo. La consulta no cambia.
 # URL: https://bmcmedresmethodol.biomedcentral.com/articles/10.1186/s12874-022-01515-x

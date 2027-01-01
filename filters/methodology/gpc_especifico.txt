@@ -1,11 +1,11 @@
 # Filtro: GPC, versión específica V.1.0.
 # Fecha actualización: 01-01-2027
-# Nota actualización: MODIFICADO respecto al original de la CADTH. 1) Añade "consensus statement"[pt], el nombre que PubMed/NLM dio en 2026 a ese tipo de publicación. 2) Quita "consensus development conference"[pt], que PubMed ya no reconoce (0 registros); no cambia el resultado. Lo demás es la transcripción literal.
+# Nota actualización: MODIFICADO respecto al original de la CADTH. 1) Añade "consensus statement"[pt], el nombre que PubMed/NLM dio en 2026 a ese tipo de publicación. 2) Quita "consensus development conference"[pt], que PubMed ya no reconoce (0 registros); no cambia el resultado. Lo demás es literal respecto a la fuente de la transcripción.
 # Autor revisión: @ernestobarrera
 # Fecha: 01-01-2027
-# Descripción: Filtro adaptado de la versión estándar de la CADTH para guías de práctica clínica en PubMed. Busca en el tipo de publicación, el título, el autor colectivo y las palabras clave del autor, y por eso recupera menos artículos que solo mencionan una guía que la versión amplia (gpc.txt).
+# Descripción: Filtro adaptado de la versión estándar de la CADTH para guías de práctica clínica en PubMed. Busca en el tipo de publicación, el título, el autor colectivo y las palabras clave del autor, y añade las revisiones sistemáticas que nombran guías en el título o el resumen. Recupera menos artículos que solo mencionan una guía que la versión amplia (gpc.txt).
 # Referencia completa: Adaptado de Canadian Agency for Drugs and Technologies in Health. CADTH's Search Filters Database: Guidelines – Standard – PubMed. Revisión del 13-08-2020.
-# Fuente de la transcripción: Centers for Medicare & Medicaid Services (EE. UU.). Devices to Manage Tremors in Parkinson's Disease and Essential Tremor. Appendix A, PubMed, línea 5 (28-08-2023). https://www.cms.gov/files/document/id83b.pdf
+# Fuente de la transcripción: Centers for Medicare & Medicaid Services (EE. UU.). Devices to Manage Tremors in Parkinson's Disease and Essential Tremor. Appendix A, PubMed, línea 5 (28-08-2023). https://www.cms.gov/files/document/id83b.pdf. Coincide con los fragmentos visibles de la ficha oficial; el cotejo completo está pendiente.
 # Validación: la versión guardada no está validada. Lunny C, Salzwedel DM, Liu T, et al. Validation of five search filters for retrieval of clinical practice guidelines produced low precision. J Clin Epidemiol. 2020;117:109-116. PMID 31610216. evaluó versiones de la CADTH anteriores a esta.
 # URL: https://searchfilters.cda-amc.ca/link/77
 

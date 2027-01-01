@@ -27,6 +27,14 @@
       "reference": "PubMed Update: Article Type Filters Updated to Reflect MeSH Changes to Publication Types. NLM Tech Bull. 2026 Mar-Apr;(469):e1.",
       "url": "https://www.nlm.nih.gov/pubs/techbull/ma26/ma26_pubmed_update_MeSH_changes.html"
     },
-    "retention": "Se conservan las exclusiones antiguas de publication types discontinuados para mantener el comportamiento sobre citas históricas. Excepción desde la V.1.3: \"Clinical Conference\", porque su sustituto abarca más que el tipo retirado."
+    "retention": "Se conservan las exclusiones antiguas de publication types discontinuados para mantener el comportamiento sobre citas históricas. Excepción desde la V.1.3: \"Clinical Conference\", porque su sustituto abarca más que el tipo retirado.",
+    "history": [
+      {
+        "version": "1.0",
+        "updated": "2025-08-16",
+        "change": "Añade paréntesis al principio y al final.",
+        "reason": "El filtro lleva un NOT dentro: sin ellos, se aplicaba mal al combinarlo con otros términos."
+      }
+    ]
   }
 }

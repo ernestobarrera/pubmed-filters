@@ -2,6 +2,7 @@
 # Autor revisión: @ernestobarrera  
 # Fecha: 03-09-2022  
 # Descripción: Filtro modificado para búsqueda de efectos adversos de medicamentos  
+# Nota sobre la adaptación: no es el filtro original. El repositorio no conserva qué se cambió en 2022.
 # Referencia completa: Golder S, Su H, Peryer G, Loke YK. "Overview: comprehensive and carefully constructed strategies are required when conducting searches for adverse effects data." Journal of Clinical Epidemiology. 2019;113:36-43. 
 # URL: https://www.jclinepi.com/article/S0895-4356(18)31128-4/fulltext
 

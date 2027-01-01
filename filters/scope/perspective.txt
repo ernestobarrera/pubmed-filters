@@ -3,8 +3,9 @@
 # Nota actualización: V.1.1 nombra tres descriptores que MeSH 2027 saca de los que el filtro ya explota: "Bereavement" (estaba bajo "Emotions"), "Posttraumatic Growth, Psychological" (bajo "Adaptation, Psychological") y "Therapeutic Alliance" (bajo "Professional-Patient Relations"). Con MeSH 2026 no cambia nada; con MeSH 2027 conserva lo que el filtro recogía.
 # Autor revisión: @ernestobarrera
 # Fecha: 03-09-2022
-# Descripción: Filtro validado para identificar literatura existente sobre conocimientos, puntos de vista y valores de los pacientes
-# Referencia completa: Wessels, Monique (10/2016). "How to identify existing literature on patients' knowledge, views, and values: the development of a validated search filter." Journal of the Medical Library Association, 104(4), p. 320.
+# Descripción: Filtro adaptado de uno validado para identificar literatura existente sobre conocimientos, puntos de vista y valores de los pacientes
+# Validación: las métricas publicadas son las de la estrategia original de 2016; esta versión no se ha revalidado.
+# Referencia completa: Adaptado de Wessels, Monique (10/2016). "How to identify existing literature on patients' knowledge, views, and values: the development of a validated search filter." Journal of the Medical Library Association, 104(4), p. 320.
 # URL: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5079497/
 
 

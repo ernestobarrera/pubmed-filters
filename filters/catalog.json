@@ -4,7 +4,7 @@
   "roles": "Defined in neurosymbolic_router.json composition.roles. The role is a default: the question decides (composition.facet_roles).",
   "validation_values": {
     "author_made": "The header says it is the author's own work. Never present it as validated.",
-    "adapted_from_reference": "Adapted from a published filter. The stored version is not the validated one. When maintenance is present, it says what was changed, when and why.",
+    "adapted_from_reference": "Adapted from a published filter. The stored version is not the validated one: cite it as adapted, with any metrics as those of the original. maintenance says what was changed, when and why; without it, the change was not recorded, and that is what to say.",
     "reference_cited": "The header cites a reference. That alone does not prove the stored version is the validated one."
   },
   "counts": {
@@ -27,9 +27,10 @@
         "version": "1.1",
         "updated": "2026-10-01",
         "change": "Quita las comillas de AUDIT rule[tiab] y two question screener[tiab].",
-        "reason": "Barrida de los filtros contra PubMed del 2026-10-01 (scripts/sweep-filters.mjs). Entrecomillados no recuperaban nada; sin comillas, +454 y +6 registros cada uno por separado."
+        "reason": "Barrida de los filtros contra PubMed del 2026-10-01 (scripts/sweep-filters.mjs). Entrecomillados no recuperaban nada; sin comillas, +454 y +6 registros cada uno por separado.",
+        "validation_note": "La sensibilidad publicada es la de la estrategia original. La V.1.1 no se ha revalidado."
       },
-      "reference": "Ebell, M. H., Fahey, T., Murphy, M. E., Barry, A., Barry, H., & Hickner, J. (2020). An updated and more efficient search strategy to identify primary care–relevant clinical prediction rules. Journal of clinical epidemiology, 125, 26-29.",
+      "reference": "Adaptado de Ebell, M. H., Fahey, T., Murphy, M. E., Barry, A., Barry, H., & Hickner, J. (2020). An updated and more efficient search strategy to identify primary care–relevant clinical prediction rules. Journal of clinical epidemiology, 125, 26-29.",
       "metrics": {
         "sensitivity": 94.6,
         "specificity": null,
@@ -102,7 +103,19 @@
         "version": "1.2",
         "updated": "2026-10-01",
         "change": "Reescribe dos términos de conferencias de consenso que PubMed descartaba.",
-        "reason": "Barrida de los filtros contra PubMed del 2026-10-01 (scripts/sweep-filters.mjs). Entrecomillados o con el nombre retirado no recuperaban nada; reescritos, +5.425 y +781 registros cada uno por separado."
+        "reason": "Barrida de los filtros contra PubMed del 2026-10-01 (scripts/sweep-filters.mjs). Entrecomillados o con el nombre retirado no recuperaban nada; reescritos, +5.425 y +781 registros cada uno por separado.",
+        "history": [
+          {
+            "version": "1.1",
+            "updated": "2026-05-01",
+            "change": "Añade consensus statement[pt].",
+            "reason": "PubMed/NLM renombró en 2026 el tipo Consensus Development Conference.",
+            "source": {
+              "reference": "PubMed Update: Article Type Filters Updated to Reflect MeSH Changes to Publication Types. NLM Tech Bull. 2026 Mar-Apr;(469):e1.",
+              "url": "https://www.nlm.nih.gov/pubs/techbull/ma26/ma26_pubmed_update_MeSH_changes.html"
+            }
+          }
+        ]
       },
       "reference": "Adaptado de Canadian Agency for Drugs and Technologies in Health. CADTH's Database Search Filters: Guidelines — PubMed.",
       "metrics": null,
@@ -112,7 +125,7 @@
       "path": "filters/methodology/gpc_especifico.txt",
       "family": "methodology",
       "title": "GPC, versión específica V.1.0.",
-      "description": "Filtro adaptado de la versión estándar de la CADTH para guías de práctica clínica en PubMed. Busca en el tipo de publicación, el título, el autor colectivo y las palabras clave del autor, y por eso recupera menos artículos que solo mencionan una guía que la versión amplia (gpc.txt).",
+      "description": "Filtro adaptado de la versión estándar de la CADTH para guías de práctica clínica en PubMed. Busca en el tipo de publicación, el título, el autor colectivo y las palabras clave del autor, y añade las revisiones sistemáticas que nombran guías en el título o el resumen. Recupera menos artículos que solo mencionan una guía que la versión amplia (gpc.txt).",
       "role": "design",
       "registry_key": "methodology.guidelines_specific",
       "pair": "filters/methodology/gpc.txt",
@@ -123,7 +136,17 @@
         "version": "1.0",
         "updated": "2027-01-01",
         "change": "Añade consensus statement[pt] y quita consensus development conference[pt].",
-        "reason": "PubMed/NLM renombró en 2026 el tipo de publicación; el antiguo devuelve 0 registros y el nuevo, 30.606 (2027-01-01)."
+        "reason": "PubMed/NLM renombró en 2026 el tipo de publicación; el antiguo devuelve 0 registros y el nuevo, 30.606 (2027-01-01).",
+        "source": {
+          "reference": "PubMed Update: Article Type Filters Updated to Reflect MeSH Changes to Publication Types. NLM Tech Bull. 2026 Mar-Apr;(469):e1.",
+          "url": "https://www.nlm.nih.gov/pubs/techbull/ma26/ma26_pubmed_update_MeSH_changes.html"
+        },
+        "transcription": {
+          "reference": "CMS (EE. UU.). Devices to Manage Tremors in Parkinson's Disease and Essential Tremor. Appendix A, PubMed, línea 5, 2023-08-28.",
+          "url": "https://www.cms.gov/files/document/id83b.pdf",
+          "limits": "La ficha oficial no admite lectura automática: el texto se tomó de ese apéndice, que no nombra a la CADTH, y se comparó con los fragmentos de la ficha que muestra un buscador. Falta el cotejo completo a mano; la última cláusula («systematic review» con «guideline» en título o resumen) no se vio en esos fragmentos."
+        },
+        "checked": "2027-01-01, seis temas a cinco años (otitis media aguda, EPOC, Helicobacter pylori, hipertensión, lumbalgia, gota): ningún artículo fuera de gpc.txt."
       },
       "reference": "Adaptado de Canadian Agency for Drugs and Technologies in Health. CADTH's Search Filters Database: Guidelines – Standard – PubMed. Revisión del 13-08-2020.",
       "metrics": null,
@@ -144,7 +167,24 @@
         "version": "1.3",
         "updated": "2026-12-31",
         "change": "Quita la exclusión \"Clinical Conference\"[pt], que MeSH 2027 funde con \"Case Reports\". Medido el 2026-12-30: 425.292 registros con ella, 425.309 sin ella (+17); redirigida a Case Reports serían 405.479 (-4,7 %).",
-        "reason": "Si PubMed redirigiera el tipo retirado a Case Reports, el filtro excluiría también los casos clínicos."
+        "reason": "Si PubMed redirigiera el tipo retirado a Case Reports, el filtro excluiría también los casos clínicos.",
+        "change_reference": "NLM, MeSH 2027 Update - Replace Report: D016429 Clinical Conference -> D002363 Case Reports. https://datadiscovery.nlm.nih.gov/d/7vzs-mg28",
+        "previous_change_1_2": "V.1.2 (2026-10-09): corrige seis asteriscos tipográficos (U+2217) por el truncamiento *: emergente*, intervent*, surger*, tool*, transplant* y VACCIN*. Medido el 2026-10-08: 356.107 registros con el error, 420.561 corregido (+18 %); VACCIN con el error excluía 20 registros frente a 264.448.",
+        "change_source": "Varela-Lema et al. 2012, Tabla 1: el PDF imprime todos los asteriscos con U+2217, incluidos truncamientos evidentes del bloque de exclusión (Pharmacolog, Chemotherap, Veterinar).",
+        "previous_change": "V.1.1 (2026-05-01): añade exclusiones Consensus Statement[pt] y Evidence Synthesis[pt] por cambios PubMed/NLM de tipos de publicación.",
+        "source": {
+          "reference": "PubMed Update: Article Type Filters Updated to Reflect MeSH Changes to Publication Types. NLM Tech Bull. 2026 Mar-Apr;(469):e1.",
+          "url": "https://www.nlm.nih.gov/pubs/techbull/ma26/ma26_pubmed_update_MeSH_changes.html"
+        },
+        "retention": "Se conservan las exclusiones antiguas de publication types discontinuados para mantener el comportamiento sobre citas históricas. Excepción desde la V.1.3: \"Clinical Conference\", porque su sustituto abarca más que el tipo retirado.",
+        "history": [
+          {
+            "version": "1.0",
+            "updated": "2025-08-16",
+            "change": "Añade paréntesis al principio y al final.",
+            "reason": "El filtro lleva un NOT dentro: sin ellos, se aplicaba mal al combinarlo con otros términos."
+          }
+        ]
       },
       "reference": "Varela-Lema L, Punal-Riobóo J, Acción BC, Ruano-Ravina A, García ML. Making processes reliable: a validated PubMed search strategy for identifying new or emerging technologies. International Journal of Technology Assessment in Health Care. 2012 Oct;28(4):452-9.",
       "metrics": null,
@@ -174,15 +214,20 @@
     {
       "path": "filters/methodology/mbe.txt",
       "family": "methodology",
-      "title": "Medicina Basada en la evidencia",
+      "title": "Medicina Basada en la evidencia V.1.0.",
       "description": "Búsqueda de artículos y recursos sobre Medicina Basada en la Evidencia (MBE) incluyendo journal clubs y práctica basada en la evidencia",
       "role": "concept",
       "registry_key": null,
       "pair": null,
       "exclusion": false,
       "embedded_date_limit": false,
-      "validation": "reference_cited",
-      "maintenance": null,
+      "validation": "adapted_from_reference",
+      "maintenance": {
+        "version": "1.0",
+        "updated": "2022-09-03",
+        "change": "Añade OR (journal[TIAB] AND club*[TIAB]).",
+        "reason": "Recuperar también los clubes de lectura."
+      },
       "reference": "E-learning of evidence-based health care (EBHC) to increase EBHC competencies in healthcare professionals: a systematic review modificado: se añade OR (journal[TIAB] AND club*[TIAB])",
       "metrics": null,
       "query_sha256": "48f1deab483fe12b1a31566642d1225384c43bae5639a2c0db522477c829293b"
@@ -202,7 +247,12 @@
         "version": "1.1",
         "updated": "2026-05-01",
         "change": "Añade evidence synthesis[pt] para capturar el nuevo tipo de publicación PubMed de síntesis de evidencia.",
-        "reason": "PubMed/NLM creó en 2026 el tipo de publicación Evidence Synthesis."
+        "reason": "PubMed/NLM creó en 2026 el tipo de publicación Evidence Synthesis.",
+        "source": {
+          "reference": "PubMed Update: Article Type Filters Updated to Reflect MeSH Changes to Publication Types. NLM Tech Bull. 2026 Mar-Apr;(469):e1.",
+          "url": "https://www.nlm.nih.gov/pubs/techbull/ma26/ma26_pubmed_update_MeSH_changes.html"
+        },
+        "retention": "Se conservan systematic[sb], systematic review[pt], meta-analysis[pt], MeSH y términos de texto libre para no perder recuperación histórica ni sensibilidad."
       },
       "reference": "CADTH's Database Search Filters. Actualizado el 23 de octubre de 2020.",
       "metrics": null,
@@ -662,7 +712,7 @@
     {
       "path": "filters/scope/ai_especifico.txt",
       "family": "scope",
-      "title": "IA Generativa (s,e) v.1.",
+      "title": "IA Generativa (s,e) v.1.2.",
       "description": "Filtro para la búsqueda de estudios sobre IA generativa en PubMed con versiones sensible y específica.",
       "role": "concept",
       "registry_key": null,
@@ -670,7 +720,20 @@
       "exclusion": false,
       "embedded_date_limit": true,
       "validation": "author_made",
-      "maintenance": null,
+      "maintenance": {
+        "version": "1.2",
+        "updated": "2025-11-07",
+        "change": "Añade Qwen, InternLM y Baichuan.",
+        "reason": "Ampliación a modelos que el filtro no nombraba.",
+        "history": [
+          {
+            "version": "1.1",
+            "updated": "2025-02-25",
+            "change": "Añade NotebookLM, Llama, Mistral, Mixtral, Grok, SenseNova y Copilot, entre otros.",
+            "reason": "Actualización a los modelos disponibles."
+          }
+        ]
+      },
       "reference": "Elaboración Propia",
       "metrics": null,
       "query_sha256": "53c1e709240ad95b839f175483a296f14c5186d38b5bcb2bdc7dd252bf26c4a5"
@@ -678,7 +741,7 @@
     {
       "path": "filters/scope/ai_sensible.txt",
       "family": "scope",
-      "title": "IA Generativa (s,e) v.1.",
+      "title": "IA Generativa (s,e) v.1.2.",
       "description": "Filtro para la búsqueda de estudios sobre IA generativa en PubMed con versiones sensible y específica.",
       "role": "concept",
       "registry_key": null,
@@ -686,7 +749,20 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "author_made",
-      "maintenance": null,
+      "maintenance": {
+        "version": "1.2",
+        "updated": "2025-11-07",
+        "change": "Añade Qwen, InternLM y Baichuan.",
+        "reason": "Ampliación a modelos que el filtro no nombraba.",
+        "history": [
+          {
+            "version": "1.1",
+            "updated": "2025-02-25",
+            "change": "Añade NotebookLM, Llama, Mistral, Mixtral, Grok, SenseNova y Copilot, entre otros.",
+            "reason": "Actualización a los modelos disponibles."
+          }
+        ]
+      },
       "reference": "Elaboración Propia",
       "metrics": null,
       "query_sha256": "479dacb8d835a20d14304a5f4138f0ee7073715a84b275014b3e1e3ea07f56c9"
@@ -890,7 +966,19 @@
         "version": "1.2",
         "updated": "2026-10-01",
         "change": "Reescribe dos términos de conferencias de consenso que PubMed descartaba.",
-        "reason": "Barrida de los filtros contra PubMed del 2026-10-01 (scripts/sweep-filters.mjs). Los mismos dos términos que en gpc.txt."
+        "reason": "Barrida de los filtros contra PubMed del 2026-10-01 (scripts/sweep-filters.mjs). Los mismos dos términos que en gpc.txt.",
+        "history": [
+          {
+            "version": "1.1",
+            "updated": "2026-05-01",
+            "change": "Añade evidence synthesis[pt] y consensus statement[pt] por actualización PubMed/NLM de tipos de publicación.",
+            "source": {
+              "reference": "PubMed Update: Article Type Filters Updated to Reflect MeSH Changes to Publication Types. NLM Tech Bull. 2026 Mar-Apr;(469):e1.",
+              "url": "https://www.nlm.nih.gov/pubs/techbull/ma26/ma26_pubmed_update_MeSH_changes.html"
+            },
+            "retention": "Se mantienen publication types antiguos y términos de texto libre para no perder recuperación de citas ya indexadas."
+          }
+        ]
       },
       "reference": "Bian J, Morid MA, Jonnalagadda S, Luo G, Del Fiol G. Automatic identification of high impact articles in PubMed to support clinical decision making. J Biomed Inform. 2017;73:95–103.",
       "metrics": null,
@@ -920,7 +1008,7 @@
       "path": "filters/scope/perspective.txt",
       "family": "scope",
       "title": "Pacientes (Knowledge, Views & Values) V.1.1.",
-      "description": "Filtro validado para identificar literatura existente sobre conocimientos, puntos de vista y valores de los pacientes",
+      "description": "Filtro adaptado de uno validado para identificar literatura existente sobre conocimientos, puntos de vista y valores de los pacientes",
       "role": "design",
       "registry_key": null,
       "pair": null,
@@ -931,9 +1019,11 @@
         "version": "1.1",
         "updated": "2026-12-31",
         "change": "Añade Bereavement[Mesh], \"Posttraumatic Growth, Psychological\"[Mesh] y \"Therapeutic Alliance\"[Mesh], que MeSH 2027 mueve fuera de \"Emotions\", \"Adaptation, Psychological\" y \"Professional-Patient Relations\". Medido el 2026-12-31 con MeSH 2026: 1.835.837 registros con y sin ellos. Sin ellos, MeSH 2027 quitaría hasta 10.248 (-0,56 %), contando también \"Egocentrism\", que sale de \"Self Concept\" (hasta 35) y no se añade.",
-        "reason": "MeSH 2027 saca esos descriptores de los que el filtro ya explotaba; sin nombrarlos, dejaría de recuperarlos."
+        "reason": "MeSH 2027 saca esos descriptores de los que el filtro ya explotaba; sin nombrarlos, dejaría de recuperarlos.",
+        "change_reference": "NLM, ficheros de descriptores desc2026.xml y desc2027.xml (números de árbol). https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/",
+        "validation_note": "Las métricas publicadas corresponden a la estrategia original de 2016. La V.1.1 no se ha revalidado."
       },
-      "reference": "Wessels, Monique (10/2016). \"How to identify existing literature on patients' knowledge, views, and values: the development of a validated search filter.\" Journal of the Medical Library Association, 104(4), p. 320.",
+      "reference": "Adaptado de Wessels, Monique (10/2016). \"How to identify existing literature on patients' knowledge, views, and values: the development of a validated search filter.\" Journal of the Medical Library Association, 104(4), p. 320.",
       "metrics": {
         "sensitivity": 90.1,
         "specificity": 98.8,
@@ -1052,15 +1142,20 @@
     {
       "path": "filters/scope/spanish.txt",
       "family": "scope",
-      "title": "Publicaciones Españolas",
+      "title": "Publicaciones Españolas V.1.1.",
       "description": "Filtro geográfico para identificar estudios realizados en España indexados en PubMed",
       "role": "population_setting",
       "registry_key": null,
       "pair": null,
       "exclusion": false,
       "embedded_date_limit": false,
-      "validation": "reference_cited",
-      "maintenance": null,
+      "validation": "adapted_from_reference",
+      "maintenance": {
+        "version": "1.1",
+        "updated": "2026-10-01",
+        "change": "Corrige tres erratas: «O R» por OR, ourense[ ad] y huesca[ ad] por [ad].",
+        "reason": "Erratas de transcripción que rompían la sintaxis; la estrategia es la misma."
+      },
       "reference": "Valderas, José M., et al. Construcción de un filtro geográfico para la identificación en PubMed de estudios realizados en España. Revista española de cardiología 59.12 (2006): 1244-1251.",
       "metrics": null,
       "query_sha256": "836c20a4ab5ac95849e61ff107247c29a4d1b96f0f719b79e13b9c5646e65ece"

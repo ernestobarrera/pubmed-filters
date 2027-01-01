@@ -418,7 +418,8 @@ su validación y sus métricas de rendimiento.
 elaboración propia y lo dicen en su cabecera. Otros están **adaptados** de una fuente publicada: la
 cabecera dice qué se cambió, cuándo y por qué, y el bloque `maintenance` lo repite para el catálogo, el
 router y el MCP. Un filtro adaptado no se presenta como validado aunque su original lo esté. El generador
-del catálogo no acepta una consulta que cambia sin versión nueva y motivo. Las listas de `journals/` no son filtros validados,
+del catálogo no acepta una consulta que cambia sin versión nueva y motivo, y la CI lo comprueba contra lo
+publicado. En cinco filtros el repositorio no conserva qué se adaptó en 2022, y su cabecera lo dice. Las listas de `journals/` no son filtros validados,
 sino agrupaciones de revistas por especialidad derivadas del índice h5. El router marca esa
 diferencia de forma explícita en `registry_validation`, y la suite comprueba que lo declarado
 coincide con lo que los ficheros dicen de sí mismos.

@@ -397,7 +397,7 @@
   },
   "registry_validation": {
     "rule": "validated_filters_as_symbolic_truth applies to filters carrying a published validation reference. The entries listed below are author-made and have none; cite them as such and never present them as validated.",
-    "adapted_filters": "A filter whose catalog validation is adapted_from_reference is cited as adapted from its source, never as the source's own filter nor as validated. When it carries maintenance, say that it was modified, on which date (updated), how (change) and why (reason). The header and the metadata block of the file hold the whole history; the query of a filter cannot change without a new maintenance.version (scripts/catalog.mjs refuses to write the catalog).",
+    "adapted_filters": "A filter whose catalog validation is adapted_from_reference is cited as adapted from its source, never as the source's own filter nor as validated. When it carries maintenance, say that it was modified, on which date (updated), how (change) and why (reason). The header and the metadata block of the file hold the whole history; the query of a filter cannot change without a new maintenance.version (scripts/catalog.mjs, checked against git in CI). Without maintenance, what was adapted was not recorded: say so.",
     "author_made_not_validated": [
       "clinical.mortality",
       "clinical.nnt_nnh",
@@ -405,7 +405,7 @@
     ],
     "journal_lists_are_not_validated_filters": true,
     "journal_lists_bias": "Journal lists are derived from h5-index rankings; restricting by them narrows by prestige, not by method.",
-    "sensitive_specific_pair_not_always_available": "Only 13 repository filters have both versions; for guidelines they are filters/methodology/gpc.txt (CADTH Broad, the route default: it loses less) and gpc_especifico.txt (CADTH Standard, for a list headed by the guidelines themselves). Both are adapted, neither is the validated version. clinical.drug_adverse_events has no specific variant; do not improvise one.",
+    "sensitive_specific_pair_not_always_available": "Only 13 repository filters have both versions; for guidelines they are filters/methodology/gpc.txt (CADTH Broad, the route default: the wider of the two) and gpc_especifico.txt (CADTH Standard, for a list headed by the guidelines themselves). Both are adapted, neither is the validated version. clinical.drug_adverse_events has no specific variant; do not improvise one.",
     "registry_is_a_subset": "The registry covers 32 of the 49 retrieval filters in the repository: it names the routes this router knows by question type. The catalog (filter_catalog.path) lists all 49 and every journal list, with what each one is for and its default role. Read the catalog, not the registry, to decide whether a filter exists for a facet of the question.",
     "terms_pubmed_drops": {
       "rule": "Curated filters are the source of methodological intent, not an authority on today's PubMed syntax. A term inside a validated filter can still be dropped by the engine.",

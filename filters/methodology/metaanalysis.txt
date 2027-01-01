@@ -4,6 +4,7 @@
 # Autor revisión: @ernestobarrera
 # Fecha: 03-09-2022
 # Descripción: Adaptación del filtro basado en CADTH para la búsqueda de revisiones sistemáticas, meta-análisis y evaluaciones de tecnologías sanitarias en PubMed
+# Nota sobre la adaptación: no es el filtro original. El repositorio no conserva qué se cambió en 2022.
 # Referencia completa: CADTH's Database Search Filters. Actualizado el 23 de octubre de 2020.
 # URL: https://cadth.ca/strings-attached-cadths-database-search-filters
 

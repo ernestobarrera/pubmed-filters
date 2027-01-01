@@ -1,6 +1,6 @@
 # Filtro: GPC V.1.2.
 # Fecha actualización: 01-10-2026
-# Nota actualización: MODIFICADO respecto al original de la CADTH. V.1.2 (01-10-2026) reescribe dos términos que PubMed descartaba sin avisar: Consensus Development Conferences as Topic[mh], antes entre comillas, y Consensus Development Conference, NIH[pt], en lugar de "consensus development conference"[pt]. V.1.1 (01-05-2026) añade "consensus statement"[pt], el nombre que PubMed/NLM dio en 2026 a ese tipo de publicación.
+# Nota actualización: MODIFICADO respecto al original de la CADTH. V.1.2 (01-10-2026) reescribe dos términos que PubMed descartaba sin avisar: Consensus Development Conferences as Topic[mh], antes entre comillas, y Consensus Development Conference, NIH[pt], en lugar de "consensus development conference"[pt]. V.1.1 (01-05-2026) añade "consensus statement"[pt], el nombre que PubMed/NLM dio en 2026 a ese tipo de publicación. La transcripción de 2022 no se ha cotejado entera con la ficha oficial.
 # Autor revisión: @ernestobarrera
 # Fecha: 03-09-2022
 # Descripción: Filtro adaptado de la versión amplia de la CADTH para búsqueda en PubMed de guías de práctica clínica.

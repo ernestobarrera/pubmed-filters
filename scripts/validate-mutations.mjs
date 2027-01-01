@@ -685,8 +685,8 @@ const MUTACIONES = [
     id: 'K15-CAMBIO-CALLADO',
     porque: 'el generador acepta una consulta distinta con la misma versión: un filtro cambia sin decirlo',
     fichero: 'scripts/catalog.mjs',
-    de: '    return !f.maintenance?.reason || f.maintenance.version === was.maintenance?.version;',
-    a: '    return !f.maintenance?.reason;',
+    de: "|| !later(m.version, prev?.version ?? '0')",
+    a: '',
     rompe: 'K15',
   },
   {
