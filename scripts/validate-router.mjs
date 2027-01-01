@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { parseFilter, parseMetadata, isNegation, compose, hasEmbeddedDateLimit, inspectResponse, MARKER,
   unknownFieldTags, lookalikeCharacters, PUBMED_FIELD_TAGS }
   from './parse-filter.mjs';
-import { buildCatalog, serialize as serializeCatalog, CATALOG_PATH } from './catalog.mjs';
+import { buildCatalog, serialize as serializeCatalog, undeclaredChanges, CATALOG_PATH } from './catalog.mjs';
 import { roleConformance } from './eval/conformance.mjs';
 import { compararMedidas, esMedible, codigoDeSalida } from './sweep-compare.mjs';
 import { parseTramo, enTramo } from './mutation-shard.mjs';
@@ -282,7 +282,7 @@ check('R10', missingPrinciples.length === 0,
 
 // ---------------------------------------------------------------------------------------------
 // Lo que protege al repositorio de SUS PROPIOS cambios futuros: un filtro nuevo peligroso no
-// puede entrar sin declararse, esté o no en el registry. El registry cubre 31 de 48 filtros;
+// puede entrar sin declararse, esté o no en el registry. El registry cubre 32 de 49 filtros;
 // estas tres comprobaciones miran los 48 y las 73 listas de revistas.
 // ---------------------------------------------------------------------------------------------
 
@@ -790,6 +790,29 @@ const ciCompleta = totalCi > 0 && enMatriz.length === totalCi && enMatriz.every(
   && ci.includes('run: test "${{ needs.suite.result }}" = success && test "${{ needs.mutaciones.result }}" = success\n');
 check('K14', reparteBien && tramosMalos && ciCompleta,
   `puerta repartida: los tramos cubren cada mutación una vez, uno mal escrito se rechaza y la CI ${ciCompleta ? `lanza los ${totalCi} y exige que pasen todos` : 'NO lanza todos los tramos o no los exige'}`);
+
+// Un filtro modificado lo dice: en la cabecera, que es lo que lee una persona, y en los metadatos, que es
+// lo que leen el catálogo y el MCP. Nace el 2027-01-01: cuatro llevaban tres meses corregidos sin nota.
+const k15Mal = recuperacion.flatMap((f) => {
+  const texto = read(f), m = parseMetadata(texto)?.maintenance;
+  if (!m) return /^#\s*(Nota|Fecha) actualizaci[oó]n\s*:/im.test(texto) ? [`${f}: nota sin maintenance`] : [];
+  const campo = (k) => (texto.match(new RegExp(`^#\\s*${k}\\s*:\\s*(.*)$`, 'im'))?.[1] ?? '').trim();
+  return [
+    ![m.version, m.updated, m.change, m.reason].every((x) => typeof x === 'string' && x.trim()) && 'le falta version, updated, change o reason',
+    !new RegExp(`v\\.?\\s*${String(m.version).replace('.', '\\.')}\\.?$`, 'i').test(campo('Filtro')) && 'la versión del título es otra',
+    campo('Fecha actualizaci[oó]n') !== String(m.updated).split('-').reverse().join('-') && 'la fecha de la cabecera es otra',
+    !campo('Nota actualizaci[oó]n') && 'la cabecera no explica el cambio',
+  ].filter(Boolean).map((e) => `${f}: ${e}`);
+});
+const ficha = (query_sha256, version, reason = 'r') => ({ filters: [{ path: 'x', query_sha256, maintenance: version && { version, reason } }] });
+const k15Vigila = undeclaredChanges(ficha('a', null), ficha('b', null)).length === 1
+  && undeclaredChanges(ficha('a', '1.1'), ficha('b', '1.1')).length === 1
+  && undeclaredChanges(ficha('a', '1.1'), ficha('b', '1.2', '')).length === 1
+  && undeclaredChanges(ficha('a', '1.1'), ficha('b', '1.2')).length === 0
+  && undeclaredChanges(ficha('a', '1.1'), ficha('a', '1.1')).length === 0
+  && undeclaredChanges({ filters: [] }, ficha('a', null)).length === 0;
+check('K15', k15Mal.length === 0 && k15Vigila,
+  `filtros modificados: ${k15Mal.length ? k15Mal.join('; ') : 'cabecera y metadatos dicen versión, fecha, cambio y motivo'}${k15Vigila ? ', y una consulta no cambia sin declararlo' : '; el catálogo DEJA cambiar una consulta sin declararlo'}`);
 
 check('C7', typeof qec.rule_for_headings === 'string'
   && qec.rule_for_headings.includes('db=pubmed')

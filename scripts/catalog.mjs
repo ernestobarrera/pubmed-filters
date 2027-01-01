@@ -5,7 +5,7 @@
  *   node scripts/catalog.mjs            escribe filters/catalog.json
  *   node scripts/catalog.mjs --check    sale 1 si el fichero no coincide con lo que se generaría
  *
- * POR QUÉ EXISTE. El registro del router cubre 31 de 48 filtros de recuperación y su regla
+ * POR QUÉ EXISTE. El registro del router cubre 32 de 49 filtros de recuperación y su regla
  * `registry_is_a_subset` mandaba «leer el índice del repositorio» antes de concluir que no hay filtro.
  * Ese índice no existía, y GitHub Pages no lista carpetas: desde una superficie conversacional, un
  * filtro no registrado era inencontrable (medido el 2026-10-16). Y aunque se encontrara, la carpeta no
@@ -19,9 +19,14 @@
  * QUÉ NO AFIRMA. `validation` resume lo que dice la cabecera (elaboración propia, adaptado de una
  * referencia, o referencia citada). Una referencia citada no prueba que el fichero sea la versión
  * validada: para eso hay que leer el filtro y su artículo.
+ *
+ * NINGUNA CONSULTA CAMBIA EN SILENCIO. El catálogo guarda la huella de cada consulta. Si cambia y el
+ * filtro no declara una versión nueva con su fecha, su cambio y su motivo, no se escribe. Nace el
+ * 2027-01-01: cuatro filtros se habían corregido el 2026-10-01 y su cabecera no lo decía.
  */
 
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFilter, parseMetadata, isNegation, hasEmbeddedDateLimit } from './parse-filter.mjs';
@@ -47,6 +52,16 @@ const pairOf = (path, all) => {
   return m[2] === 'especifico' && all.includes(`${m[1]}.txt`) ? `${m[1]}.txt` : null;
 };
 
+/** Qué filtros modificados no lo dicen: la consulta es otra y la versión declarada, la misma. */
+export function undeclaredChanges(before, after) {
+  const old = new Map((before?.filters ?? []).map((f) => [f.path, f]));
+  return after.filters.filter((f) => {
+    const was = old.get(f.path);
+    if (!was?.query_sha256 || was.query_sha256 === f.query_sha256) return false;
+    return !f.maintenance?.reason || f.maintenance.version === was.maintenance?.version;
+  }).map((f) => f.path);
+}
+
 export function buildCatalog(root = HERE) {
   const read = (p) => readFileSync(join(root, p), 'utf8');
   const router = JSON.parse(read('neurosymbolic_router.json'));
@@ -63,6 +78,7 @@ export function buildCatalog(root = HERE) {
     const text = read(path);
     const query = parseFilter(text);
     const meta = parseMetadata(text);
+    const m = meta?.maintenance ?? null;
     const reference = header(text, 'Referencia completa') ?? meta?.validation?.reference ?? null;
     return {
       path,
@@ -74,9 +90,12 @@ export function buildCatalog(root = HERE) {
       pair: pairOf(path, paths),
       exclusion: isNegation(query),
       embedded_date_limit: hasEmbeddedDateLimit(query),
-      validation: /propia/i.test(text) ? 'author_made' : /adaptad/i.test(text) ? 'adapted_from_reference' : 'reference_cited',
+      validation: /propia/i.test(text) ? 'author_made'
+        : m || /adaptad|adaptaci[oó]n|filtro modificado|modificado del?\b/i.test(text) ? 'adapted_from_reference' : 'reference_cited',
+      maintenance: m && { version: m.version, updated: m.updated, change: m.change, reason: m.reason ?? null },
       reference,
       metrics: meta?.validation?.metrics ?? null,
+      query_sha256: createHash('sha256').update(query, 'utf8').digest('hex'),
     };
   });
 
@@ -97,7 +116,7 @@ export function buildCatalog(root = HERE) {
     roles: 'Defined in neurosymbolic_router.json composition.roles. The role is a default: the question decides (composition.facet_roles).',
     validation_values: {
       author_made: 'The header says it is the author\'s own work. Never present it as validated.',
-      adapted_from_reference: 'Adapted from a published filter. The stored version is not the validated one.',
+      adapted_from_reference: 'Adapted from a published filter. The stored version is not the validated one. When maintenance is present, it says what was changed, when and why.',
       reference_cited: 'The header cites a reference. That alone does not prove the stored version is the validated one.',
     },
     counts: { retrieval_filters: filters.length, journal_lists: journals.length },
@@ -120,6 +139,12 @@ if (isMain) {
     }
     console.log(`${CATALOG_PATH} al día.`);
   } else {
+    const before = existsSync(target) ? JSON.parse(readFileSync(target, 'utf8')) : null;
+    const silent = undeclaredChanges(before, JSON.parse(fresh));
+    if (silent.length) {
+      console.error(`La consulta cambió y el filtro no lo dice. Sube maintenance.version y escribe updated, change y reason en: ${silent.join(', ')}`);
+      process.exit(1);
+    }
     writeFileSync(target, fresh);
     console.log(`${CATALOG_PATH}: ${JSON.parse(fresh).counts.retrieval_filters} filtros y ${JSON.parse(fresh).counts.journal_lists} listas de revistas.`);
   }

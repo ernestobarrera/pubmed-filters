@@ -1,4 +1,6 @@
-# Filtro: Reglas de Predicción Clínica-Atención Primaria
+# Filtro: Reglas de Predicción Clínica-Atención Primaria V.1.1.
+# Fecha actualización: 01-10-2026
+# Nota actualización: MODIFICADO respecto al original. Quita las comillas de AUDIT rule[tiab] y two question screener[tiab]: con ellas PubMed descartaba los dos términos sin avisar.
 # Autor revisión: @ernestobarrera
 # Fecha: 03-09-2022
 # Descripción: Filtro de búsqueda para identificar reglas de predicción clínica relevantes para atención primaria
@@ -16,6 +18,11 @@
       "precision": null
     },
     "reference": "Ebell MH, Fahey T, Murphy ME, Barry A, Barry H, Hickner J. An updated and more efficient search strategy to identify primary care-relevant clinical prediction rules. J Clin Epidemiol. 2020;125:26-29."
+  },
+  "maintenance": {
+    "version": "1.1",
+    "updated": "2026-10-01",
+    "change": "Quita las comillas de AUDIT rule[tiab] y two question screener[tiab].",
+    "reason": "Barrida de los filtros contra PubMed del 2026-10-01 (scripts/sweep-filters.mjs). Entrecomillados no recuperaban nada; sin comillas, +454 y +6 registros cada uno por separado."
   }
 }
-

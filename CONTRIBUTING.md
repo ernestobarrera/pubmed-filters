@@ -63,6 +63,28 @@ filters/
 }
 ```
 
+Si el filtro no es idéntico a su fuente, o cambia después, la cabecera y los metadatos dicen **qué se
+modificó, cuándo y por qué**. Si no tiene fuente publicada, la referencia empieza por «Elaboración propia».
+
+```yaml
+# Filtro: [NOMBRE DEL FILTRO] V.1.1.
+# Fecha actualización: DD-MM-YYYY
+# Nota actualización: MODIFICADO respecto al original. [QUÉ CAMBIA Y POR QUÉ]
+# Referencia completa: Adaptado de [REFERENCIA BIBLIOGRÁFICA]
+```
+
+```json
+"maintenance": {
+  "version": "1.1",
+  "updated": "AAAA-MM-DD",
+  "change": "[QUÉ CAMBIA]",
+  "reason": "[POR QUÉ]",
+  "history": []
+}
+```
+
+Después, `node scripts/catalog.mjs`: si la consulta cambió sin versión nueva, no escribe el catálogo.
+
 ### Nomenclatura
 
 - Minúsculas con guiones bajos

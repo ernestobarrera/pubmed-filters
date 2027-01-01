@@ -18,6 +18,7 @@
     "version": "1.3",
     "updated": "2026-12-31",
     "change": "Quita la exclusión \"Clinical Conference\"[pt], que MeSH 2027 funde con \"Case Reports\". Medido el 2026-12-30: 425.292 registros con ella, 425.309 sin ella (+17); redirigida a Case Reports serían 405.479 (-4,7 %).",
+    "reason": "Si PubMed redirigiera el tipo retirado a Case Reports, el filtro excluiría también los casos clínicos.",
     "change_reference": "NLM, MeSH 2027 Update - Replace Report: D016429 Clinical Conference -> D002363 Case Reports. https://datadiscovery.nlm.nih.gov/d/7vzs-mg28",
     "previous_change_1_2": "V.1.2 (2026-10-09): corrige seis asteriscos tipográficos (U+2217) por el truncamiento *: emergente*, intervent*, surger*, tool*, transplant* y VACCIN*. Medido el 2026-10-08: 356.107 registros con el error, 420.561 corregido (+18 %); VACCIN con el error excluía 20 registros frente a 264.448.",
     "change_source": "Varela-Lema et al. 2012, Tabla 1: el PDF imprime todos los asteriscos con U+2217, incluidos truncamientos evidentes del bloque de exclusión (Pharmacolog, Chemotherap, Veterinar).",

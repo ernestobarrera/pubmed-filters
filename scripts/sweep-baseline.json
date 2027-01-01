@@ -18,57 +18,57 @@
   },
   "por_que_se_aceptan": "Los cinco huerfanos proceden de cuatro revistas que NO estan indexadas en PubMed: Int J Disabil Dev Educ, Food Rev Int, Transplant Immunol y Clin Phytosci. Comprobado el 2026-10-01 con y sin comillas: cero registros en ambas formas, asi que no es una errata que se arregle citando. No hacen dano -PubMed las descarta, no las busca como texto libre, y aportan cero dentro de la cadena OR-, pero apareceran en cada barrida. Se aceptan aqui para que la barrida solo hable de lo que cambia. Si alguna se indexa algun dia, dejara de aparecer y la barrida lo dira como resuelto.",
   "pubmed": {
-    "dbbuild": "Build-2027.01.01.05.01",
+    "dbbuild": "Build-2027.01.01.01.35",
     "count": 41662709
   },
   "medidas": {
     "filters/methodology/clinical_rules_ap.txt": {
-      "recuento": 2726933,
+      "recuento": 2727019,
       "consulta_sha256": "a5c4a072f32f4a9df7f7ccefb5c6cc7b877756509107c1963b7b627362bd4392",
       "traduccion_sha256": "27d1b521f4f49711e70f35d652b5de2ba1bd612815b27d0698bb6c2a736c42cf"
     },
     "filters/methodology/clinical_rules_especifico.txt": {
-      "recuento": 728392,
+      "recuento": 728436,
       "consulta_sha256": "5a2b9b4b0ae4f0743fbc07674bc1e1cd5ae8d4b1362390bf0c30a1fefcf4d8ae",
       "traduccion_sha256": "df083cc2913e736f03084685b706db75fec9cbb159b1af86b9482a8a049a8a93"
     },
     "filters/methodology/clinical_rules_sensible.txt": {
-      "recuento": 8490722,
+      "recuento": 8490931,
       "consulta_sha256": "e8247fff85ed6ff212f7172277778bfde19d362dc192aafe4e8fe7ab25e5186a",
       "traduccion_sha256": "33855cb078af9c5e1eef896899907c9e0c581d13ead1aacd3882e105e5e2d6b1"
     },
     "filters/methodology/gpc.txt": {
-      "recuento": 2148174,
+      "recuento": 2148239,
       "consulta_sha256": "dff8c535b855ecaec776dbf4f5be3e7e31cb81f81811da6cf5910e0dc172b5d1",
       "traduccion_sha256": "816d203576abe1a9b93fd0f422dba2beca581ac84799f30c07d069fee7ade849"
     },
     "filters/methodology/gpc_especifico.txt": {
-      "recuento": 242767,
-      "consulta_sha256": "2fd9dff364ec5d72950bdd1b3fe0e726530b60a35b70c110d0ab93fede67f598",
-      "traduccion_sha256": "eb9b380222dd3fb32cb765e75186019213147150291afa68f9955907abbe688a"
+      "recuento": 376256,
+      "consulta_sha256": "7838aa70dbebb764fbec0b3541786c839e3ca76eff65e69e59049e0568e86eba",
+      "traduccion_sha256": "dbcabe7dc76afb6df255f72086b345a7daa3ae8b26e787ce39607f522deed322"
     },
     "filters/methodology/horizon.txt": {
-      "recuento": 425403,
+      "recuento": 425407,
       "consulta_sha256": "d24b0f272f76dd89c78fd4992ba07fc76378a77b470d1f78850a2d164568bcd4",
       "traduccion_sha256": "aaebde8bfcd017f4311c94e2b240f13ef73e65998d7a472d1f3397fc51eea8ba"
     },
     "filters/methodology/indirect_comparison.txt": {
-      "recuento": 162089,
+      "recuento": 162097,
       "consulta_sha256": "ffbe1c38507ba9bb04a92f26b0a49222af6bcfc18bc602213db30dec0503c4ee",
       "traduccion_sha256": "199f08f9bd6b717a591eb7f04ea7fcc6f4e4f5ddaeac65ea38c16caf4092c5ee"
     },
     "filters/methodology/mbe.txt": {
-      "recuento": 180873,
+      "recuento": 180875,
       "consulta_sha256": "48f1deab483fe12b1a31566642d1225384c43bae5639a2c0db522477c829293b",
       "traduccion_sha256": "b0187a8f87f4d69b0f4381a517b1cc728d5704f2aa240775489c68277a70d300"
     },
     "filters/methodology/metaanalysis.txt": {
-      "recuento": 1029841,
+      "recuento": 1029886,
       "consulta_sha256": "dd6ee50d4b3ed7a3eee09f1ce849c7bcae494a749b719a732079d7b2dc6581ed",
       "traduccion_sha256": "cc0850f00a4b687efe7b0c6b7b6e9bee025a7f26931ab7bf829d681f015e7a2f"
     },
     "filters/methodology/qualitative.txt": {
-      "recuento": 780567,
+      "recuento": 780589,
       "consulta_sha256": "f956c84986e1e561d5a1d30914c3f4935404e79720e0a94d370adbbb6758f5db",
       "traduccion_sha256": "de8d5193eff50135834aa3ef22b854f5448d01cba5bac8eded15ced807f5dbf7"
     },
@@ -78,22 +78,22 @@
       "traduccion_sha256": "10cbed92fbdb47e9efd52dae851c663fee7a51df9a846eb2a3cda1f42df30b32"
     },
     "filters/clinical/clinical_examination.txt": {
-      "recuento": 2905187,
+      "recuento": 2905237,
       "consulta_sha256": "f005ba6dca0370f3b74084df274f052e058fe80ea12879c2c7b5c4c7c0bad160",
       "traduccion_sha256": "81bd501104d83dd4bd796ff2de7f18a20eb3ec502c206cfcba8a6ffc2cfd9bee"
     },
     "filters/clinical/deprescription.txt": {
-      "recuento": 649436,
+      "recuento": 649448,
       "consulta_sha256": "9c07d7fc2805b118f20373311ab5de97f1d089c6877837243dd6a5f8f37a1b1c",
       "traduccion_sha256": "47cce5725aa135ebcd652e0da6d4339f544f5851913364f50f1357422ad58872"
     },
     "filters/clinical/devices_ae.txt": {
-      "recuento": 9601973,
+      "recuento": 9602089,
       "consulta_sha256": "93da05b626464a07a5a4d7194d2d82680c20bf0c3320689e6965353b49da9174",
       "traduccion_sha256": "a53c98dddde94644480a34e0dd170c46af514d7dcf4c2dd3f628f7afd0a7d7b1"
     },
     "filters/clinical/diagnosis_especifico.txt": {
-      "recuento": 688741,
+      "recuento": 688747,
       "consulta_sha256": "efeb8afbe7663a9725d5a6af3f1f91136bbace9da40f98054a7f2dd429f14821",
       "traduccion_sha256": "6ab5f16989a5583267ec5e57033fea03d7ac0ea29460336cc52f4c1cdf9d933e"
     },
@@ -103,12 +103,12 @@
       "traduccion_sha256": "0b08eabbc7a2d067d929d5f688941ea9640db9adc0ba44c91eff5bfe30aa6031"
     },
     "filters/clinical/drugs_ae.txt": {
-      "recuento": 10256696,
+      "recuento": 10256780,
       "consulta_sha256": "db7d4a503d5ac7c934a164862412217381ad5edc17449d4583864cd1a0b4db8c",
       "traduccion_sha256": "a204603845d5fe17bbde5c5ea884e3ad3372dc01a65b2e684526c9c757e15ba2"
     },
     "filters/clinical/etiology_especifico.txt": {
-      "recuento": 1729217,
+      "recuento": 1729286,
       "consulta_sha256": "7a2ad53798a3944e126d2cc4804c4bb9b2656a70152c69956c34d195fd547f3f",
       "traduccion_sha256": "07c1c0b5abbd0025f9eba454f308355e0dff53e74ae53fc592287ff9b5bc14f9"
     },
@@ -118,102 +118,102 @@
       "traduccion_sha256": "b91f4f603a20410c43045dec05832ddc3d6f169829ce343dba0e43244c1ab21b"
     },
     "filters/clinical/mortality.txt": {
-      "recuento": 2703503,
+      "recuento": 2703546,
       "consulta_sha256": "1a94a3c487a3f5c5155a342199860161131e99a3266ea622024dce29df93984b",
       "traduccion_sha256": "3d991b5219f689429417a37eba1b44fd422ba14ae750658ff98f0a1617873ed1"
     },
     "filters/clinical/NNT_NNH.txt": {
-      "recuento": 21960,
+      "recuento": 21961,
       "consulta_sha256": "4038744a43f7a985e499d7055ab4deb891b7cd682b6af37feb132e0b83ae233f",
       "traduccion_sha256": "9c51286bf45785cb79aee04bf8fee74081841e11377817a045b52f7fc233723f"
     },
     "filters/clinical/predictors_especifico.txt": {
-      "recuento": 1359785,
+      "recuento": 1359814,
       "consulta_sha256": "5bafe4de593863f19bdd8856dff737c794c990d9e6ce45aa2b9b295ee75a4cc7",
       "traduccion_sha256": "73facfa2cfeb85286f3d50a068717470589ffb205e649088144ddf4b025e7c68"
     },
     "filters/clinical/predictors_sensible.txt": {
-      "recuento": 4345424,
+      "recuento": 4345469,
       "consulta_sha256": "2a945f4525108051fb722c8c6e3b4b463b62a7a60dde7649756161b511785b63",
       "traduccion_sha256": "4fb498f2045cb1e562be93738bb9e87220a1fff88c8dcdfaeb48ed080fd25c70"
     },
     "filters/clinical/prognosis_especifico.txt": {
-      "recuento": 2139347,
+      "recuento": 2139430,
       "consulta_sha256": "7cb990aff46c5d447e6081338adac374730df7ea12562f16f930727bc4634976",
       "traduccion_sha256": "88a42f8523bebaf832e4e98eab5cc86c299a932214607e41aea5bff2a80cf745"
     },
     "filters/clinical/prognosis_sensible.txt": {
-      "recuento": 5462412,
+      "recuento": 5462513,
       "consulta_sha256": "6efd2a0a137c69bd03459324d8c0e64f675913fe99fff1ff437a131d1a933f56",
       "traduccion_sha256": "ccef32d03486782d80e770025977414939e2321fc78428a17f68e95f6ff789b6"
     },
     "filters/clinical/simulation_clinical.txt": {
-      "recuento": 61482,
+      "recuento": 61483,
       "consulta_sha256": "e637ed43ac603bb5bafaca79cb80fa27af4910ad5f916043f8678f04360e43ce",
       "traduccion_sha256": "c02ab7a0b701030c636b4f7c6c7b4dad2e246a2408a90de47e05427a2176eb89"
     },
     "filters/clinical/surgery_ae.txt": {
-      "recuento": 7229898,
+      "recuento": 7229973,
       "consulta_sha256": "40010359f5071a00708199b3410f2d899b0d8d9e3c0c3449391c7e723f5a5f61",
       "traduccion_sha256": "85ea0840511fa91e5d8257059fde1721b34434fe541a1911a6e26c7d31be2d9c"
     },
     "filters/clinical/treatment_especifico.txt": {
-      "recuento": 788172,
+      "recuento": 788187,
       "consulta_sha256": "df1f77da7b47c60d8b9b4bf17bcb86e88ade3f168aef2e26748fe6cfa160db1f",
       "traduccion_sha256": "64b45ae1913787618edbe3758c616267ed181c253018b684cdd088ededc1fe06"
     },
     "filters/clinical/treatment_sensible.txt": {
-      "recuento": 7303403,
+      "recuento": 7303491,
       "consulta_sha256": "59d260d00e6c9ef208c5f123ee38b5c541a8291aa9dfb41acec6d8877220b217",
       "traduccion_sha256": "5800129b50bd98ef47425c9b4a45f6e91165f7f151f69b3c352dff3ff9f4ba4d"
     },
     "filters/scope/adults.txt": {
-      "recuento": 21613336,
+      "recuento": 21613464,
       "consulta_sha256": "31bb0b632584173c2f8b8a89bb51bfcd32d66661ae81bca0e652d5aba809984c",
       "traduccion_sha256": "0ef07bf7bccd5ca612fb447bdfd58861606bdeab25d20f8f88742694a3e00939"
     },
     "filters/scope/ai_especifico.txt": {
-      "recuento": 33423,
+      "recuento": 33431,
       "consulta_sha256": "53c1e709240ad95b839f175483a296f14c5186d38b5bcb2bdc7dd252bf26c4a5",
       "traduccion_sha256": "63d10e295b730e19d5e9602d453f20707de51640ca0f4c4689c61495b9a85e2e"
     },
     "filters/scope/ai_sensible.txt": {
-      "recuento": 84860,
+      "recuento": 84870,
       "consulta_sha256": "479dacb8d835a20d14304a5f4138f0ee7073715a84b275014b3e1e3ea07f56c9",
       "traduccion_sha256": "9589e6fd93eae6b04807304e119313acc8e376fbe711be67191562566d260615"
     },
     "filters/scope/economic_especifico.txt": {
-      "recuento": 336220,
+      "recuento": 336224,
       "consulta_sha256": "32eed64bb47f8c3b221b2b7ed4fdf6add4745a8cf3d1358630d256a72de1d006",
       "traduccion_sha256": "af9080563622332f4609cbfe58211eb747f8dc5cbd2078331dafb2aa1cbff3ad"
     },
     "filters/scope/economic_sensible.txt": {
-      "recuento": 1894871,
+      "recuento": 1894907,
       "consulta_sha256": "44b8344b2bc745ffa79a9a2e0f75c3cab73db40435cbaf73b52cf701f78d5a11",
       "traduccion_sha256": "a655a95fa46292bcc8070e029e827ade05e1771b47cd32924bb323fe644b2176"
     },
     "filters/scope/geriatrics_especifico.txt": {
-      "recuento": 1290880,
+      "recuento": 1290907,
       "consulta_sha256": "c1481a6177fc98c0764ad4d250eadf94250ef22dad43eb3bde5716532f422cd8",
       "traduccion_sha256": "6e429d755b49826fa5a101acf4d22083fb077b952d40c24c2ae8a4b489d2cecf"
     },
     "filters/scope/geriatrics_sensible.txt": {
-      "recuento": 3275327,
+      "recuento": 3275384,
       "consulta_sha256": "0cee652f8da3602ca231ee12de08e58303696539f6db936503cdaf13948aeaae",
       "traduccion_sha256": "6d4bc4a8983be0062bc4d8bab1fc18c67862c7997bec326777afb4c14ebb5ca8"
     },
     "filters/scope/humans.txt": {
-      "recuento": 23952376,
+      "recuento": 23952519,
       "consulta_sha256": "6d72cd75e5d39b275bb1f822ad1fee8cee59442f1da3b5e1456ad90c425542fb",
       "traduccion_sha256": "4bb18d9e9be7c74cadb7240288526b71b5ae44db074de7ed4fb86b1f601e2d2c"
     },
     "filters/scope/nursing.txt": {
-      "recuento": 563794,
+      "recuento": 563798,
       "consulta_sha256": "85651bbb07178b41096a02491bbd8904bf903dfb15b7e7ce608071b81661fbb7",
       "traduccion_sha256": "eb2e75adf438cb115976d50d0154ac27366d766268202a021022d5b8efd22fd8"
     },
     "filters/scope/ocde.txt": {
-      "recuento": 22853551,
+      "recuento": 22853663,
       "consulta_sha256": "d4f68186421f0113d71c341ac22efe13af193e45a5e9b319bd749f962de731cb",
       "traduccion_sha256": "a8321ee0f05d4725d63d52cdc38e8baa3a568899327bf6679c495e5d92d7d87a"
     },
@@ -223,32 +223,32 @@
       "traduccion_sha256": "91a7a125d1aadc8e679532b1033197d6f154ff872114c197b5e67c1b6be63418"
     },
     "filters/scope/palliative_sensible.txt": {
-      "recuento": 2563994,
+      "recuento": 2564039,
       "consulta_sha256": "f612fc11aa312e441152a64b3b3b2227c0ca8a703e8c422dd63e0162196b090a",
       "traduccion_sha256": "e55865bc3828483de863caaa84d267aef2101de8954015d5c9fe2217319e5766"
     },
     "filters/scope/pearls.txt": {
-      "recuento": 1063358,
+      "recuento": 1063448,
       "consulta_sha256": "71f2759bae572f6f12943f48d06f69a9d1584376f1c98b379aee36b8bd93daf7",
       "traduccion_sha256": "e240c33378a72d45c0dfd31e31de0736e6093c578422881ac04862154986a15c"
     },
     "filters/scope/pediatrics.txt": {
-      "recuento": 7568410,
+      "recuento": 7568540,
       "consulta_sha256": "f1ad26cce7af9b5517bed9bb9045156755c8abb5b898ab211b34659cad1fb143",
       "traduccion_sha256": "1ae8051cfd59609923f2638957b94927dbfd29ff4f4a4cd3e32cba7010e6b67d"
     },
     "filters/scope/perspective.txt": {
-      "recuento": 1836002,
+      "recuento": 1836022,
       "consulta_sha256": "0f2547131f0d2d66e71cde77b8207d9dafa3648ff03a8d5d5a99245cc3869ea9",
       "traduccion_sha256": "b13facf39485d1e21f8d0852b779140d68f60ae135cde15010a3eac0e56b2b94"
     },
     "filters/scope/primary_especifico.txt": {
-      "recuento": 784518,
+      "recuento": 784541,
       "consulta_sha256": "05f3cc90ec4e85024b7678886e78b43a6cdaf6f63289ec00de4bcaa112d8230f",
       "traduccion_sha256": "8762afe5cae638907e970f65708ff7063f963497ad558f84c5dff98b060a71db"
     },
     "filters/scope/primary_sensible.txt": {
-      "recuento": 6114031,
+      "recuento": 6114181,
       "consulta_sha256": "c59c363590f2b3353cd68a8162c2e9adfef80cbb42b64cab0d7177de8abc1d43",
       "traduccion_sha256": "574e25584ffde22df2f7a5dc8ccee55b5429b5374f87e132abc3a26ab2ae3e97"
     },
@@ -258,12 +258,12 @@
       "traduccion_sha256": "29f4c68b21429bf36a2aaa785064846337f405b5ba59bb3ddbd7ea8718822689"
     },
     "filters/scope/safety_sensible.txt": {
-      "recuento": 1153003,
+      "recuento": 1153013,
       "consulta_sha256": "61796ec18c21be9b6e6a22dd358f836626f55b28ac13964808f4fd36d75759b5",
       "traduccion_sha256": "f4db3f10e9dd7bb1929f276d7d64bdd2a04b4dbfbaefc21aad27435cce36b77d"
     },
     "filters/scope/spanish.txt": {
-      "recuento": 1004243,
+      "recuento": 1004256,
       "consulta_sha256": "836c20a4ab5ac95849e61ff107247c29a4d1b96f0f719b79e13b9c5646e65ece",
       "traduccion_sha256": "6355d9e33dfca63c53ac646791fbbf4d330d8c3d409c698af1ee4d5553397b0f"
     },
@@ -303,12 +303,12 @@
       "traduccion_sha256": "afb77581d51d391b828bb38fc6adc1519415e0182990daaade949db70f5ecd2d"
     },
     "filters/journals/jnl_biomedical_technology.txt": {
-      "recuento": 115737,
+      "recuento": 115739,
       "consulta_sha256": "0ded99e0d683ea4a43383ca597edd6082beb67e336e832bb20525c7c868447d0",
       "traduccion_sha256": "41611fa1541c9e963c3c4ed0bc29424bf01ec2858e55d29404659714108f04cb"
     },
     "filters/journals/jnl_cardiology.txt": {
-      "recuento": 322214,
+      "recuento": 322224,
       "consulta_sha256": "181c46f76b585e93f7f028f419d2fa6f8f53274d4bd15ce6554db3f62f86be02",
       "traduccion_sha256": "e41fc34e2c7f613dd49faee3c4a50793a6c7f6049a3af4399cc75dd4984ef2b5"
     },
@@ -318,12 +318,12 @@
       "traduccion_sha256": "d18a868f19e5b5c3e49c57a108891a53a2d630aedd68d914e4273f3bf40b1381"
     },
     "filters/journals/jnl_clinical_laboratory_science.txt": {
-      "recuento": 101987,
+      "recuento": 101988,
       "consulta_sha256": "c3291ffc594e0b1515c5d1bd4458a29bf68660d3eefa2d5e5307b21d9da8dc07",
       "traduccion_sha256": "4ff5c4de78a0bb8182cd02dd9644ba1a3e4914369e52f39624f9aff18ac29d5b"
     },
     "filters/journals/jnl_communicable_diseases.txt": {
-      "recuento": 259183,
+      "recuento": 259186,
       "consulta_sha256": "e77c3d660ed157628602de5daeca4b677b33cf74d8b7d3d1d85cb0ec2cb25cdc",
       "traduccion_sha256": "5c287f28f290008fc1800e9c67dc004d2a9df5c55cbf4eebe12f2669648eb7a5"
     },
@@ -333,7 +333,7 @@
       "traduccion_sha256": "9eea55eb106434fb5ff9f6e89ccceac68b30ed73422ba7055b69979b69c096d7"
     },
     "filters/journals/jnl_dentistry.txt": {
-      "recuento": 153567,
+      "recuento": 153568,
       "consulta_sha256": "89dd318f4f5b521f899a206dc50919794144eb91f6300b87dde4978c349a3db7",
       "traduccion_sha256": "5ea3c0837aa429671f44289acf97216cc16eb6bc00dd5d867a519fecb55921bb"
     },
@@ -348,7 +348,7 @@
       "traduccion_sha256": "08ffca75d555013d222c26a436c2a92e3f2aeaf57068c4b595c026a2744eebdf"
     },
     "filters/journals/jnl_diabetes.txt": {
-      "recuento": 189708,
+      "recuento": 189721,
       "consulta_sha256": "5b1b87027d05c13b87665c7bded50d6fcb77ac1688e1a0aaa5f5cf6b898f7a13",
       "traduccion_sha256": "676f2c3b758bd9edcec53a630f135096fc0c8a5524bc209b2578849fd1f1535b"
     },
@@ -358,12 +358,12 @@
       "traduccion_sha256": "d14551e77a1a3274580a0c525be5af914116af71e893265b4ed8d024d7c99d91"
     },
     "filters/journals/jnl_endocrinology.txt": {
-      "recuento": 194134,
+      "recuento": 194147,
       "consulta_sha256": "6a30999bed6647c85eda0cb7ba1f45a83bfe19f835f879b16a0c14e00096bdd5",
       "traduccion_sha256": "c2b04f7ccc4e67df8d8c5e57bf914077610d5f8452a2e1925d25b67dae97a30d"
     },
     "filters/journals/jnl_epidemiology.txt": {
-      "recuento": 126020,
+      "recuento": 126027,
       "consulta_sha256": "76f7278f32b749fbd1f1e798ab92176ee5ce95eae752caa63596500dc22692a6",
       "traduccion_sha256": "ff52315e525cfddcb1356397e4c68bad0a310957b6affbafa19f21e564be7924"
     },
@@ -383,7 +383,7 @@
       "traduccion_sha256": "37e105e5444f133b9b89f77460d8dd0795f997c13ff4f596b98a5ac65b0af44b"
     },
     "filters/journals/jnl_gerontology_geriatric_medicine.txt": {
-      "recuento": 127901,
+      "recuento": 127903,
       "consulta_sha256": "a4970c7a2053351759884e7638b5cd897cbd22fb60eb386465f1e887e3b38c77",
       "traduccion_sha256": "6bf5979e15233dfb8f7be471cca4b8bff44a4626bb0881e394fc39bbb0ccc9be"
     },
@@ -393,7 +393,7 @@
       "traduccion_sha256": "83b4047013f3849f8892522b45b20d3729ea75a80c98a6bcf5e6c985b493acef"
     },
     "filters/journals/jnl_health_medical_sciences_general.txt": {
-      "recuento": 1558637,
+      "recuento": 1558702,
       "consulta_sha256": "d46d31dd424a2cef9602d867c6cdb06b15b0424a09411b3dacb647e28421fc7b",
       "traduccion_sha256": "1a6393184fcbeecc731eb361b5e117b62d743ca8d164dcda4d0ab705a07e8fd3"
     },
@@ -413,7 +413,7 @@
       "traduccion_sha256": "f24083cfe83d087a047a657283035456bc8b7dc6c0f13da8373a0d38620ea0c9"
     },
     "filters/journals/jnl_immunology.txt": {
-      "recuento": 282343,
+      "recuento": 282375,
       "consulta_sha256": "3f13f612370ee7ebba612eb137e9d34214c0a01d441e33bcc1bd09bffd3c4a6a",
       "traduccion_sha256": "750f0b536b4bd98a26020cbb6eef9901cddb8a3121b8a1fabb6b25dc15989147"
     },
@@ -423,17 +423,17 @@
       "traduccion_sha256": "1a787107b5e2b4d8904ca4f1f1b27368fe44e90e0985baa3cef59ba42accd11f"
     },
     "filters/journals/jnl_medical_informatics.txt": {
-      "recuento": 74866,
+      "recuento": 74867,
       "consulta_sha256": "572214c721e0d245527f16592a31f700e4a02002768049163d2dbe8f233e13d3",
       "traduccion_sha256": "0e45441726c9fdbef6fcb3029ab61a303673573742df0e68266c2bc3cfdc289a"
     },
     "filters/journals/jnl_medicinal_chemistry.txt": {
-      "recuento": 158627,
+      "recuento": 158629,
       "consulta_sha256": "f82634ee7085b5264ad6b27872f0a94ea3734e1f9a41bafb8966ab39af69b1f0",
       "traduccion_sha256": "b54ac58a13786f75af6f777fbf832460d4a6b5f62acac933bf4b6c8226ea99e1"
     },
     "filters/journals/jnl_molecular_biology.txt": {
-      "recuento": 343111,
+      "recuento": 343114,
       "consulta_sha256": "4dd910467a1f808543d20d1a41308b6b0e4abe57317c98cac420e52bd1129e91",
       "traduccion_sha256": "9fae62fbc3fc43573fe567667b356a0b1cc65b3b7ff41df5203e7d8d0390ae30"
     },
@@ -443,7 +443,7 @@
       "traduccion_sha256": "212c6e8f61a0a8cfe4113b0702e56a08228fd1f0aec5dc3a58e02419966b602e"
     },
     "filters/journals/jnl_neurology.txt": {
-      "recuento": 294290,
+      "recuento": 294302,
       "consulta_sha256": "8886722f0592fa6fdd1285c4d604c79b16cac48ea403fbe259d7d6cb3f846fbd",
       "traduccion_sha256": "1877483306d83b802ecc1efe7d63c1f095af7788fb25d5b86701c9bb2339e19e"
     },
@@ -463,12 +463,12 @@
       "traduccion_sha256": "40e7eba0abbf14c663392d0a8829d3a01169478f79f2745aec38e072ba2b1182"
     },
     "filters/journals/jnl_nursing.txt": {
-      "recuento": 93878,
+      "recuento": 93881,
       "consulta_sha256": "1f331f642f497f61f41973f61879afb3336843365e9eab904337ac18f66b2039",
       "traduccion_sha256": "0e167142b8c0aac8f3cd9d4cf288559c80f6f3f7716562966a857a021e0ae421"
     },
     "filters/journals/jnl_nutrition_science.txt": {
-      "recuento": 187784,
+      "recuento": 187793,
       "consulta_sha256": "e3664c74d9790c8e98a73b242b3ef0a25c92c0914183c9968883436daf44104a",
       "traduccion_sha256": "cac40de7b40d1e3a95875d1a79387b57cec1afc5cb5d8cc49b4efeb917594373"
     },
@@ -478,7 +478,7 @@
       "traduccion_sha256": "ce3fdad6e87caf28527104c9601cf557dcfc849281fc666af761a9a3bc6540b4"
     },
     "filters/journals/jnl_oncology.txt": {
-      "recuento": 272137,
+      "recuento": 272151,
       "consulta_sha256": "56c41bb07a936cf27e4179683b4f2e501beb8b8af8823301c8a6dab8fb9b213b",
       "traduccion_sha256": "82f2a7ed2d4ffb55eedee5f79971cb8d16f56ee05fa3e7ad2b8d15657d8c6a34"
     },
@@ -493,17 +493,17 @@
       "traduccion_sha256": "ccc08e1da2b8c8ce060672680704e27ffcb53dae5b49b15dd476347c708f6df5"
     },
     "filters/journals/jnl_orthopedic_medicine_surgery.txt": {
-      "recuento": 207611,
+      "recuento": 207635,
       "consulta_sha256": "e47eb0d2ab54d9bee559437068c2acf586f7d47f2f41fa042d2d5c66561f79fa",
       "traduccion_sha256": "d83325df749f3b3adc015febff42294bc73078e6145ed3e22ea78b80952ef737"
     },
     "filters/journals/jnl_otolaryngology.txt": {
-      "recuento": 160611,
+      "recuento": 160612,
       "consulta_sha256": "ca4795a1f423d7cf52b2141be33985ef2ed389c2ea12f7c52668742cdf9f67d5",
       "traduccion_sha256": "0681e0fe9e62d962c0cc77b68bfd2cd5a461d1ee463567cbc9d311c55f2fb4f7"
     },
     "filters/journals/jnl_pain_pain_management.txt": {
-      "recuento": 76951,
+      "recuento": 76952,
       "consulta_sha256": "c6d1eb11b938fa6a2a0662b7fb0a3180e681f32a4827acd59c8ea1b0b1e44273",
       "traduccion_sha256": "87fc58be6b96359e1a4a511acebf92cacf191b16eb28e8966a6ec3f6018aac2f"
     },
@@ -513,17 +513,17 @@
       "traduccion_sha256": "fb964e92decbc48fa8d542c5dd3ac43b0937d572bf06e1e2395016e2bc8bee90"
     },
     "filters/journals/jnl_pediatric_medicine.txt": {
-      "recuento": 261350,
+      "recuento": 261354,
       "consulta_sha256": "f8a2bf203dcc7404053934c4a8349e44027695f9bd7160707b3100dc4bd70109",
       "traduccion_sha256": "76b242105e03fdc83ad9598b1c63ac522689db29533fc41ede03351fbc3f02d1"
     },
     "filters/journals/jnl_pharmacology_pharmacy.txt": {
-      "recuento": 281795,
+      "recuento": 281805,
       "consulta_sha256": "6d90afb4c40ee1f6ea1766daacb77776ca51e7806459fe5fa9c3888140041942",
       "traduccion_sha256": "046aca6013adca2025319102ecd0f31524bf2ef300281202378851e2fe921fb9"
     },
     "filters/journals/jnl_physical_education_sports_medicine.txt": {
-      "recuento": 117006,
+      "recuento": 117030,
       "consulta_sha256": "e86a4fe674e3ba6fa9d655327ded3ae538d7678e2d7a49670fe854d909b80faa",
       "traduccion_sha256": "95108f314b973fa6c50ad047e28c59e3539a4ace00c5bb769748f199698e3f29"
     },
@@ -548,12 +548,12 @@
       "traduccion_sha256": "ecbf466268c32c1e723c0a928b712d2bce21c7ef8bba962b424cef1e39cae497"
     },
     "filters/journals/jnl_psychiatry.txt": {
-      "recuento": 187565,
+      "recuento": 187576,
       "consulta_sha256": "b4b6a065f2dd72bc1c9f62f98fce01ac6586115a3510b6ebdd618e55601921bb",
       "traduccion_sha256": "8973dc2b99563f2d699f0e7611ecd516f1fb2928ae2bd42b031df22620e0e949"
     },
     "filters/journals/jnl_psychology.txt": {
-      "recuento": 116263,
+      "recuento": 116296,
       "consulta_sha256": "a48a462db05ecaa355a73f562e5ee638e609f29d055ee4cddc460ccedecefe60",
       "traduccion_sha256": "702b03cce2b416966ffbf12d4eb84aed9de64ad0fbec538504ce91f1447ea7f6"
     },
@@ -598,7 +598,7 @@
       "traduccion_sha256": "00c3b7398fe4cd5659a37512fdba7c8c75eb37959627df62f92eea571d00346d"
     },
     "filters/journals/jnl_top_publications.txt": {
-      "recuento": 1534629,
+      "recuento": 1534661,
       "consulta_sha256": "8817674dcad190e77e4f56d1ca975cb51ccc534bd0c9ceb3cc452161000607ee",
       "traduccion_sha256": "46b82f220f9d0761e87ce6ad6c5295a1763c5ec98c7bdda52f37b4431d523397"
     },
@@ -628,7 +628,7 @@
       "traduccion_sha256": "94789d0e00262a2c22055752a3332e506a029c6ed3c517442217b5393aaf7f9b"
     },
     "filters/journals/jnl_veterinary_medicine.txt": {
-      "recuento": 172688,
+      "recuento": 172698,
       "consulta_sha256": "ea6fcc8160cab52eaff0f4c7615fdb572bb8fc78651e84c5190cdd6e91750865",
       "traduccion_sha256": "5e9f85ba510f9810ab1f07724358a7f124e9a3fc0e30a6685233b29734b16b1b"
     },

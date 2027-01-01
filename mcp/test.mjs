@@ -219,6 +219,14 @@ check('M14', Boolean(multilinea) && fMulti.query === parseFilter(readFileSync(jo
   && fNada.isError === true && /no lo reconstruyas/.test(fNada.structuredContent.error),
   `el filtro sale entero por el parser de referencia (${multilinea}), la exclusión dice cómo componerse, la revista sale del .js, y lo que no existe es error`);
 
+// Un filtro modificado no se cita como el de su fuente: la lista da la fecha; el filtro, qué cambió y por qué.
+const fGpc = (await usar(39, GET_FILTER_TOOL.name, { path: 'filters/methodology/gpc_especifico.txt' })).result.structuredContent;
+const enLista = (p) => cat.filters.find((f) => f.path === `filters/${p}.txt`);
+check('M14b', fGpc.validation === 'adapted_from_reference' && Boolean(fGpc.maintenance?.change && fGpc.maintenance.reason)
+  && enLista('methodology/gpc_especifico').modified === fGpc.maintenance.updated && enLista('methodology/gpc').modified === '2026-10-01'
+  && fMulti.maintenance === undefined && !('modified' in enLista('scope/humans')),
+  'un filtro modificado llega con su fecha, su cambio y su motivo; los demás, sin esos campos');
+
 const qT = paquete.filters['filters/clinical/deprescription.txt'].query;
 const qH = paquete.filters['filters/scope/humans.txt'].query;
 const fid = async (id, query, filtersUsed) => (await conFuente(llamada(id, query, { filters_used: filtersUsed }))).result.structuredContent;

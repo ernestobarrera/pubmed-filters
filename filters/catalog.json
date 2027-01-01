@@ -4,7 +4,7 @@
   "roles": "Defined in neurosymbolic_router.json composition.roles. The role is a default: the question decides (composition.facet_roles).",
   "validation_values": {
     "author_made": "The header says it is the author's own work. Never present it as validated.",
-    "adapted_from_reference": "Adapted from a published filter. The stored version is not the validated one.",
+    "adapted_from_reference": "Adapted from a published filter. The stored version is not the validated one. When maintenance is present, it says what was changed, when and why.",
     "reference_cited": "The header cites a reference. That alone does not prove the stored version is the validated one."
   },
   "counts": {
@@ -15,20 +15,27 @@
     {
       "path": "filters/methodology/clinical_rules_ap.txt",
       "family": "methodology",
-      "title": "Reglas de Predicción Clínica-Atención Primaria",
+      "title": "Reglas de Predicción Clínica-Atención Primaria V.1.1.",
       "description": "Filtro de búsqueda para identificar reglas de predicción clínica relevantes para atención primaria",
       "role": "question_type",
       "registry_key": "methodology.clinical_prediction_rules_primary_care",
       "pair": null,
       "exclusion": false,
       "embedded_date_limit": false,
-      "validation": "reference_cited",
+      "validation": "adapted_from_reference",
+      "maintenance": {
+        "version": "1.1",
+        "updated": "2026-10-01",
+        "change": "Quita las comillas de AUDIT rule[tiab] y two question screener[tiab].",
+        "reason": "Barrida de los filtros contra PubMed del 2026-10-01 (scripts/sweep-filters.mjs). Entrecomillados no recuperaban nada; sin comillas, +454 y +6 registros cada uno por separado."
+      },
       "reference": "Ebell, M. H., Fahey, T., Murphy, M. E., Barry, A., Barry, H., & Hickner, J. (2020). An updated and more efficient search strategy to identify primary care–relevant clinical prediction rules. Journal of clinical epidemiology, 125, 26-29.",
       "metrics": {
         "sensitivity": 94.6,
         "specificity": null,
         "precision": null
-      }
+      },
+      "query_sha256": "a5c4a072f32f4a9df7f7ccefb5c6cc7b877756509107c1963b7b627362bd4392"
     },
     {
       "path": "filters/methodology/clinical_rules_especifico.txt",
@@ -41,6 +48,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Haynes RB, Wilczynski N, McKibbon KA, Walker CJ, Sinclair JC. Developing optimal search strategies for detecting clinically sound studies in MEDLINE. J Am Med Inform Assoc 1994;1:447-458.",
       "metrics": {
         "sensitive": {
@@ -51,7 +59,8 @@
           "sensitivity": 54,
           "specificity": 99
         }
-      }
+      },
+      "query_sha256": "5a2b9b4b0ae4f0743fbc07674bc1e1cd5ae8d4b1362390bf0c30a1fefcf4d8ae"
     },
     {
       "path": "filters/methodology/clinical_rules_sensible.txt",
@@ -64,6 +73,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Haynes RB, Wilczynski N, McKibbon KA, Walker CJ, Sinclair JC. Developing optimal search strategies for detecting clinically sound studies in MEDLINE. J Am Med Inform Assoc 1994;1:447-458.",
       "metrics": {
         "sensitive": {
@@ -74,35 +84,50 @@
           "sensitivity": 54,
           "specificity": 99
         }
-      }
+      },
+      "query_sha256": "e8247fff85ed6ff212f7172277778bfde19d362dc192aafe4e8fe7ab25e5186a"
     },
     {
       "path": "filters/methodology/gpc.txt",
       "family": "methodology",
-      "title": "GPC V.1.1.",
-      "description": "Filtro basado en la CADTH para búsqueda en PubMed de guías de práctica clínica.",
+      "title": "GPC V.1.2.",
+      "description": "Filtro adaptado de la versión amplia de la CADTH para búsqueda en PubMed de guías de práctica clínica.",
       "role": "design",
       "registry_key": "methodology.guidelines",
       "pair": "filters/methodology/gpc_especifico.txt",
       "exclusion": false,
       "embedded_date_limit": false,
-      "validation": "reference_cited",
-      "reference": "Canadian Agency for Drugs and Technologies in Health. CADTH's Database Search Filters: Guidelines — PubMed.",
-      "metrics": null
+      "validation": "adapted_from_reference",
+      "maintenance": {
+        "version": "1.2",
+        "updated": "2026-10-01",
+        "change": "Reescribe dos términos de conferencias de consenso que PubMed descartaba.",
+        "reason": "Barrida de los filtros contra PubMed del 2026-10-01 (scripts/sweep-filters.mjs). Entrecomillados o con el nombre retirado no recuperaban nada; reescritos, +5.425 y +781 registros cada uno por separado."
+      },
+      "reference": "Adaptado de Canadian Agency for Drugs and Technologies in Health. CADTH's Database Search Filters: Guidelines — PubMed.",
+      "metrics": null,
+      "query_sha256": "dff8c535b855ecaec776dbf4f5be3e7e31cb81f81811da6cf5910e0dc172b5d1"
     },
     {
       "path": "filters/methodology/gpc_especifico.txt",
       "family": "methodology",
       "title": "GPC, versión específica V.1.0.",
-      "description": "Versión estrecha de gpc.txt para encontrar las propias guías y consensos, y no los artículos que los mencionan. Conserva de aquel solo los tipos de publicación y los términos en el título o en el autor colectivo, así que todo lo que recupera está también en la versión amplia.",
+      "description": "Filtro adaptado de la versión estándar de la CADTH para guías de práctica clínica en PubMed. Busca en el tipo de publicación, el título, el autor colectivo y las palabras clave del autor, y por eso recupera menos artículos que solo mencionan una guía que la versión amplia (gpc.txt).",
       "role": "design",
-      "registry_key": null,
+      "registry_key": "methodology.guidelines_specific",
       "pair": "filters/methodology/gpc.txt",
       "exclusion": false,
       "embedded_date_limit": false,
-      "validation": "author_made",
-      "reference": "Elaboración propia a partir de gpc.txt (CADTH, Guidelines — PubMed). No es el filtro Guidelines — Standard de CDA-AMC ni está validado contra un conjunto de referencia.",
-      "metrics": null
+      "validation": "adapted_from_reference",
+      "maintenance": {
+        "version": "1.0",
+        "updated": "2027-01-01",
+        "change": "Añade consensus statement[pt] y quita consensus development conference[pt].",
+        "reason": "PubMed/NLM renombró en 2026 el tipo de publicación; el antiguo devuelve 0 registros y el nuevo, 30.606 (2027-01-01)."
+      },
+      "reference": "Adaptado de Canadian Agency for Drugs and Technologies in Health. CADTH's Search Filters Database: Guidelines – Standard – PubMed. Revisión del 13-08-2020.",
+      "metrics": null,
+      "query_sha256": "7838aa70dbebb764fbec0b3541786c839e3ca76eff65e69e59049e0568e86eba"
     },
     {
       "path": "filters/methodology/horizon.txt",
@@ -114,23 +139,37 @@
       "pair": null,
       "exclusion": false,
       "embedded_date_limit": false,
-      "validation": "reference_cited",
+      "validation": "adapted_from_reference",
+      "maintenance": {
+        "version": "1.3",
+        "updated": "2026-12-31",
+        "change": "Quita la exclusión \"Clinical Conference\"[pt], que MeSH 2027 funde con \"Case Reports\". Medido el 2026-12-30: 425.292 registros con ella, 425.309 sin ella (+17); redirigida a Case Reports serían 405.479 (-4,7 %).",
+        "reason": "Si PubMed redirigiera el tipo retirado a Case Reports, el filtro excluiría también los casos clínicos."
+      },
       "reference": "Varela-Lema L, Punal-Riobóo J, Acción BC, Ruano-Ravina A, García ML. Making processes reliable: a validated PubMed search strategy for identifying new or emerging technologies. International Journal of Technology Assessment in Health Care. 2012 Oct;28(4):452-9.",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "d24b0f272f76dd89c78fd4992ba07fc76378a77b470d1f78850a2d164568bcd4"
     },
     {
       "path": "filters/methodology/indirect_comparison.txt",
       "family": "methodology",
-      "title": "Indirect Treatment Comparison (ITC)",
+      "title": "Indirect Treatment Comparison (ITC) V.1.1.",
       "description": "Filtro para identificar comparaciones indirectas y meta-análisis en red en PubMed",
       "role": "design",
       "registry_key": "methodology.indirect_comparison",
       "pair": null,
       "exclusion": false,
       "embedded_date_limit": false,
-      "validation": "reference_cited",
+      "validation": "adapted_from_reference",
+      "maintenance": {
+        "version": "1.1",
+        "updated": "2026-10-01",
+        "change": "Cambia \"network meta-analysis\"[mh] por network meta-analysis[pt].",
+        "reason": "Barrida de los filtros contra PubMed del 2026-10-01 (scripts/sweep-filters.mjs). No es un descriptor MeSH y no recuperaba nada; como tipo de publicación, 9.912 registros."
+      },
       "reference": "Canada's Drug Agency Search Filters Database (2020)",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "ffbe1c38507ba9bb04a92f26b0a49222af6bcfc18bc602213db30dec0503c4ee"
     },
     {
       "path": "filters/methodology/mbe.txt",
@@ -143,8 +182,10 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "E-learning of evidence-based health care (EBHC) to increase EBHC competencies in healthcare professionals: a systematic review modificado: se añade OR (journal[TIAB] AND club*[TIAB])",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "48f1deab483fe12b1a31566642d1225384c43bae5639a2c0db522477c829293b"
     },
     {
       "path": "filters/methodology/metaanalysis.txt",
@@ -156,9 +197,16 @@
       "pair": null,
       "exclusion": false,
       "embedded_date_limit": false,
-      "validation": "reference_cited",
+      "validation": "adapted_from_reference",
+      "maintenance": {
+        "version": "1.1",
+        "updated": "2026-05-01",
+        "change": "Añade evidence synthesis[pt] para capturar el nuevo tipo de publicación PubMed de síntesis de evidencia.",
+        "reason": "PubMed/NLM creó en 2026 el tipo de publicación Evidence Synthesis."
+      },
       "reference": "CADTH's Database Search Filters. Actualizado el 23 de octubre de 2020.",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "dd6ee50d4b3ed7a3eee09f1ce849c7bcae494a749b719a732079d7b2dc6581ed"
     },
     {
       "path": "filters/methodology/qualitative.txt",
@@ -171,12 +219,14 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "UTHealth [University of Texas Health Science Center at Houston]. Search Filters for Various Databases. Last Updated: 1.10.2014. Houston, US-TX: UTHealth.",
       "metrics": {
         "sensitivity": 81.96,
         "specificity": null,
         "precision": 0.8
-      }
+      },
+      "query_sha256": "f956c84986e1e561d5a1d30914c3f4935404e79720e0a94d370adbbb6758f5db"
     },
     {
       "path": "filters/clinical/NNT_NNH.txt",
@@ -189,8 +239,10 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "author_made",
+      "maintenance": null,
       "reference": "Elaboración Propia",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "4038744a43f7a985e499d7055ab4deb891b7cd682b6af37feb132e0b83ae233f"
     },
     {
       "path": "filters/clinical/car_t.txt",
@@ -203,8 +255,10 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "author_made",
+      "maintenance": null,
       "reference": "Elaboración propia (noviembre 2024)",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "b9275b81e416b8f399126e529c3d641076cab1744ebeb5b9a62dfbff671697aa"
     },
     {
       "path": "filters/clinical/clinical_examination.txt",
@@ -217,13 +271,15 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Shaikh N, Badgett RG, Pi M, Wilczynski NL, McKibbon KA, Ketchum AM, Haynes RB. Development and Validation of Filters for the Retrieval of Studies of Clinical Examination From Medline. J Med Internet Res 2011;13(4):e82",
       "metrics": {
         "sensitivity": 89,
         "specificity": null,
         "precision": 26,
         "NNR": 380
-      }
+      },
+      "query_sha256": "f005ba6dca0370f3b74084df274f052e058fe80ea12879c2c7b5c4c7c0bad160"
     },
     {
       "path": "filters/clinical/deprescription.txt",
@@ -236,12 +292,14 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "adapted_from_reference",
+      "maintenance": null,
       "reference": "Adaptado de Morel, T., Nguyen-Soenen, J., Thompson, W., & Fournier, J. P. (2022). Development and validation of search filters to identify articles on deprescribing in Medline and Embase. BMC Medical Research Methodology, 22(1), 1-9.",
       "metrics": {
         "sensitivity": 92,
         "specificity": 90,
         "precision": 8
-      }
+      },
+      "query_sha256": "9c07d7fc2805b118f20373311ab5de97f1d089c6877837243dd6a5f8f37a1b1c"
     },
     {
       "path": "filters/clinical/devices_ae.txt",
@@ -254,8 +312,10 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Golder, Su, Guy Peryer, and Yoon K. Loke. \"Overview: comprehensive and carefully constructed strategies are required when conducting searches for adverse effects data.\" Journal of clinical epidemiology 113 (2019): 36-43.",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "93da05b626464a07a5a4d7194d2d82680c20bf0c3320689e6965353b49da9174"
     },
     {
       "path": "filters/clinical/diagnosis_especifico.txt",
@@ -268,6 +328,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Haynes RB, Wilczynski N, McKibbon KA, Walker CJ, Sinclair JC. Developing optimal search strategies for detecting clinically sound studies in MEDLINE. J Am Med Inform Assoc 1994;1:447-458.",
       "metrics": {
         "sensitive": {
@@ -278,7 +339,8 @@
           "sensitivity": 64,
           "specificity": 98
         }
-      }
+      },
+      "query_sha256": "efeb8afbe7663a9725d5a6af3f1f91136bbace9da40f98054a7f2dd429f14821"
     },
     {
       "path": "filters/clinical/diagnosis_sensible.txt",
@@ -291,6 +353,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Haynes RB, Wilczynski N, McKibbon KA, Walker CJ, Sinclair JC. Developing optimal search strategies for detecting clinically sound studies in MEDLINE. J Am Med Inform Assoc 1994;1:447-458.",
       "metrics": {
         "sensitive": {
@@ -301,7 +364,8 @@
           "sensitivity": 64,
           "specificity": 98
         }
-      }
+      },
+      "query_sha256": "d71ac3fbdf3a531b262c618a4410f546415b3cf4de5af444d653028ea1150478"
     },
     {
       "path": "filters/clinical/drugs_ae.txt",
@@ -313,13 +377,15 @@
       "pair": null,
       "exclusion": false,
       "embedded_date_limit": false,
-      "validation": "reference_cited",
+      "validation": "adapted_from_reference",
+      "maintenance": null,
       "reference": "Golder S, Su H, Peryer G, Loke YK. \"Overview: comprehensive and carefully constructed strategies are required when conducting searches for adverse effects data.\" Journal of Clinical Epidemiology. 2019;113:36-43.",
       "metrics": {
         "sensitivity": 90,
         "specificity": null,
         "precision": null
-      }
+      },
+      "query_sha256": "db7d4a503d5ac7c934a164862412217381ad5edc17449d4583864cd1a0b4db8c"
     },
     {
       "path": "filters/clinical/etiology_especifico.txt",
@@ -332,6 +398,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Haynes RB, Wilczynski N, McKibbon KA, Walker CJ, Sinclair JC. Developing optimal search strategies for detecting clinically sound studies in MEDLINE. J Am Med Inform Assoc 1994;1:447-458.",
       "metrics": {
         "sensitive": {
@@ -342,7 +409,8 @@
           "sensitivity": 51,
           "specificity": 95
         }
-      }
+      },
+      "query_sha256": "7a2ad53798a3944e126d2cc4804c4bb9b2656a70152c69956c34d195fd547f3f"
     },
     {
       "path": "filters/clinical/etiology_sensible.txt",
@@ -355,6 +423,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Haynes RB, Wilczynski N, McKibbon KA, Walker CJ, Sinclair JC. Developing optimal search strategies for detecting clinically sound studies in MEDLINE. J Am Med Inform Assoc 1994;1:447-458.",
       "metrics": {
         "sensitive": {
@@ -365,7 +434,8 @@
           "sensitivity": 51,
           "specificity": 95
         }
-      }
+      },
+      "query_sha256": "60313dea6ec8e9b8e7d91345b15800a683ba8887f584a7c6a5a17ddd712f5562"
     },
     {
       "path": "filters/clinical/mortality.txt",
@@ -378,8 +448,10 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "author_made",
+      "maintenance": null,
       "reference": "Elaboración propia basada en descriptores MeSH principales relacionados con mortalidad",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "1a94a3c487a3f5c5155a342199860161131e99a3266ea622024dce29df93984b"
     },
     {
       "path": "filters/clinical/predictors_especifico.txt",
@@ -392,6 +464,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Tummers M, van Hoorn R, Levering C, Booth A, van der Wilt GJ, Kievit W. Optimal search strategies for identifying moderators and predictors of treatment effects in PubMed. Health Information & Libraries Journal. 2019 Dec;36(4):318-40.",
       "metrics": {
         "specific": {
@@ -406,7 +479,8 @@
           "precision": 80.3,
           "NNR": 5.5
         }
-      }
+      },
+      "query_sha256": "5bafe4de593863f19bdd8856dff737c794c990d9e6ce45aa2b9b295ee75a4cc7"
     },
     {
       "path": "filters/clinical/predictors_sensible.txt",
@@ -419,6 +493,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Tummers M, van Hoorn R, Levering C, Booth A, van der Wilt GJ, Kievit W. Optimal search strategies for identifying moderators and predictors of treatment effects in PubMed. Health Information & Libraries Journal. 2019 Dec;36(4):318-40.",
       "metrics": {
         "specific": {
@@ -433,7 +508,8 @@
           "precision": 80.3,
           "NNR": 5.5
         }
-      }
+      },
+      "query_sha256": "2a945f4525108051fb722c8c6e3b4b463b62a7a60dde7649756161b511785b63"
     },
     {
       "path": "filters/clinical/prognosis_especifico.txt",
@@ -446,6 +522,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Haynes RB, Wilczynski N, McKibbon KA, Walker CJ, Sinclair JC. Developing optimal search strategies for detecting clinically sound studies in MEDLINE. J Am Med Inform Assoc 1994;1:447-458.",
       "metrics": {
         "sensitive": {
@@ -456,7 +533,8 @@
           "sensitivity": 52,
           "specificity": 94
         }
-      }
+      },
+      "query_sha256": "7cb990aff46c5d447e6081338adac374730df7ea12562f16f930727bc4634976"
     },
     {
       "path": "filters/clinical/prognosis_sensible.txt",
@@ -469,6 +547,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Haynes RB, Wilczynski N, McKibbon KA, Walker CJ, Sinclair JC. Developing optimal search strategies for detecting clinically sound studies in MEDLINE. J Am Med Inform Assoc 1994;1:447-458.",
       "metrics": {
         "sensitive": {
@@ -479,7 +558,8 @@
           "sensitivity": 52,
           "specificity": 94
         }
-      }
+      },
+      "query_sha256": "6efd2a0a137c69bd03459324d8c0e64f675913fe99fff1ff437a131d1a933f56"
     },
     {
       "path": "filters/clinical/simulation_clinical.txt",
@@ -492,8 +572,10 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "author_made",
+      "maintenance": null,
       "reference": "Elaboración propia",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "e637ed43ac603bb5bafaca79cb80fa27af4910ad5f916043f8678f04360e43ce"
     },
     {
       "path": "filters/clinical/surgery_ae.txt",
@@ -505,9 +587,11 @@
       "pair": null,
       "exclusion": false,
       "embedded_date_limit": false,
-      "validation": "reference_cited",
+      "validation": "adapted_from_reference",
+      "maintenance": null,
       "reference": "Golder, Su, Guy Peryer, and Yoon K. Loke. Overview: comprehensive and carefully constructed strategies are required when conducting searches for adverse effects data. Journal of clinical epidemiology 113 (2019): 36-43.",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "40010359f5071a00708199b3410f2d899b0d8d9e3c0c3449391c7e723f5a5f61"
     },
     {
       "path": "filters/clinical/treatment_especifico.txt",
@@ -520,6 +604,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Haynes RB, Wilczynski N, McKibbon KA, Walker CJ, Sinclair JC. Developing optimal search strategies for detecting clinically sound studies in MEDLINE. J Am Med Inform Assoc 1994;1:447-458.",
       "metrics": {
         "sensitive": {
@@ -530,7 +615,8 @@
           "sensitivity": 93,
           "specificity": 97
         }
-      }
+      },
+      "query_sha256": "df1f77da7b47c60d8b9b4bf17bcb86e88ade3f168aef2e26748fe6cfa160db1f"
     },
     {
       "path": "filters/clinical/treatment_sensible.txt",
@@ -543,6 +629,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Haynes RB, Wilczynski N, McKibbon KA, Walker CJ, Sinclair JC. Developing optimal search strategies for detecting clinically sound studies in MEDLINE. J Am Med Inform Assoc 1994;1:447-458.",
       "metrics": {
         "sensitive": {
@@ -553,7 +640,8 @@
           "sensitivity": 93,
           "specificity": 97
         }
-      }
+      },
+      "query_sha256": "59d260d00e6c9ef208c5f123ee38b5c541a8291aa9dfb41acec6d8877220b217"
     },
     {
       "path": "filters/scope/adults.txt",
@@ -566,8 +654,10 @@
       "exclusion": true,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "University Library Vrije Universiteit Amsterdam.",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "e454fecec45896b553356443576cd89ae33c6f3b99305fb466ac352968e718fa"
     },
     {
       "path": "filters/scope/ai_especifico.txt",
@@ -580,8 +670,10 @@
       "exclusion": false,
       "embedded_date_limit": true,
       "validation": "author_made",
+      "maintenance": null,
       "reference": "Elaboración Propia",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "53c1e709240ad95b839f175483a296f14c5186d38b5bcb2bdc7dd252bf26c4a5"
     },
     {
       "path": "filters/scope/ai_sensible.txt",
@@ -594,8 +686,10 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "author_made",
+      "maintenance": null,
       "reference": "Elaboración Propia",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "479dacb8d835a20d14304a5f4138f0ee7073715a84b275014b3e1e3ea07f56c9"
     },
     {
       "path": "filters/scope/economic_especifico.txt",
@@ -608,8 +702,10 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "CADTH's Database Search Filters. Sin fecha de actualización. Consultado el 9 de noviembre. Revisado por ISSG Search Filter Resource",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "32eed64bb47f8c3b221b2b7ed4fdf6add4745a8cf3d1358630d256a72de1d006"
     },
     {
       "path": "filters/scope/economic_sensible.txt",
@@ -622,8 +718,10 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "CADTH's Database Search Filters. Sin fecha de actualización. Consultado el 9 de noviembre. Revisado por ISSG Search Filter Resource",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "44b8344b2bc745ffa79a9a2e0f75c3cab73db40435cbaf73b52cf701f78d5a11"
     },
     {
       "path": "filters/scope/geriatrics_especifico.txt",
@@ -636,6 +734,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "van de Glind, Esther M (05/2012). \"Search filters to identify geriatric medicine in Medline.\". Journal of the American Medical Informatics Association : JAMIA (1067-5027), 19 (3), p. 468.",
       "metrics": {
         "sensitive": {
@@ -646,7 +745,8 @@
           "sensitivity": 69.1,
           "specificity": 96.6
         }
-      }
+      },
+      "query_sha256": "c1481a6177fc98c0764ad4d250eadf94250ef22dad43eb3bde5716532f422cd8"
     },
     {
       "path": "filters/scope/geriatrics_sensible.txt",
@@ -659,6 +759,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "van de Glind, Esther M (05/2012). \"Search filters to identify geriatric medicine in Medline.\". Journal of the American Medical Informatics Association : JAMIA (1067-5027), 19 (3), p. 468.",
       "metrics": {
         "sensitive": {
@@ -669,7 +770,8 @@
           "sensitivity": 69.1,
           "specificity": 96.6
         }
-      }
+      },
+      "query_sha256": "0cee652f8da3602ca231ee12de08e58303696539f6db936503cdaf13948aeaae"
     },
     {
       "path": "filters/scope/humans.txt",
@@ -682,8 +784,10 @@
       "exclusion": true,
       "embedded_date_limit": false,
       "validation": "author_made",
+      "maintenance": null,
       "reference": "Elaboración propia.",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "e2c09b71048c7d938793b55442c1c86ab9bc7aae91777a2955bbc0997ffbfc0c"
     },
     {
       "path": "filters/scope/nursing.txt",
@@ -696,8 +800,10 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "National Library of Medicine. Nursing Journals Search Strategy.",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "85651bbb07178b41096a02491bbd8904bf903dfb15b7e7ce608071b81661fbb7"
     },
     {
       "path": "filters/scope/ocde.txt",
@@ -710,8 +816,10 @@
       "exclusion": true,
       "embedded_date_limit": false,
       "validation": "adapted_from_reference",
+      "maintenance": null,
       "reference": "Adaptado de Ayiku L, Hudson T, Williams C, Levay P, Jacob C. The NICE OECD countries’ geographic search filters: Part 2—validation of the MEDLINE and Embase (Ovid) filters. Journal of the Medical Library Association. 2021 Nov 22;109(4):583-9.",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "b4365eb568fbaa9e626871caccc5c028134aac157d9098ed8f745e594f2d2fba"
     },
     {
       "path": "filters/scope/palliative_especifico.txt",
@@ -724,6 +832,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Rietjens JA, Bramer WM, Geijteman EC, van der Heide A, Oldenmenger WH. Development and validation of search filters to find articles on palliative care in bibliographic databases. Palliat Med. 2019;33(4):470-474.",
       "metrics": {
         "sensitive": {
@@ -736,7 +845,8 @@
           "specificity": 97.4,
           "precision": 45
         }
-      }
+      },
+      "query_sha256": "4bba7c5a980f04ed4d5f39bd02242875aada610aef0aa76025353ffd6cc7f5fa"
     },
     {
       "path": "filters/scope/palliative_sensible.txt",
@@ -749,6 +859,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Rietjens JA, Bramer WM, Geijteman EC, van der Heide A, Oldenmenger WH. Development and validation of search filters to find articles on palliative care in bibliographic databases. Palliat Med. 2019;33(4):470-474.",
       "metrics": {
         "sensitive": {
@@ -761,12 +872,13 @@
           "specificity": 97.4,
           "precision": 45
         }
-      }
+      },
+      "query_sha256": "f612fc11aa312e441152a64b3b3b2227c0ca8a703e8c422dd63e0162196b090a"
     },
     {
       "path": "filters/scope/pearls.txt",
       "family": "scope",
-      "title": "Perlas Clínicas v.1.1.",
+      "title": "Perlas Clínicas v.1.2.",
       "description": "Filtro basado en la idea de Bian et al. para identificar artículos de alto impacto en PubMed y apoyar la toma de decisiones clínicas. No validado",
       "role": "editorial",
       "registry_key": null,
@@ -774,8 +886,15 @@
       "exclusion": false,
       "embedded_date_limit": true,
       "validation": "author_made",
+      "maintenance": {
+        "version": "1.2",
+        "updated": "2026-10-01",
+        "change": "Reescribe dos términos de conferencias de consenso que PubMed descartaba.",
+        "reason": "Barrida de los filtros contra PubMed del 2026-10-01 (scripts/sweep-filters.mjs). Los mismos dos términos que en gpc.txt."
+      },
       "reference": "Bian J, Morid MA, Jonnalagadda S, Luo G, Del Fiol G. Automatic identification of high impact articles in PubMed to support clinical decision making. J Biomed Inform. 2017;73:95–103.",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "71f2759bae572f6f12943f48d06f69a9d1584376f1c98b379aee36b8bd93daf7"
     },
     {
       "path": "filters/scope/pediatrics.txt",
@@ -788,12 +907,14 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Leclercq, E., Leeflang, M. M., van Dalen, E. C., & Kremer, L. C. (2013). Validation of search filters for identifying pediatric studies in PubMed. The journal of pediatrics, 162(3), 629-634.",
       "metrics": {
         "sensitivity": 99.5,
         "specificity": 28.1,
         "precision": 69
-      }
+      },
+      "query_sha256": "f1ad26cce7af9b5517bed9bb9045156755c8abb5b898ab211b34659cad1fb143"
     },
     {
       "path": "filters/scope/perspective.txt",
@@ -805,13 +926,20 @@
       "pair": null,
       "exclusion": false,
       "embedded_date_limit": false,
-      "validation": "reference_cited",
+      "validation": "adapted_from_reference",
+      "maintenance": {
+        "version": "1.1",
+        "updated": "2026-12-31",
+        "change": "Añade Bereavement[Mesh], \"Posttraumatic Growth, Psychological\"[Mesh] y \"Therapeutic Alliance\"[Mesh], que MeSH 2027 mueve fuera de \"Emotions\", \"Adaptation, Psychological\" y \"Professional-Patient Relations\". Medido el 2026-12-31 con MeSH 2026: 1.835.837 registros con y sin ellos. Sin ellos, MeSH 2027 quitaría hasta 10.248 (-0,56 %), contando también \"Egocentrism\", que sale de \"Self Concept\" (hasta 35) y no se añade.",
+        "reason": "MeSH 2027 saca esos descriptores de los que el filtro ya explotaba; sin nombrarlos, dejaría de recuperarlos."
+      },
       "reference": "Wessels, Monique (10/2016). \"How to identify existing literature on patients' knowledge, views, and values: the development of a validated search filter.\" Journal of the Medical Library Association, 104(4), p. 320.",
       "metrics": {
         "sensitivity": 90.1,
         "specificity": 98.8,
         "precision": 79.3
-      }
+      },
+      "query_sha256": "0f2547131f0d2d66e71cde77b8207d9dafa3648ff03a8d5d5a99245cc3869ea9"
     },
     {
       "path": "filters/scope/primary_especifico.txt",
@@ -824,6 +952,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Pols, D. H., Bramer, W. M., Bindels, P. J., van de Laar, F. A., & Bohnen, A. M. (2015). Development and validation of search filters to identify articles on family medicine in online medical databases. The Annals of Family Medicine, 13(4), 364-366.",
       "metrics": {
         "specific": {
@@ -836,7 +965,8 @@
           "specificity": 74.9,
           "precision": 5
         }
-      }
+      },
+      "query_sha256": "05f3cc90ec4e85024b7678886e78b43a6cdaf6f63289ec00de4bcaa112d8230f"
     },
     {
       "path": "filters/scope/primary_sensible.txt",
@@ -849,6 +979,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Pols, D. H., Bramer, W. M., Bindels, P. J., van de Laar, F. A., & Bohnen, A. M. (2015). Development and validation of search filters to identify articles on family medicine in online medical databases. The Annals of Family Medicine, 13(4), 364-366.",
       "metrics": {
         "specific": {
@@ -861,7 +992,8 @@
           "specificity": 74.9,
           "precision": 5
         }
-      }
+      },
+      "query_sha256": "c59c363590f2b3353cd68a8162c2e9adfef80cbb42b64cab0d7177de8abc1d43"
     },
     {
       "path": "filters/scope/safety_especifico.txt",
@@ -874,6 +1006,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Tanon AA, Champagne F, Contandriopoulos AP, Pomey MP, Vadeboncoeur A, Nguyen H. Patient safety and systematic reviews: finding papers indexed in MEDLINE, EMBASE and CINAHL. BMJ Quality & Safety. 2010 Oct 1;19(5):452-61.",
       "metrics": {
         "specific": {
@@ -886,7 +1019,8 @@
           "specificity": 88.17,
           "precision": null
         }
-      }
+      },
+      "query_sha256": "f851ae197fa4398ec84095b94f068d7db7f07d4e7ea361dacc2b248689ea3689"
     },
     {
       "path": "filters/scope/safety_sensible.txt",
@@ -899,6 +1033,7 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Tanon AA, Champagne F, Contandriopoulos AP, Pomey MP, Vadeboncoeur A, Nguyen H. Patient safety and systematic reviews: finding papers indexed in MEDLINE, EMBASE and CINAHL. BMJ Quality & Safety. 2010 Oct 1;19(5):452-61.",
       "metrics": {
         "specific": {
@@ -911,7 +1046,8 @@
           "specificity": 88.17,
           "precision": null
         }
-      }
+      },
+      "query_sha256": "61796ec18c21be9b6e6a22dd358f836626f55b28ac13964808f4fd36d75759b5"
     },
     {
       "path": "filters/scope/spanish.txt",
@@ -924,8 +1060,10 @@
       "exclusion": false,
       "embedded_date_limit": false,
       "validation": "reference_cited",
+      "maintenance": null,
       "reference": "Valderas, José M., et al. Construcción de un filtro geográfico para la identificación en PubMed de estudios realizados en España. Revista española de cardiología 59.12 (2006): 1244-1251.",
-      "metrics": null
+      "metrics": null,
+      "query_sha256": "836c20a4ab5ac95849e61ff107247c29a4d1b96f0f719b79e13b9c5646e65ece"
     }
   ],
   "journal_lists": [

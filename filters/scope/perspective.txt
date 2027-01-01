@@ -25,6 +25,7 @@
     "version": "1.1",
     "updated": "2026-12-31",
     "change": "Añade Bereavement[Mesh], \"Posttraumatic Growth, Psychological\"[Mesh] y \"Therapeutic Alliance\"[Mesh], que MeSH 2027 mueve fuera de \"Emotions\", \"Adaptation, Psychological\" y \"Professional-Patient Relations\". Medido el 2026-12-31 con MeSH 2026: 1.835.837 registros con y sin ellos. Sin ellos, MeSH 2027 quitaría hasta 10.248 (-0,56 %), contando también \"Egocentrism\", que sale de \"Self Concept\" (hasta 35) y no se añade.",
+    "reason": "MeSH 2027 saca esos descriptores de los que el filtro ya explotaba; sin nombrarlos, dejaría de recuperarlos.",
     "change_reference": "NLM, ficheros de descriptores desc2026.xml y desc2027.xml (números de árbol). https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/",
     "validation_note": "Las métricas publicadas corresponden a la estrategia original de 2016. La V.1.1 no se ha revalidado."
   }

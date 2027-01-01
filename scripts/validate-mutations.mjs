@@ -674,6 +674,22 @@ const MUTACIONES = [
     rompe: 'K1',
   },
   {
+    id: 'K15-FECHA-DISTINTA',
+    porque: 'la cabecera y los metadatos de un filtro modificado dan fechas distintas: no se sabe cuándo cambió',
+    fichero: 'filters/methodology/gpc.txt',
+    de: '# Fecha actualización: 01-10-2026',
+    a: '# Fecha actualización: 01-05-2026',
+    rompe: 'K15',
+  },
+  {
+    id: 'K15-CAMBIO-CALLADO',
+    porque: 'el generador acepta una consulta distinta con la misma versión: un filtro cambia sin decirlo',
+    fichero: 'scripts/catalog.mjs',
+    de: '    return !f.maintenance?.reason || f.maintenance.version === was.maintenance?.version;',
+    a: '    return !f.maintenance?.reason;',
+    rompe: 'K15',
+  },
+  {
     id: 'K2-SIN-PAPEL',
     porque: 'un filtro queda sin papel: se descubre, pero nadie dice cómo componerlo',
     fichero: 'neurosymbolic_router.json',
