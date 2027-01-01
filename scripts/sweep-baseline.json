@@ -18,12 +18,12 @@
   },
   "por_que_se_aceptan": "Los cinco huerfanos proceden de cuatro revistas que NO estan indexadas en PubMed: Int J Disabil Dev Educ, Food Rev Int, Transplant Immunol y Clin Phytosci. Comprobado el 2026-10-01 con y sin comillas: cero registros en ambas formas, asi que no es una errata que se arregle citando. No hacen dano -PubMed las descarta, no las busca como texto libre, y aportan cero dentro de la cadena OR-, pero apareceran en cada barrida. Se aceptan aqui para que la barrida solo hable de lo que cambia. Si alguna se indexa algun dia, dejara de aparecer y la barrida lo dira como resuelto.",
   "pubmed": {
-    "dbbuild": "Build-2027.01.01.01.35",
-    "count": 41662709
+    "dbbuild": "Build-2027.01.01.06.26",
+    "count": 41663216
   },
   "medidas": {
     "filters/methodology/clinical_rules_ap.txt": {
-      "recuento": 2727019,
+      "recuento": 2727020,
       "consulta_sha256": "a5c4a072f32f4a9df7f7ccefb5c6cc7b877756509107c1963b7b627362bd4392",
       "traduccion_sha256": "27d1b521f4f49711e70f35d652b5de2ba1bd612815b27d0698bb6c2a736c42cf"
     },
@@ -44,8 +44,8 @@
     },
     "filters/methodology/gpc_especifico.txt": {
       "recuento": 376256,
-      "consulta_sha256": "7838aa70dbebb764fbec0b3541786c839e3ca76eff65e69e59049e0568e86eba",
-      "traduccion_sha256": "dbcabe7dc76afb6df255f72086b345a7daa3ae8b26e787ce39607f522deed322"
+      "consulta_sha256": "cd4baea79bd70ba97514862a93e81f341c8f56096161c7cf009b420b9b208502",
+      "traduccion_sha256": "50fd85696ad8463306f0a2b1287d3b9b56db467fd39cb9899c45f1693e0e02a3"
     },
     "filters/methodology/horizon.txt": {
       "recuento": 425407,
@@ -88,7 +88,7 @@
       "traduccion_sha256": "47cce5725aa135ebcd652e0da6d4339f544f5851913364f50f1357422ad58872"
     },
     "filters/clinical/devices_ae.txt": {
-      "recuento": 9602089,
+      "recuento": 9602090,
       "consulta_sha256": "93da05b626464a07a5a4d7194d2d82680c20bf0c3320689e6965353b49da9174",
       "traduccion_sha256": "a53c98dddde94644480a34e0dd170c46af514d7dcf4c2dd3f628f7afd0a7d7b1"
     },
@@ -103,7 +103,7 @@
       "traduccion_sha256": "0b08eabbc7a2d067d929d5f688941ea9640db9adc0ba44c91eff5bfe30aa6031"
     },
     "filters/clinical/drugs_ae.txt": {
-      "recuento": 10256780,
+      "recuento": 10256781,
       "consulta_sha256": "db7d4a503d5ac7c934a164862412217381ad5edc17449d4583864cd1a0b4db8c",
       "traduccion_sha256": "a204603845d5fe17bbde5c5ea884e3ad3372dc01a65b2e684526c9c757e15ba2"
     },
@@ -153,7 +153,7 @@
       "traduccion_sha256": "c02ab7a0b701030c636b4f7c6c7b4dad2e246a2408a90de47e05427a2176eb89"
     },
     "filters/clinical/surgery_ae.txt": {
-      "recuento": 7229973,
+      "recuento": 7229974,
       "consulta_sha256": "40010359f5071a00708199b3410f2d899b0d8d9e3c0c3449391c7e723f5a5f61",
       "traduccion_sha256": "85ea0840511fa91e5d8257059fde1721b34434fe541a1911a6e26c7d31be2d9c"
     },
@@ -223,7 +223,7 @@
       "traduccion_sha256": "91a7a125d1aadc8e679532b1033197d6f154ff872114c197b5e67c1b6be63418"
     },
     "filters/scope/palliative_sensible.txt": {
-      "recuento": 2564039,
+      "recuento": 2564040,
       "consulta_sha256": "f612fc11aa312e441152a64b3b3b2227c0ca8a703e8c422dd63e0162196b090a",
       "traduccion_sha256": "e55865bc3828483de863caaa84d267aef2101de8954015d5c9fe2217319e5766"
     },
@@ -248,7 +248,7 @@
       "traduccion_sha256": "8762afe5cae638907e970f65708ff7063f963497ad558f84c5dff98b060a71db"
     },
     "filters/scope/primary_sensible.txt": {
-      "recuento": 6114181,
+      "recuento": 6114184,
       "consulta_sha256": "c59c363590f2b3353cd68a8162c2e9adfef80cbb42b64cab0d7177de8abc1d43",
       "traduccion_sha256": "574e25584ffde22df2f7a5dc8ccee55b5429b5374f87e132abc3a26ab2ae3e97"
     },

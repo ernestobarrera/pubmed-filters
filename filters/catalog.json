@@ -135,22 +135,21 @@
       "maintenance": {
         "version": "1.0",
         "updated": "2027-01-01",
-        "change": "Añade consensus statement[pt] y quita consensus development conference[pt].",
-        "reason": "PubMed/NLM renombró en 2026 el tipo de publicación; el antiguo devuelve 0 registros y el nuevo, 30.606 (2027-01-01).",
+        "change": "Añade consensus statement[pt] y quita consensus development conference[pt] y chemotreatment*[ot].",
+        "reason": "PubMed/NLM renombró en 2026 el tipo de publicación; el antiguo devuelve 0 registros y el nuevo, 30.606 (2027-01-01). chemotreatment*[ot] también devuelve 0 y PubMed avisa de que lo descarta, con lo que query_integrity sale failed.",
         "source": {
           "reference": "PubMed Update: Article Type Filters Updated to Reflect MeSH Changes to Publication Types. NLM Tech Bull. 2026 Mar-Apr;(469):e1.",
           "url": "https://www.nlm.nih.gov/pubs/techbull/ma26/ma26_pubmed_update_MeSH_changes.html"
         },
         "transcription": {
-          "reference": "CMS (EE. UU.). Devices to Manage Tremors in Parkinson's Disease and Essential Tremor. Appendix A, PubMed, línea 5, 2023-08-28.",
-          "url": "https://www.cms.gov/files/document/id83b.pdf",
-          "limits": "La ficha oficial no admite lectura automática: el texto se tomó de ese apéndice, que no nombra a la CADTH, y se comparó con los fragmentos de la ficha que muestra un buscador. Falta el cotejo completo a mano; la última cláusula («systematic review» con «guideline» en título o resumen) no se vio en esos fragmentos."
+          "source": "Guidelines - Standard - PubMed. In: Canada's Drug Agency Search Filters Database. Ottawa: Canada's Drug Agency; 2027. https://searchfilters.cda-amc.ca/link/77. Consultada el 2027-01-01.",
+          "check": "Cadena copiada de la ficha oficial y comparada término a término: solo difiere en las tres modificaciones declaradas."
         },
         "checked": "2027-01-01, seis temas a cinco años (otitis media aguda, EPOC, Helicobacter pylori, hipertensión, lumbalgia, gota): ningún artículo fuera de gpc.txt."
       },
       "reference": "Adaptado de Canadian Agency for Drugs and Technologies in Health. CADTH's Search Filters Database: Guidelines – Standard – PubMed. Revisión del 13-08-2020.",
       "metrics": null,
-      "query_sha256": "7838aa70dbebb764fbec0b3541786c839e3ca76eff65e69e59049e0568e86eba"
+      "query_sha256": "cd4baea79bd70ba97514862a93e81f341c8f56096161c7cf009b420b9b208502"
     },
     {
       "path": "filters/methodology/horizon.txt",

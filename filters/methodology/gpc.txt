@@ -15,7 +15,7 @@
     "reference": "Adaptado de Canadian Agency for Drugs and Technologies in Health. CADTH's Database Search Filters: Guidelines — PubMed.",
     "url": "https://www.cadth.ca/strings-attached-cadths-database-search-filters",
     "current_url": "https://searchfilters.cda-amc.ca/link/75",
-    "related": "Lunny C, Salzwedel DM, Liu T, et al. Validation of five search filters for retrieval of clinical practice guidelines produced low precision. J Clin Epidemiol. 2020;117:109-116. PMID 31610216. Evaluó versiones anteriores de la CADTH; no respalda la guardada aquí."
+    "related": "Lunny C, Salzwedel DM, Liu T, et al. Validation of five search filters for retrieval of clinical practice guidelines produced low precision. J Clin Epidemiol. 2020;117:109-116. PMID 31610216. Evaluó los filtros de guías de la CADTH; no cubre las modificaciones de esta versión."
   },
   "maintenance": {
     "version": "1.2",
