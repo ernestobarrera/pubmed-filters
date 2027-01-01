@@ -1,6 +1,6 @@
-# Filtro: Perlas Clínicas v.1.1.
-# Fecha actualización: 01-05-2026
-# Nota actualización: añade "evidence synthesis"[pt] y "consensus statement"[pt] en los bloques de síntesis/GPC; conserva tipos antiguos para recuperación histórica.
+# Filtro: Perlas Clínicas v.1.2.
+# Fecha actualización: 01-10-2026
+# Nota actualización: V.1.2 (01-10-2026) reescribe dos términos de conferencias de consenso que PubMed descartaba sin avisar, como en gpc.txt. V.1.1 (01-05-2026) añade "evidence synthesis"[pt] y "consensus statement"[pt] en los bloques de síntesis/GPC; conserva tipos antiguos para recuperación histórica.
 # Autor revisión: @ernestobarrera
 # Fecha: 31-01-2025
 # Descripción: Filtro basado en la idea de Bian et al. para identificar artículos de alto impacto en PubMed y apoyar la toma de decisiones clínicas. No validado
@@ -15,13 +15,21 @@
     "reference": "Elaboración propia por Ernesto Barrera"
   },
   "maintenance": {
-    "version": "1.1",
-    "updated": "2026-05-01",
-    "change": "Añade evidence synthesis[pt] y consensus statement[pt] por actualización PubMed/NLM de tipos de publicación.",
-    "source": {
-      "reference": "PubMed Update: Article Type Filters Updated to Reflect MeSH Changes to Publication Types. NLM Tech Bull. 2026 Mar-Apr;(469):e1.",
-      "url": "https://www.nlm.nih.gov/pubs/techbull/ma26/ma26_pubmed_update_MeSH_changes.html"
-    },
-    "retention": "Se mantienen publication types antiguos y términos de texto libre para no perder recuperación de citas ya indexadas."
+    "version": "1.2",
+    "updated": "2026-10-01",
+    "change": "Reescribe dos términos de conferencias de consenso que PubMed descartaba.",
+    "reason": "Barrida de los filtros contra PubMed del 2026-10-01 (scripts/sweep-filters.mjs). Los mismos dos términos que en gpc.txt.",
+    "history": [
+      {
+        "version": "1.1",
+        "updated": "2026-05-01",
+        "change": "Añade evidence synthesis[pt] y consensus statement[pt] por actualización PubMed/NLM de tipos de publicación.",
+        "source": {
+          "reference": "PubMed Update: Article Type Filters Updated to Reflect MeSH Changes to Publication Types. NLM Tech Bull. 2026 Mar-Apr;(469):e1.",
+          "url": "https://www.nlm.nih.gov/pubs/techbull/ma26/ma26_pubmed_update_MeSH_changes.html"
+        },
+        "retention": "Se mantienen publication types antiguos y términos de texto libre para no perder recuperación de citas ya indexadas."
+      }
+    ]
   }
 }

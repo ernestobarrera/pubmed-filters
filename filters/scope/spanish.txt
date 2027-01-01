@@ -1,4 +1,6 @@
-# Filtro: Publicaciones Españolas
+# Filtro: Publicaciones Españolas V.1.1.
+# Fecha actualización: 01-10-2026
+# Nota actualización: MODIFICADO. Corrige tres erratas de transcripción: un operador «O R» partido entre lerida[ad] y girona[ad], y el espacio sobrante en ourense[ ad] y huesca[ ad]. La estrategia es la misma.
 # Autor revisión: @ernestobarrera
 # Fecha: 03-09-2022
 # Descripción: Filtro geográfico para identificar estudios realizados en España indexados en PubMed
@@ -11,5 +13,11 @@
 {
   "validation": {
     "reference": "Valderas JM, et al. Revista española de cardiología, 2006"
+  },
+  "maintenance": {
+    "version": "1.1",
+    "updated": "2026-10-01",
+    "change": "Corrige tres erratas: «O R» por OR, ourense[ ad] y huesca[ ad] por [ad].",
+    "reason": "Erratas de transcripción que rompían la sintaxis; la estrategia es la misma."
   }
 }

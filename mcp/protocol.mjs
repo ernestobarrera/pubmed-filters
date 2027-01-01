@@ -470,8 +470,9 @@ export const CATALOG_TOOL = {
   name: 'pubmed_filter_catalog',
   title: 'Catalog of curated PubMed filters, with the role of each one',
   description: [
-    'List every curated filter in pubmed-filters (48 retrieval filters; journal lists on request) with',
-    'what it is for, its validation status as stated in its header, and its default ROLE, plus the',
+    'List every curated filter in pubmed-filters (49 retrieval filters; journal lists on request) with',
+    'what it is for, its validation status as stated in its header, the date it was modified if it is not the',
+    'source version (pubmed_get_filter says what changed and why), and its default ROLE, plus the',
     'guidance on how each role is composed. Use it BEFORE composing a search: split the question into',
     'facets, check every facet against this catalog, and record why a matching filter is not used.',
     'The role is a default: concept filters are ORed inside their concept; population, setting and',
@@ -580,7 +581,7 @@ function catalogView(bundle, args) {
   const role = args.role;
   const pick = (f) => ({ path: f.path, title: f.title, description: f.description, role: f.role,
     registry_key: f.registry_key, pair: f.pair, exclusion: f.exclusion, embedded_date_limit: f.embedded_date_limit,
-    validation: f.validation });
+    validation: f.validation, ...(f.maintenance ? { modified: f.maintenance.updated } : {}) });
   const filters = bundle.catalog.filters.filter((f) => !role || f.role === role).map(pick);
   const journals = args.include_journals && (!role || role === 'editorial')
     ? bundle.catalog.journal_lists.map((j) => ({ id: j.id, name: j.name, description: j.description, role: j.role }))
@@ -616,6 +617,7 @@ function filterView(bundle, p) {
     embedded_date_limit: Boolean(entry.embedded_date_limit),
     validation: entry.validation ?? 'journal_list_not_validated',
     reference: entry.reference ?? null,
+    ...(entry.maintenance ? { maintenance: entry.maintenance } : {}),
     query: bundle.filters[path].query,
     query_sha256: bundle.filters[path].query_sha256,
     source: bundle.filters[path].source,

@@ -196,12 +196,12 @@ enviadas.length = 0;
 const cat = (await usar(32, CATALOG_TOOL.name, {})).result.structuredContent;
 const catExcl = (await usar(33, CATALOG_TOOL.name, { role: 'exclusion' })).result.structuredContent;
 const catRev = (await usar(34, CATALOG_TOOL.name, { include_journals: true })).result.structuredContent;
-check('M13', cat.filters.length === 48 && cat.filters.every((f) => f.role && f.title && f.description)
+check('M13', cat.filters.length === 49 && cat.filters.every((f) => f.role && f.title && f.description)
   && catExcl.filters.length === 3 && catExcl.filters.every((f) => f.exclusion === true)
   && catRev.journal_lists?.length === 72 && cat.journal_lists === undefined
   && typeof cat.guidance.roles?.population_setting?.how === 'string' && cat.catalog_sha256 === paquete.catalog_sha256
   && enviadas.length === 0,
-  'el catálogo lista los 48 filtros con papel y la guía de composición, filtra por papel y no llama a PubMed');
+  'el catálogo lista los 49 filtros con papel y la guía de composición, filtra por papel y no llama a PubMed');
 
 // Un filtro multilínea: el fallo que más caro ha salido es quedarse con la primera línea.
 const multilinea = paquete.catalog.filters.map((f) => f.path)
@@ -218,6 +218,14 @@ check('M14', Boolean(multilinea) && fMulti.query === parseFilter(readFileSync(jo
   && fRevista.source === 'journal_filters_data.js' && jsRev.includes(fRevista.query) && fRevista.role === 'editorial'
   && fNada.isError === true && /no lo reconstruyas/.test(fNada.structuredContent.error),
   `el filtro sale entero por el parser de referencia (${multilinea}), la exclusión dice cómo componerse, la revista sale del .js, y lo que no existe es error`);
+
+// Un filtro modificado no se cita como el de su fuente: la lista da la fecha; el filtro, qué cambió y por qué.
+const fGpc = (await usar(39, GET_FILTER_TOOL.name, { path: 'filters/methodology/gpc_especifico.txt' })).result.structuredContent;
+const enLista = (p) => cat.filters.find((f) => f.path === `filters/${p}.txt`);
+check('M14b', fGpc.validation === 'adapted_from_reference' && Boolean(fGpc.maintenance?.change && fGpc.maintenance.reason)
+  && enLista('methodology/gpc_especifico').modified === fGpc.maintenance.updated && enLista('methodology/gpc').modified === '2026-10-01'
+  && fMulti.maintenance === undefined && !('modified' in enLista('scope/humans')),
+  'un filtro modificado llega con su fecha, su cambio y su motivo; los demás, sin esos campos');
 
 const qT = paquete.filters['filters/clinical/deprescription.txt'].query;
 const qH = paquete.filters['filters/scope/humans.txt'].query;

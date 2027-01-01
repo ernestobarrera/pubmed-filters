@@ -2,6 +2,7 @@
 # Autor adaptación: @ernestobarrera
 # Fecha: 03-09-2022
 # Descripción: Filtro basado en la estrategia de búsqueda de la agencia NICE para recuperar estudios sobre países de la OCDE en PubMed.
+# Nota sobre la adaptación: no es el filtro original. El repositorio no conserva qué se cambió en 2022.
 # Referencia completa: Adaptado de Ayiku L, Hudson T, Williams C, Levay P, Jacob C. The NICE OECD countries’ geographic search filters: Part 2—validation of the MEDLINE and Embase (Ovid) filters. Journal of the Medical Library Association. 2021 Nov 22;109(4):583-9.
 # URL: https://jmla.pitt.edu/ojs/jmla/article/view/1224
 

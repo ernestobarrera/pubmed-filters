@@ -1,10 +1,10 @@
-# Filtro: GPC V.1.1.
-# Fecha actualización: 01-05-2026
-# Nota actualización: añade "consensus statement"[pt] tras la actualización PubMed/NLM de tipos de publicación; conserva los tipos antiguos para recuperar citas ya indexadas.
+# Filtro: GPC V.1.2.
+# Fecha actualización: 01-10-2026
+# Nota actualización: MODIFICADO respecto al original de la CADTH. V.1.2 (01-10-2026) reescribe dos términos que PubMed descartaba sin avisar: Consensus Development Conferences as Topic[mh], antes entre comillas, y Consensus Development Conference, NIH[pt], en lugar de "consensus development conference"[pt]. V.1.1 (01-05-2026) añade "consensus statement"[pt], el nombre que PubMed/NLM dio en 2026 a ese tipo de publicación. La transcripción de 2022 no se ha cotejado entera con la ficha oficial.
 # Autor revisión: @ernestobarrera
 # Fecha: 03-09-2022
-# Descripción: Filtro basado en la CADTH para búsqueda en PubMed de guías de práctica clínica.
-# Referencia completa: Canadian Agency for Drugs and Technologies in Health. CADTH's Database Search Filters: Guidelines — PubMed.
+# Descripción: Filtro adaptado de la versión amplia de la CADTH para búsqueda en PubMed de guías de práctica clínica.
+# Referencia completa: Adaptado de Canadian Agency for Drugs and Technologies in Health. CADTH's Database Search Filters: Guidelines — PubMed.
 # URL: https://www.cadth.ca/strings-attached-cadths-database-search-filters
 
 ("Clinical protocols"[MESH] OR "Consensus"[MESH] OR Consensus Development Conferences as Topic[mh] OR "Critical pathways"[MESH] OR "Guidelines as topic" OR "Practice guidelines as topic"[MESH] OR "Health planning guidelines"[MESH] OR "Clinical Decision Rules"[MESH] OR "guideline"[pt] OR "practice guideline"[pt] OR Consensus Development Conference, NIH[pt] OR "consensus statement"[pt] OR "consensus development conference, NIH"[pt] OR position statement*[tiab] OR policy statement*[tiab] OR practice parameter*[tiab] OR best practice*[tiab] OR standards[TI] OR guideline[TI] OR guidelines[TI] OR standards[ot] OR guideline[ot] OR guidelines[ot] OR guideline*[cn] OR standards[cn] OR consensus*[cn] OR recommendat*[cn] OR practice guideline*[tiab] OR treatment guideline*[tiab] OR CPG[tiab] OR CPGs[tiab] OR clinical guideline*[tiab] OR guideline recommendation*[tiab] OR consensus*[tiab] OR ((critical[tiab] OR clinical[tiab] OR practice[tiab]) AND (path[tiab] OR paths[tiab] OR pathway[tiab] OR pathways[tiab] OR protocol*[tiab] OR bulletin[tiab] OR bulletins[tiab])) OR recommendat*[ti] OR recommendat*[ot] OR (care[tiab] AND (standard[tiab] OR path[tiab] OR paths[tiab] OR pathway[tiab] OR pathways[tiab] OR map[tiab] OR maps[tiab] OR plan[tiab] OR plans[tiab])) OR (algorithm*[tiab] AND (screening[tiab] OR examination[tiab] OR test[tiab] OR tested[tiab] OR testing[tiab] OR assessment*[tiab] OR diagnosis[tiab] OR diagnoses[tiab] OR diagnosed[tiab] OR diagnosing[tiab])) OR (algorithm*[tiab] AND (pharmacotherap*[tiab] OR chemotherap*[tiab] OR chemotreatment*[tiab] OR therap*[tiab] OR treatment*[tiab] OR intervention*[tiab])))
@@ -12,17 +12,27 @@
 @@@FILTER_METADATA@@@
 {
   "validation": {
-    "reference": "Canadian Agency for Drugs and Technologies in Health. CADTH's Database Search Filters: Guidelines — PubMed.",
-    "url": "https://www.cadth.ca/strings-attached-cadths-database-search-filters"
+    "reference": "Adaptado de Canadian Agency for Drugs and Technologies in Health. CADTH's Database Search Filters: Guidelines — PubMed.",
+    "url": "https://www.cadth.ca/strings-attached-cadths-database-search-filters",
+    "current_url": "https://searchfilters.cda-amc.ca/link/75",
+    "related": "Lunny C, Salzwedel DM, Liu T, et al. Validation of five search filters for retrieval of clinical practice guidelines produced low precision. J Clin Epidemiol. 2020;117:109-116. PMID 31610216. Evaluó los filtros de guías de la CADTH; no cubre las modificaciones de esta versión."
   },
   "maintenance": {
-    "version": "1.1",
-    "updated": "2026-05-01",
-    "change": "Añade consensus statement[pt] por renombrado PubMed/NLM de Consensus Development Conference.",
-    "source": {
-      "reference": "PubMed Update: Article Type Filters Updated to Reflect MeSH Changes to Publication Types. NLM Tech Bull. 2026 Mar-Apr;(469):e1.",
-      "url": "https://www.nlm.nih.gov/pubs/techbull/ma26/ma26_pubmed_update_MeSH_changes.html"
-    },
-    "retention": "Se conservan consensus development conference[pt] y consensus development conference, NIH[pt] porque los tipos discontinuados siguen siendo buscables en citas antiguas."
+    "version": "1.2",
+    "updated": "2026-10-01",
+    "change": "Reescribe dos términos de conferencias de consenso que PubMed descartaba.",
+    "reason": "Barrida de los filtros contra PubMed del 2026-10-01 (scripts/sweep-filters.mjs). Entrecomillados o con el nombre retirado no recuperaban nada; reescritos, +5.425 y +781 registros cada uno por separado.",
+    "history": [
+      {
+        "version": "1.1",
+        "updated": "2026-05-01",
+        "change": "Añade consensus statement[pt].",
+        "reason": "PubMed/NLM renombró en 2026 el tipo Consensus Development Conference.",
+        "source": {
+          "reference": "PubMed Update: Article Type Filters Updated to Reflect MeSH Changes to Publication Types. NLM Tech Bull. 2026 Mar-Apr;(469):e1.",
+          "url": "https://www.nlm.nih.gov/pubs/techbull/ma26/ma26_pubmed_update_MeSH_changes.html"
+        }
+      }
+    ]
   }
 }

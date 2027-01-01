@@ -4,8 +4,9 @@
  *
  *   node scripts/catalog.mjs            escribe filters/catalog.json
  *   node scripts/catalog.mjs --check    sale 1 si el fichero no coincide con lo que se generaría
+ *   node scripts/catalog.mjs --desde origin/main   sale 1 si una consulta es otra que en esa referencia y no lo dice
  *
- * POR QUÉ EXISTE. El registro del router cubre 31 de 48 filtros de recuperación y su regla
+ * POR QUÉ EXISTE. El registro del router cubre 32 de 49 filtros de recuperación y su regla
  * `registry_is_a_subset` mandaba «leer el índice del repositorio» antes de concluir que no hay filtro.
  * Ese índice no existía, y GitHub Pages no lista carpetas: desde una superficie conversacional, un
  * filtro no registrado era inencontrable (medido el 2026-10-16). Y aunque se encontrara, la carpeta no
@@ -19,9 +20,16 @@
  * QUÉ NO AFIRMA. `validation` resume lo que dice la cabecera (elaboración propia, adaptado de una
  * referencia, o referencia citada). Una referencia citada no prueba que el fichero sea la versión
  * validada: para eso hay que leer el filtro y su artículo.
+ *
+ * NINGUNA CONSULTA CAMBIA EN SILENCIO. Si la consulta cambia y el filtro no declara una versión nueva con
+ * su fecha, su cambio y su motivo, el catálogo no se escribe. Como el catálogo se puede editar a mano, la CI
+ * lo repite contra git (--desde). No juzga si la explicación es cierta. Nace el
+ * 2027-01-01: cuatro filtros se habían corregido el 2026-10-01 y su cabecera no lo decía.
  */
 
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFilter, parseMetadata, isNegation, hasEmbeddedDateLimit } from './parse-filter.mjs';
@@ -37,10 +45,32 @@ const header = (text, key) => {
 
 const pairOf = (path, all) => {
   const m = path.match(/^(.*)_(sensible|especifico)\.txt$/);
-  if (!m) return null;
+  if (!m) {
+    const narrow = path.replace(/\.txt$/, '_especifico.txt');
+    return all.includes(narrow) ? narrow : null;
+  }
   const other = `${m[1]}_${m[2] === 'sensible' ? 'especifico' : 'sensible'}.txt`;
-  return all.includes(other) ? other : null;
+  if (all.includes(other)) return other;
+  // gpc.txt es la versión amplia y conserva su nombre: lo llevan enlaces y búsquedas guardadas
+  return m[2] === 'especifico' && all.includes(`${m[1]}.txt`) ? `${m[1]}.txt` : null;
 };
+
+const later = (a, b) => {
+  const [x, y] = [a, b].map((v) => String(v).split('.').map(Number));
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0);
+  return false;
+};
+
+/** Qué filtros modificados no lo dicen: la consulta es otra y no declaran versión posterior, cambio y motivo. */
+export function undeclaredChanges(before, after) {
+  const old = new Map((before?.filters ?? []).map((f) => [f.path, f]));
+  return after.filters.filter((f) => {
+    const was = old.get(f.path);
+    if (!was?.query_sha256 || was.query_sha256 === f.query_sha256) return false;
+    const m = f.maintenance, prev = was.maintenance;
+    return !m?.reason || !m.change || !later(m.version, prev?.version ?? '0') || !(m.updated >= (prev?.updated ?? ''));
+  }).map((f) => f.path);
+}
 
 export function buildCatalog(root = HERE) {
   const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -58,6 +88,7 @@ export function buildCatalog(root = HERE) {
     const text = read(path);
     const query = parseFilter(text);
     const meta = parseMetadata(text);
+    const m = meta?.maintenance ?? null;
     const reference = header(text, 'Referencia completa') ?? meta?.validation?.reference ?? null;
     return {
       path,
@@ -69,9 +100,12 @@ export function buildCatalog(root = HERE) {
       pair: pairOf(path, paths),
       exclusion: isNegation(query),
       embedded_date_limit: hasEmbeddedDateLimit(query),
-      validation: /propia/i.test(text) ? 'author_made' : /adaptad/i.test(text) ? 'adapted_from_reference' : 'reference_cited',
+      validation: /propia/i.test(text) ? 'author_made'
+        : m || /adaptad|adaptaci[oó]n|filtro modificado|modificado(:| del?\b)/i.test(text) ? 'adapted_from_reference' : 'reference_cited',
+      maintenance: m,
       reference,
       metrics: meta?.validation?.metrics ?? null,
+      query_sha256: createHash('sha256').update(query, 'utf8').digest('hex'),
     };
   });
 
@@ -92,7 +126,7 @@ export function buildCatalog(root = HERE) {
     roles: 'Defined in neurosymbolic_router.json composition.roles. The role is a default: the question decides (composition.facet_roles).',
     validation_values: {
       author_made: 'The header says it is the author\'s own work. Never present it as validated.',
-      adapted_from_reference: 'Adapted from a published filter. The stored version is not the validated one.',
+      adapted_from_reference: 'Adapted from a published filter. The stored version is not the validated one: cite it as adapted, with any metrics as those of the original. maintenance says what was changed, when and why; without it, the change was not recorded, and that is what to say.',
       reference_cited: 'The header cites a reference. That alone does not prove the stored version is the validated one.',
     },
     counts: { retrieval_filters: filters.length, journal_lists: journals.length },
@@ -103,11 +137,31 @@ export function buildCatalog(root = HERE) {
 
 export const serialize = (catalog) => `${JSON.stringify(catalog, null, 2)}\n`;
 
+/** Los filtros tal como estaban en una referencia de git. Si es el propio HEAD, en su padre. */
+function filtersAt(ref) {
+  const git = (...a) => execFileSync('git', a, { cwd: HERE, encoding: 'utf8', maxBuffer: 1 << 26 });
+  const base = git('rev-parse', ref).trim() === git('rev-parse', 'HEAD').trim() ? 'HEAD^' : git('merge-base', ref, 'HEAD').trim();
+  return { filters: git('ls-tree', '-r', '--name-only', base, ...RETRIEVAL_DIRS.map((d) => `filters/${d}/`)).split('\n')
+    .filter((p) => p.endsWith('.txt')).map((path) => {
+      const text = git('show', `${base}:${path}`);
+      return { path, maintenance: parseMetadata(text)?.maintenance ?? null, query_sha256: createHash('sha256').update(parseFilter(text), 'utf8').digest('hex') };
+    }) };
+}
+
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const fresh = serialize(buildCatalog());
   const target = join(HERE, CATALOG_PATH);
-  if (process.argv.includes('--check')) {
+  const desde = process.argv.indexOf('--desde');
+  if (desde !== -1) {
+    const before = filtersAt(process.argv[desde + 1]);
+    const silent = undeclaredChanges(before, JSON.parse(fresh));
+    if (!before.filters.length || silent.length) {
+      console.error(silent.length ? `Consulta cambiada sin versión nueva, fecha, cambio y motivo: ${silent.join(', ')}` : 'No hay filtros en esa referencia: no se ha podido comparar.');
+      process.exit(1);
+    }
+    console.log(`${before.filters.length} filtros comparados: ninguna consulta ha cambiado sin decirlo.`);
+  } else if (process.argv.includes('--check')) {
     const current = existsSync(target) ? readFileSync(target, 'utf8').replace(/\r\n/g, '\n') : '';
     if (current !== fresh) {
       console.error(`${CATALOG_PATH} no coincide con lo generado: node scripts/catalog.mjs`);
@@ -115,6 +169,12 @@ if (isMain) {
     }
     console.log(`${CATALOG_PATH} al día.`);
   } else {
+    const before = existsSync(target) ? JSON.parse(readFileSync(target, 'utf8')) : null;
+    const silent = undeclaredChanges(before, JSON.parse(fresh));
+    if (silent.length) {
+      console.error(`La consulta cambió y el filtro no lo dice. Sube maintenance.version y escribe updated, change y reason en: ${silent.join(', ')}`);
+      process.exit(1);
+    }
     writeFileSync(target, fresh);
     console.log(`${CATALOG_PATH}: ${JSON.parse(fresh).counts.retrieval_filters} filtros y ${JSON.parse(fresh).counts.journal_lists} listas de revistas.`);
   }

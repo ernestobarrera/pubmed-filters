@@ -15,11 +15,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # La comparación con lo publicado necesita la historia
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
       - name: Suite de conformidad
         run: node scripts/validate-router.mjs
+
+      - name: Ninguna consulta cambia sin decirlo
+        run: node scripts/catalog.mjs --desde origin/main
 
       # El MCP (mcp/) comparte el ejecutor de referencia; sus pruebas no usan red ni dependencias.
       - name: Pruebas del MCP
